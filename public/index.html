@@ -10,29 +10,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Write a book as a web app with HTML and CSS, then export it as an EPUB 3 file that looks the way it does in the browser." />
     <meta name="author" content="Eissa Saber" />
-    <meta name="theme-color" content="#14130f" />
+    <meta name="theme-color" content="#2331d4" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 
-    <!-- Self-hosted fonts, preloaded: Bricolage draws the hero <h1> and Inter
-         everything around it. crossorigin is required even same-origin, or the
-         browser fetches each file twice. -->
-    <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Self-hosted fonts. Schibsted Grotesk draws every word, including the
+         hero <h1>, so it is preloaded. crossorigin is required even
+         same-origin, or the browser fetches the file twice. -->
+    <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/main.css" />
 
     <script>
-      // Dark is the default. Runs before the first paint so a visitor who chose
-      // light never sees a dark flash; src/utils/theme.js mirrors this class.
+      // Light is the default. Runs before the first paint so a visitor who
+      // chose dark never sees a white flash; src/utils/theme.js mirrors this class.
       (function () {
         try {
-          if (localStorage.getItem("page-to-book-theme") === "light") {
-            document.documentElement.classList.add("light");
+          if (localStorage.getItem("page-to-book-theme") === "dark") {
+            document.documentElement.classList.add("dark");
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-noir text-ivory antialiased selection:bg-amber selection:text-ink"></body>
+  <body class="bg-paper text-ink antialiased selection:bg-signal selection:text-night"></body>
 </html>

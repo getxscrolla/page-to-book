@@ -23,39 +23,41 @@
   const onKeydown = (e) => {
     if (e.key === "Escape" && state.menuOpen) closeMenu();
   };
+
+  const iconButton =
+    "w-10 h-10 flex items-center justify-center rounded-md text-white hover:bg-white/10 border border-white/25 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
 </script>
 
-<header onkeydown="onKeydown($event)" class="sticky top-0 z-50 bg-noir/85 backdrop-blur-md border-b border-hairline">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-    <!-- On the narrowest phones the mark stands alone, to make room for the
-         controls; the name stays for screen readers. -->
+<!-- The cobalt bar is the book's cloth; it runs straight into the hero. -->
+<header onkeydown="onKeydown($event)" class="sticky top-0 z-50 bg-cobalt text-white border-b border-white/15">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
     <div class="max-[400px]:[&_a>span]:sr-only">
-      <Logo />
+      <Logo tone="light" />
     </div>
 
-    <nav aria-label="{navbarContent.primaryNavLabel}" class="hidden lg:flex items-center gap-8 text-sm font-medium text-ivory-muted">
+    <nav aria-label="{navbarContent.primaryNavLabel}" class="hidden lg:flex items-center gap-1 text-[15px] font-medium">
       <for each="link of navLinks" key="link.href">
-        <a href="{link.href}" class="hover:text-ivory transition-colors">{link.label}</a>
+        <a href="{link.href}" class="px-3 py-2 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors">{link.label}</a>
       </for>
     </nav>
 
-    <div class="flex items-center gap-1.5 sm:gap-3">
+    <div class="flex items-center gap-2">
       <button
         type="button"
         onclick="theme.toggle()"
-        aria-pressed="{theme.isLight}"
-        aria-label="{theme.isLight ? navbarContent.themeToggleLabel.whenLight : navbarContent.themeToggleLabel.whenDark}"
-        class="w-9 h-9 flex items-center justify-center rounded-lg bg-veil hover:bg-veil-2 border border-hairline-2 transition-colors cursor-pointer"
+        aria-pressed="{theme.isDark}"
+        aria-label="{theme.isDark ? navbarContent.themeToggleLabel.whenDark : navbarContent.themeToggleLabel.whenLight}"
+        class="{iconButton}"
       >
-        <if when="theme.isLight">
-          <Icon icon="{Sun}" class="w-4 h-4 text-ivory" />
+        <if when="theme.isDark">
+          <Icon icon="{Moon}" class="w-4 h-4" />
         </if>
         <else>
-          <Icon icon="{Moon}" class="w-4 h-4 text-ivory" />
+          <Icon icon="{Sun}" class="w-4 h-4" />
         </else>
       </button>
 
-      <Anchor href="{REPO_URL}" target="_blank" rel="noopener" class="h-auto px-3 sm:px-4 py-2.5 text-sm whitespace-nowrap rounded-lg hover:bg-amber-dim">{navbarContent.getStarted}</Anchor>
+      <Anchor href="{REPO_URL}" target="_blank" rel="noopener" class="h-10 px-4 text-sm font-semibold rounded-md bg-signal text-night hover:bg-signal-deep">{navbarContent.getStarted}</Anchor>
 
       <button
         type="button"
@@ -63,13 +65,13 @@
         aria-expanded="{state.menuOpen}"
         aria-controls="{MENU_ID}"
         aria-label="{state.menuOpen ? navbarContent.menuLabel.close : navbarContent.menuLabel.open}"
-        class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-veil hover:bg-veil-2 border border-hairline-2 transition-colors cursor-pointer"
+        class="lg:hidden {iconButton}"
       >
         <if when="state.menuOpen">
-          <Icon icon="{X}" class="w-4 h-4 text-ivory" />
+          <Icon icon="{X}" class="w-4 h-4" />
         </if>
         <else>
-          <Icon icon="{Menu}" class="w-4 h-4 text-ivory" />
+          <Icon icon="{Menu}" class="w-4 h-4" />
         </else>
       </button>
     </div>
@@ -82,12 +84,12 @@
     hidden="{!state.menuOpen}"
     onclick="onPanelClick($event)"
     aria-label="{navbarContent.primaryNavLabel}"
-    class="lg:hidden border-t border-hairline bg-noir"
+    class="lg:hidden border-t border-white/15 bg-cobalt"
   >
     <ul class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col">
       <for each="link of navLinks" key="link.href">
-        <li class="border-b border-hairline last:border-b-0">
-          <a href="{link.href}" class="block py-3.5 text-sm font-medium text-ivory-muted hover:text-ivory transition-colors">{link.label}</a>
+        <li class="border-b border-white/15 last:border-b-0">
+          <a href="{link.href}" class="block py-3.5 text-base font-medium text-white/85 hover:text-white">{link.label}</a>
         </li>
       </for>
     </ul>

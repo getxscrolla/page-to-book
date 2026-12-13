@@ -1,27 +1,26 @@
 <script>
-  import Card from "./ui/Card/Card";
   import Icon from "./ui/Icon/Icon";
-  import { features, toneClasses, featuresContent } from "../utils/data";
+  import { features, featuresContent } from "../utils/data";
 </script>
 
-<section id="features" class="py-20 bg-noir border-t border-hairline">
+<section id="features" class="py-20 lg:py-28 bg-paper-2 border-y border-line">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-16">
-      <span class="text-xs font-label uppercase tracking-widest text-amber">{featuresContent.eyebrow}</span>
-      <h2 class="text-3xl font-display font-semibold mt-3">{featuresContent.title}</h2>
-      <p class="mt-2 text-ivory-muted text-sm">{featuresContent.subtitle}</p>
+    <div class="max-w-3xl">
+      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02]">{featuresContent.title}</h2>
+      <p class="mt-5 text-lg text-ink-2 leading-relaxed">{featuresContent.subtitle}</p>
     </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- A ruled list, not a grid of cards: each item is a line in a spec. -->
+    <ul class="mt-14 grid md:grid-cols-2 gap-x-14">
       <for each="feature of features" key="feature.title">
-        <Card class="ring-0 border border-hairline bg-noir-2/40 rounded-xl px-6 py-6 hover:bg-noir-3 hover:border-amber/20 transition-all">
-          <div class="w-10 h-10 rounded-lg {toneClasses[feature.tone]} flex items-center justify-center mb-4">
-            <Icon icon="{feature.icon}" class="w-5 h-5" />
+        <li class="min-w-0 flex gap-5 py-7 border-t border-line">
+          <Icon icon="{feature.icon}" class="w-6 h-6 mt-0.5 shrink-0 text-cobalt-ink" />
+          <div class="min-w-0">
+            <h3 class="text-xl font-bold">{feature.title}</h3>
+            <p class="mt-2 text-base text-ink-2 leading-relaxed">{feature.desc}</p>
           </div>
-          <h3 class="font-semibold text-ivory text-base mb-1">{feature.title}</h3>
-          <p class="text-xs text-ivory-muted leading-relaxed">{feature.desc}</p>
-        </Card>
+        </li>
       </for>
-    </div>
+    </ul>
   </div>
 </section>

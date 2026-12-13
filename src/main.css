@@ -1,147 +1,112 @@
 @import "./components/ui/olum-ui.css";
 
 /* ── Self-hosted fonts ──────────────────────────────────────────────────────
-   Served from /fonts instead of fonts.googleapis.com: the hero <h1> is the LCP
-   element and it is blocked on the display face, so going through a third-party
-   stylesheet on another origin cost a DNS + TLS + round trip before the font
-   request could even start. These are the variable (wght 400–700) latin subsets
-   — one file per family instead of the 12 static weights the old link pulled.
-   Re-download them with `npm run fonts` (see scripts/fonts.mjs). */
-
+   Schibsted Grotesk, drawn for a news publisher, carries every word on the
+   page: headlines at 800, body at 400. JetBrains Mono is only for what a reader
+   would type or paste: commands, config, file names. Variable files, one per
+   subset. */
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: "Schibsted Grotesk";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("/fonts/bricolage-latin.woff2") format("woff2");
+  src: url("/fonts/schibsted-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: "Schibsted Grotesk";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("/fonts/bricolage-latin-ext.woff2") format("woff2");
+  src: url("/fonts/schibsted-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
-  font-family: "Inter";
+  font-family: "JetBrains Mono";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400 600;
   font-display: swap;
-  src: url("/fonts/inter-latin.woff2") format("woff2");
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-
-/* Metric-matched fallbacks. `font-display: swap` means the first paint uses a
-   local face, so without these the text reflows when the webfont lands — most
-   visibly on the hero <h1>. The overrides scale Arial (Liberation Sans is
-   metric-compatible on Linux) so each occupies the same box as the real face;
-   numbers are computed from each font's hmtx/hhea tables against Arial's
-   frequency-weighted average advance (@capsizecss/metrics is the source). */
-@font-face {
-  font-family: "Bricolage Fallback";
-  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
-  size-adjust: 105.43%;
-  ascent-override: 88.21%;
-  descent-override: 25.61%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Inter Fallback";
-  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
-  size-adjust: 91.03%;
-  ascent-override: 106.42%;
-  descent-override: 26.50%;
-  line-gap-override: 0%;
 }
 
 @theme {
-  --font-display: "Bricolage Grotesque", "Bricolage Fallback", system-ui, sans-serif;
-  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
-  /* Small uppercase labels (eyebrows, badges, footer headings) are Inter and
-     carry their character from case and tracking. Commands and config get a
-     system monospace stack rather than a third download. */
-  --font-label: "Inter", "Inter Fallback", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  --color-noir: #14130f;
-  --color-noir-2: #1c1a15;
-  --color-noir-3: #241f19;
-  --color-ivory: #ede8dd;
-  --color-ivory-muted: #9c968a;
-  --color-ink: #14130f;
-  /* Accents come in two flavours. -solid is the *fill* — it always stays bright
-     because it carries dark `text-ink` on top and reads the same on either
-     ground. Bare --color-amber / --color-teal are the *ink* accents (text,
-     icons, hairlines) and get darkened under .light, where the bright tone
-     only manages 1.9:1 against the cream background. */
-  --color-amber: #f2a65a;
-  --color-amber-solid: #f2a65a;
-  --color-amber-dim: #b97a3a;
-  --color-teal: #6fa8a0;
-  --color-hairline: rgba(255, 255, 255, 0.05);
-  --color-hairline-2: rgba(255, 255, 255, 0.1);
-  --color-veil: rgba(255, 255, 255, 0.05);
-  --color-veil-2: rgba(255, 255, 255, 0.1);
-  --color-veil-3: rgba(255, 255, 255, 0.15);
+  /* Book cloth and paper. Cobalt is the binding: the header, the hero and
+     every primary button. Signal yellow is used sparingly, for the one thing
+     to press and the book cover. Both are fills and stay the same in either
+     theme; the -ink variants are for text and get lighter in dark. */
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-cobalt: #2331d4;
+  --color-cobalt-deep: #1a25a8;
+  --color-cobalt-ink: var(--cobalt-ink);
+  --color-signal: #ffd60a;
+  --color-signal-deep: #f0c400;
+  --color-night: #0c0f22; /* code panels and the config band, in both themes */
+  --color-night-2: #161a36;
 }
 
-/* The warm palette, layered over the olum-ui tokens so Button,
-   Badge, Accordion, Card, etc. pick it up automatically. Dark is the default
-   (matches the source design); .light overrides both sets of variables. */
 :root {
-  --olum-radius: 0.625rem;
-  --olum-background: var(--color-noir);
-  --olum-foreground: var(--color-ivory);
-  /* -solid, not -amber: the default Button/Anchor/Badge variant pairs this with
-     --olum-primary-foreground (ink), so it has to stay the bright fill. */
-  --olum-primary: var(--color-amber-solid);
-  --olum-primary-foreground: var(--color-ink);
-  --olum-secondary: var(--color-veil);
-  --olum-secondary-foreground: var(--color-ivory);
-  --olum-muted: var(--color-noir-2);
-  --olum-muted-foreground: var(--color-ivory-muted);
-  --olum-accent: var(--color-veil-2);
-  --olum-accent-foreground: var(--color-ivory);
-  --olum-border: var(--color-hairline-2);
-  --olum-ring: var(--color-amber);
-  color-scheme: dark;
+  color-scheme: light;
+  --paper: #ffffff;
+  --paper-2: #f3f3f0;
+  --ink: #0e1120;
+  --ink-2: #4c5168;
+  --line: #e1e2e8;
+  --cobalt-ink: #2331d4;
+
+  --olum-radius: 0.5rem;
+  --olum-background: var(--paper);
+  --olum-foreground: var(--ink);
+  --olum-primary: #2331d4;
+  --olum-primary-foreground: #ffffff;
+  --olum-secondary: var(--paper-2);
+  --olum-secondary-foreground: var(--ink);
+  --olum-muted: var(--paper-2);
+  --olum-muted-foreground: var(--ink-2);
+  --olum-accent: var(--paper-2);
+  --olum-accent-foreground: var(--ink);
+  --olum-border: var(--line);
+  --olum-ring: #2331d4;
 }
 
-html.light {
-  color-scheme: light;
+/* The same page at night: paper goes to deep ink-blue, the cloth stays. */
+.dark {
+  color-scheme: dark;
+  --paper: #0a0c1a;
+  --paper-2: #121530;
+  --ink: #eceef8;
+  --ink-2: #a3a8c4;
+  --line: #23274a;
+  --cobalt-ink: #9aa3ff;
 
-  --color-noir: #faf7f0;
-  --color-noir-2: #f1ecdf;
-  --color-noir-3: #e8e0cc;
-  --color-ivory: #1c1a15;
-  /* Every one of these clears WCAG AA (4.5:1) against all three light grounds
-     — noir, noir-2 and the noir-3 that cards hover to. The bright dark-mode
-     values managed 1.9:1 (amber) and 2.5:1 (teal) against the cream. */
-  --color-ivory-muted: #635d4e; /* 6.12 / 5.55 / 4.98 */
-  --color-amber: #8a500c; /* 6.07 / 5.51 / 4.94 */
-  --color-teal: #35665e; /* 6.11 / 5.54 / 4.97 */
-  --color-hairline: rgba(20, 19, 15, 0.08);
-  --color-hairline-2: rgba(20, 19, 15, 0.14);
-  --color-veil: rgba(20, 19, 15, 0.04);
-  --color-veil-2: rgba(20, 19, 15, 0.07);
-  --color-veil-3: rgba(20, 19, 15, 0.1);
+  --olum-background: var(--paper);
+  --olum-foreground: var(--ink);
+  --olum-primary: #2331d4;
+  --olum-primary-foreground: #ffffff;
+  --olum-secondary: var(--paper-2);
+  --olum-secondary-foreground: var(--ink);
+  --olum-muted: var(--paper-2);
+  --olum-muted-foreground: var(--ink-2);
+  --olum-accent: var(--paper-2);
+  --olum-accent-foreground: var(--ink);
+  --olum-border: var(--line);
+  --olum-ring: #9aa3ff;
 }
 
 html {
-  /* offsets anchor jumps so a section's heading doesn't land under the sticky h-16 header */
+  /* anchor jumps land below the sticky h-16 header */
   scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -150,47 +115,24 @@ html {
   }
 }
 
-/* The hover/colour transitions and the accordion's grid-rows animation are all
-   opt-in the other way round, so kill them wholesale rather than auditing every
-   utility class. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
 
-/* olum-ui paints the accordion's +/x glyph with `text-primary`, i.e. the *fill*
-   amber — which is 1.9:1 against the light card it sits on. It is ink here, not
-   a fill, so point it at the theme-aware accent instead of forking the
-   primitive. */
+/* The FAQ's +/x is ink here, not a fill. */
 [data-slot="accordion-trigger-icon"] {
-  color: var(--color-amber);
-}
-
-.glow {
-  background: radial-gradient(circle at 50% 30%, rgba(242, 166, 90, 0.18), transparent 65%);
-}
-
-::-webkit-scrollbar {
-  width: 5px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-noir);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-amber-dim);
-  border-radius: 999px;
+  color: var(--cobalt-ink);
 }
 
 /* olum wraps every component instance in a plain <div>, so inside a flex or
-   grid container that wrapper -- not the component's own root -- becomes the
-   item, and `flex-1` / `ml-auto` / `w-full` on the component land one level too
-   deep. `.shell` takes the wrappers back out of layout (as in the app). */
+   grid container that wrapper becomes the item. `.shell` takes the wrappers
+   back out of layout. */
 @layer components {
   .shell > [data-olum] {
     display: contents;

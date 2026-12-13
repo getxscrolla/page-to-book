@@ -6,20 +6,27 @@
   import { faqs, faqContent } from "../utils/data";
 </script>
 
-<section id="faq" class="py-20 bg-noir border-t border-hairline">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-xl mx-auto mb-12">
-      <h2 class="text-3xl font-display font-semibold">{faqContent.title}</h2>
-      <p class="text-ivory-muted text-sm mt-2">{faqContent.subtitle}</p>
-    </div>
+<section id="faq" class="py-20 lg:py-28 bg-paper">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-5 min-w-0">
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02]">{faqContent.title}</h2>
+        <p class="mt-5 text-lg text-ink-2 leading-relaxed max-w-md">{faqContent.subtitle}</p>
+      </div>
 
-    <Accordion>
-      <for each="faq of faqs" key="faq.q">
-        <AccordionItem type="radio">
-          <AccordionTrigger>{faq.q}</AccordionTrigger>
-          <AccordionContent>{faq.a}</AccordionContent>
-        </AccordionItem>
-      </for>
-    </Accordion>
+      <!-- Ruled rows rather than boxed cards. The plain <div> is the grid item:
+           olum wraps the Accordion in its own <div>, so a span on it would
+           land one level too deep. -->
+      <div class="lg:col-span-7 min-w-0">
+      <Accordion class="gap-0 border-t-2 border-ink">
+        <for each="faq of faqs" key="faq.q">
+          <AccordionItem type="radio" class="rounded-none border-0 border-b border-line bg-transparent px-0 has-[>input:checked]:bg-transparent">
+            <AccordionTrigger class="py-6 text-lg font-bold rounded-none">{faq.q}</AccordionTrigger>
+            <AccordionContent class="pb-6 text-base text-ink-2 max-w-2xl">{faq.a}</AccordionContent>
+          </AccordionItem>
+        </for>
+      </Accordion>
+      </div>
+    </div>
   </div>
 </section>

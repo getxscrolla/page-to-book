@@ -1,6 +1,6 @@
 # Page to Book: landing page
 
-The landing page for Page to Book, the HTML/CSS to EPUB exporter. It is an [Olum.js](https://olumjs.top/) site with Tailwind, built the same way as the Scrolla landing site: one component per section, all copy in one data file, olum-ui primitives, and a dark theme by default with a light toggle.
+The landing page for Page to Book, the HTML/CSS to EPUB exporter. It is an [Olum.js](https://olumjs.top/) site with Tailwind, structured like the Scrolla landing site (one component per section, all copy in one data file, olum-ui primitives) but with its own look: cobalt and signal yellow on white, Schibsted Grotesk, and a light theme by default with a dark toggle.
 
 The exporter itself is not on this branch. It lives on the `app` and `tool` branches.
 
@@ -9,7 +9,7 @@ The exporter itself is not on this branch. It lives on the `app` and `tool` bran
 ```bash
 npm install
 npm run dev     # live reload
-npm run build   # Tailwind, then the Olum build, which prerenders into dist/
+npm run build   # Tailwind, then the Olum build; the prerendered site lands in docs/ with a CNAME for page2book.scrolla.top
 ```
 
 ## Where things are
@@ -20,9 +20,9 @@ npm run build   # Tailwind, then the Olum build, which prerenders into dist/
 | `src/components/`        | One component per section: Navbar, Hero, HowItWorks, Features, Config, Faq, Cta, Footer |
 | `src/components/ui/`     | olum-ui primitives (Anchor, Badge, Button, Card, Accordion, Icon)    |
 | `src/utils/data.js`      | All copy, links and lists. Change words here, not in the markup      |
-| `src/utils/theme.js`     | The dark/light store; `public/index.html` sets the class before first paint |
-| `src/main.css`           | Fonts, colour tokens (noir, ivory, amber, teal) and the `.light` overrides |
-| `public/fonts/`          | Self-hosted Bricolage Grotesque and Inter                            |
+| `src/utils/theme.js`     | The light/dark store; `public/index.html` sets the class before first paint |
+| `src/main.css`           | Fonts, colour tokens (paper, ink, cobalt, signal, night) and the `.dark` overrides |
+| `public/fonts/`          | Self-hosted Schibsted Grotesk and JetBrains Mono                     |
 
 ## Keeping the copy true
 

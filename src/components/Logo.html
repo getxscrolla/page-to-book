@@ -1,21 +1,17 @@
 <script>
   import { props } from "olum";
-  import { logoContent, logoIcon } from "../utils/data";
-  import Icon from "./ui/Icon/Icon";
-  const { size = "md" } = props();
+  import { logoContent } from "../utils/data";
+  // tone="light" for the cobalt header, "ink" on paper.
+  const { tone = "light" } = props();
 </script>
 
-<a href="#main" class="flex items-center gap-2.5">
-  <if when="size === 'sm'">
-    <div class="w-6 h-6 rounded bg-amber-solid flex items-center justify-center text-ink">
-      <Icon icon="{logoIcon}" class="w-4" />
-    </div>
-    <span class="font-semibold text-ivory">{logoContent.name}</span>
-  </if>
-  <else>
-    <div class="w-8 h-8 rounded-lg bg-amber-solid flex items-center justify-center text-ink">
-      <Icon icon="{logoIcon}" class="w-5" />
-    </div>
-    <span class="text-xl font-display font-semibold tracking-tight">{logoContent.name}</span>
-  </else>
+<a href="#main" class="flex items-center gap-2.5 {tone === 'light' ? 'text-white' : 'text-ink'}">
+  <!-- A page with its corner folded, held in a yellow spine. -->
+  <svg viewBox="0 0 32 32" class="w-8 h-8 shrink-0" aria-hidden="true">
+    <rect width="32" height="32" rx="6" fill="{tone === 'light' ? '#ffffff' : '#2331d4'}" />
+    <path d="M9 7h11l4 4v14H9z" fill="{tone === 'light' ? '#2331d4' : '#ffffff'}" />
+    <path d="M20 7v4h4" fill="{tone === 'light' ? '#8c95ec' : '#c9cdf5'}" />
+    <rect x="9" y="7" width="3.5" height="18" fill="#ffd60a" />
+  </svg>
+  <span class="text-lg font-extrabold tracking-tight">{logoContent.name}</span>
 </a>

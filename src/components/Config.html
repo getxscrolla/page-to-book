@@ -1,5 +1,4 @@
 <script>
-  import Icon from "./ui/Icon/Icon";
   import { configContent, configSample, cliSample, configKeys } from "../utils/data";
 
   // Copies the code block next to the button. The label flips for a moment so
@@ -17,48 +16,46 @@
       () => done(configContent.copyFailed),
     );
   };
+
+  const copyButton =
+    "h-9 px-3.5 rounded-md text-sm font-semibold text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-signal";
 </script>
 
-<section id="config" class="py-20 bg-noir-2/40 border-t border-hairline">
+<!-- The one dark band in light mode: this is where the code is. -->
+<section id="config" class="py-20 lg:py-28 bg-night text-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-16">
-      <span class="text-xs font-label uppercase tracking-widest text-amber">{configContent.eyebrow}</span>
-      <h2 class="text-3xl font-display font-semibold mt-3">{configContent.title}</h2>
-      <p class="mt-2 text-ivory-muted text-sm">{configContent.subtitle}</p>
-    </div>
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 min-w-0">
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02]">{configContent.title}</h2>
+        <p class="mt-5 text-lg text-white/75 leading-relaxed">{configContent.subtitle}</p>
 
-    <div class="grid lg:grid-cols-2 gap-6 lg:gap-12 items-start">
-      <div class="min-w-0 space-y-6">
-        <div data-code class="min-w-0 overflow-hidden rounded-xl border border-hairline-2 bg-noir">
-          <div class="flex items-center justify-between gap-3 h-11 ps-4 pe-1.5 border-b border-hairline bg-noir-3">
-            <span class="font-mono text-xs text-ivory-muted">{configContent.fileLabel}</span>
-            <button type="button" onclick="copy($event)" class="h-8 px-3 rounded-md text-xs font-medium text-ivory bg-veil hover:bg-veil-2 border border-hairline-2 transition-colors cursor-pointer">{configContent.copy}</button>
-          </div>
-          <pre class="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-ivory"><code>{configSample}</code></pre>
-        </div>
-
-        <div data-code class="min-w-0 overflow-hidden rounded-xl border border-hairline-2 bg-noir">
-          <div class="flex items-center justify-between gap-3 h-11 ps-4 pe-1.5 border-b border-hairline bg-noir-3">
-            <span class="text-xs text-ivory-muted">{configContent.cliLabel}</span>
-            <button type="button" onclick="copy($event)" class="h-8 px-3 rounded-md text-xs font-medium text-ivory bg-veil hover:bg-veil-2 border border-hairline-2 transition-colors cursor-pointer">{configContent.copy}</button>
-          </div>
-          <pre class="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-ivory"><code>{cliSample}</code></pre>
-        </div>
+        <dl class="mt-10 border-t border-white/15">
+          <for each="item of configKeys" key="item.key">
+            <div class="py-5 border-b border-white/15">
+              <dt class="font-mono text-base font-semibold text-signal">{item.key}</dt>
+              <dd class="mt-1.5 text-base text-white/75 leading-relaxed">{item.desc}</dd>
+            </div>
+          </for>
+        </dl>
       </div>
 
-      <ul class="min-w-0 divide-y divide-hairline border-y border-hairline">
-        <for each="item of configKeys" key="item.key">
-          <li class="flex gap-4 py-5">
-            <div class="w-10 h-10 rounded-lg bg-amber/10 text-amber flex items-center justify-center shrink-0">
-              <Icon icon="{item.icon}" class="w-5 h-5" />
-            </div>
-            <div class="min-w-0">
-              <code class="font-mono text-sm font-semibold text-amber">{item.key}</code>
-              <p class="mt-1 text-sm text-ivory-muted leading-relaxed">{item.desc}</p>
-            </div>
-          </li>
-        </for>
-      </ul>
+      <div class="lg:col-span-7 min-w-0 space-y-5">
+        <div data-code class="min-w-0 overflow-hidden rounded-xl bg-night-2 ring-1 ring-white/10">
+          <div class="flex items-center justify-between gap-3 h-12 ps-5 pe-1.5 border-b border-white/10">
+            <span class="font-mono text-sm text-white/60">{configContent.fileLabel}</span>
+            <button type="button" onclick="copy($event)" class="{copyButton}">{configContent.copy}</button>
+          </div>
+          <pre class="overflow-x-auto p-5 sm:p-6 font-mono text-sm leading-[1.75] text-white/90"><code>{configSample}</code></pre>
+        </div>
+
+        <div data-code class="min-w-0 overflow-hidden rounded-xl bg-night-2 ring-1 ring-white/10">
+          <div class="flex items-center justify-between gap-3 h-12 ps-5 pe-1.5 border-b border-white/10">
+            <span class="text-sm text-white/60">{configContent.cliLabel}</span>
+            <button type="button" onclick="copy($event)" class="{copyButton}">{configContent.copy}</button>
+          </div>
+          <pre class="overflow-x-auto p-5 sm:p-6 font-mono text-sm leading-[1.75] text-white/90"><code>{cliSample}</code></pre>
+        </div>
+      </div>
     </div>
   </div>
 </section>

@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en" data-olum=""><head>
+    <!-- Site-wide baseline. A page.html <head> replaces the tags it re-declares
+         (in place) and appends the rest, so keep only defaults here. -->
+    <title data-olum-head="0">Page to Book: export a web app as an EPUB</title>
+    <meta charset="UTF-8">
+    <meta name="generator" content="OlumJS">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Write a book as a web app with HTML and CSS, then export it as an EPUB 3 file that looks the way it does in the browser. One command, any framework." data-olum-head="1">
+    <meta name="author" content="Eissa Saber">
+    <meta name="theme-color" content="#2331d4">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/favicon.svg">
+
+    <!-- Self-hosted fonts. Schibsted Grotesk draws every word, including the
+         hero <h1>, so it is preloaded. crossorigin is required even
+         same-origin, or the browser fetches the file twice. -->
+    <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin="">
+
+    <script>
+      // Light is the default. Runs before the first paint so a visitor who
+      // chose dark never sees a white flash; src/utils/theme.js mirrors this class.
+      (function () {
+        try {
+          if (localStorage.getItem("page-to-book-theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin="" src="/assets/index-DHWaKwtv.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/index-CQn2NGN0.css">
+  <script type="application/json" data-olum-parked="">["\u003ctitle>Page to Book: export a web app as an EPUB\u003c/title>","\u003cmeta name=\"description\" content=\"Write a book as a web app with HTML and CSS, then export it as an EPUB 3 file that looks the way it does in the browser.\">"]</script>
+    <meta property="og:type" content="website" data-olum-head="">
+    <meta property="og:title" content="Page to Book: export a web app as an EPUB" data-olum-head="">
+    <meta property="og:description" content="Write a book as a web app with HTML and CSS, then export it as an EPUB 3 file that looks the way it does in the browser." data-olum-head=""></head>
+  <body class="bg-paper text-ink antialiased selection:bg-signal selection:text-night">
+<div id="olum-app"><div data-olum="{&quot;compName&quot;:&quot;page&quot;,&quot;compId&quot;:&quot;25o7hlymbcq&quot;}" data-child-of="page" data-o-25o7hlymbcq="">
+      <div class="min-h-screen flex flex-col" data-child-of="page" data-o-25o7hlymbcq="">
+  <div data-olum="{&quot;compName&quot;:&quot;SkipLink&quot;,&quot;compId&quot;:&quot;j1zz6p626gj&quot;}" data-child-of="SkipLink" data-o-j1zz6p626gj="" data-o-if="olum-no-condition">
+      <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-signal focus:text-night focus:text-sm focus:font-semibold focus:shadow-lg" data-child-of="SkipLink" data-o-j1zz6p626gj="">Skip to content</a></div>
+  <div data-olum="{&quot;compName&quot;:&quot;Navbar&quot;,&quot;compId&quot;:&quot;48rnvno0505&quot;}" data-child-of="Navbar" data-o-48rnvno0505="" data-o-if="olum-no-condition">
+      <header class="sticky top-0 z-50 bg-cobalt text-white border-b border-white/15" data-child-of="Navbar" data-o-48rnvno0505="">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4" data-child-of="Navbar" data-o-48rnvno0505="">
+    <div class="max-[400px]:[&amp;_a&gt;span]:sr-only" data-child-of="Navbar" data-o-48rnvno0505="">
+      <div data-olum="{&quot;compName&quot;:&quot;Logo&quot;,&quot;compId&quot;:&quot;fjw7dke34s&quot;}" data-child-of="Logo" data-o-fjw7dke34s="" data-o-if="olum-no-condition">
+      <a href="#main" class="flex items-center gap-2.5 text-white" data-child-of="Logo" data-o-fjw7dke34s="">
+  
+  <svg viewBox="0 0 32 32" class="w-8 h-8 shrink-0" aria-hidden="true" data-child-of="Logo" data-o-fjw7dke34s="">
+    <rect width="32" height="32" rx="6" fill="#ffffff" data-child-of="Logo" data-o-fjw7dke34s=""></rect>
+    <path d="M9 7h11l4 4v14H9z" fill="#2331d4" data-child-of="Logo" data-o-fjw7dke34s=""></path>
+    <path d="M20 7v4h4" fill="#8c95ec" data-child-of="Logo" data-o-fjw7dke34s=""></path>
+    <rect x="9" y="7" width="3.5" height="18" fill="#ffd60a" data-child-of="Logo" data-o-fjw7dke34s=""></rect>
+  </svg>
+  <span class="text-lg font-extrabold tracking-tight" data-child-of="Logo" data-o-fjw7dke34s="">Page to Book</span>
+</a></div>
+    </div>
+
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-1 text-[15px] font-medium" data-child-of="Navbar" data-o-48rnvno0505="">
+      
+        <a href="#how-it-works" class="px-3 py-2 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors" key="#how-it-works" data-child-of="Navbar" data-o-48rnvno0505="">How it works</a>
+      
+        <a href="#features" class="px-3 py-2 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors" key="#features" data-child-of="Navbar" data-o-48rnvno0505="">What it keeps</a>
+      
+        <a href="#config" class="px-3 py-2 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors" key="#config" data-child-of="Navbar" data-o-48rnvno0505="">Config</a>
+      
+        <a href="#faq" class="px-3 py-2 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors" key="#faq" data-child-of="Navbar" data-o-48rnvno0505="">FAQ</a>
+      
+    </nav>
+
+    <div class="flex items-center gap-2" data-child-of="Navbar" data-o-48rnvno0505="">
+      <button type="button" aria-pressed="false" aria-label="Switch to dark theme" class="w-10 h-10 flex items-center justify-center rounded-md text-white hover:bg-white/10 border border-white/25 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal" data-child-of="Navbar" data-o-48rnvno0505="">
+        
+          <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] inline-flex items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none w-4 h-4" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><circle cx="12" cy="12" r="4" data-child-of="Icon" data-o-a7da2tm8c58=""></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+        
+        
+      </button>
+
+      <div data-olum="{&quot;compName&quot;:&quot;Anchor&quot;,&quot;compId&quot;:&quot;y268ttsics9&quot;}" data-child-of="Anchor" data-o-y268ttsics9="" data-o-if="olum-no-condition">
+      
+  <a data-slot="anchor" href="https://github.com/getxscrolla/page-to-book" aria-label="" target="_blank" rel="noopener" class="group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-transparent gap-1.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 h-10 px-4 text-sm font-semibold rounded-md bg-signal text-night hover:bg-signal-deep" aria-disabled="false" data-child-of="Anchor" data-o-y268ttsics9="">Get the code</a>
+</div>
+
+      <button type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-md text-white hover:bg-white/10 border border-white/25 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal" data-child-of="Navbar" data-o-48rnvno0505="">
+        
+          <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] inline-flex items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none w-4 h-4" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><path d="M4 5h16M4 12h16M4 19h16" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+        
+        
+      </button>
+    </div>
+  </div>
+
+  
+  <nav id="mobile-nav" hidden="" aria-label="Primary" class="lg:hidden border-t border-white/15 bg-cobalt" data-child-of="Navbar" data-o-48rnvno0505="">
+    <ul class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col" data-child-of="Navbar" data-o-48rnvno0505="">
+      
+        <li class="border-b border-white/15 last:border-b-0" key="#how-it-works" data-child-of="Navbar" data-o-48rnvno0505="">
+          <a href="#how-it-works" class="block py-3.5 text-base font-medium text-white/85 hover:text-white" data-child-of="Navbar" data-o-48rnvno0505="">How it works</a>
+        </li>
+      
+        <li class="border-b border-white/15 last:border-b-0" key="#features" data-child-of="Navbar" data-o-48rnvno0505="">
+          <a href="#features" class="block py-3.5 text-base font-medium text-white/85 hover:text-white" data-child-of="Navbar" data-o-48rnvno0505="">What it keeps</a>
+        </li>
+      
+        <li class="border-b border-white/15 last:border-b-0" key="#config" data-child-of="Navbar" data-o-48rnvno0505="">
+          <a href="#config" class="block py-3.5 text-base font-medium text-white/85 hover:text-white" data-child-of="Navbar" data-o-48rnvno0505="">Config</a>
+        </li>
+      
+        <li class="border-b border-white/15 last:border-b-0" key="#faq" data-child-of="Navbar" data-o-48rnvno0505="">
+          <a href="#faq" class="block py-3.5 text-base font-medium text-white/85 hover:text-white" data-child-of="Navbar" data-o-48rnvno0505="">FAQ</a>
+        </li>
+      
+    </ul>
+  </nav>
+</header></div>
+
+  
+  <main id="main" class="flex-1" data-child-of="page" data-o-25o7hlymbcq="">
+    <div data-olum="{&quot;compName&quot;:&quot;Hero&quot;,&quot;compId&quot;:&quot;g8ogc7nv3qo&quot;}" data-child-of="Hero" data-o-g8ogc7nv3qo="" data-o-if="olum-no-condition">
+      <section class="relative overflow-hidden bg-cobalt text-white" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+  
+  <div aria-hidden="true" class="absolute inset-0 opacity-[0.07] bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,#ffffff_31px,#ffffff_32px)]" data-child-of="Hero" data-o-g8ogc7nv3qo=""></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+      <div class="lg:col-span-6 min-w-0" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+        <h1 class="text-[44px] sm:text-6xl lg:text-[76px] font-extrabold tracking-[-0.035em] leading-[0.98]" data-child-of="Hero" data-o-g8ogc7nv3qo="">Your website, bound as an ebook.</h1>
+
+        <p class="mt-7 text-lg sm:text-xl leading-relaxed text-white/85 max-w-xl" data-child-of="Hero" data-o-g8ogc7nv3qo="">Write each chapter as a web page, styled with the CSS you already know. One command opens every route in headless Chrome and packs what it drew into an EPUB 3 file that looks the way it does in the browser.</p>
+
+        <div class="shell mt-9 flex flex-col sm:flex-row gap-3" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+          <div data-olum="{&quot;compName&quot;:&quot;Anchor&quot;,&quot;compId&quot;:&quot;y268ttsics9&quot;}" data-child-of="Anchor" data-o-y268ttsics9="" data-o-if="olum-no-condition">
+      
+  <a data-slot="anchor" href="https://github.com/getxscrolla/page-to-book" aria-label="" target="_blank" rel="noopener" class="group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-transparent gap-1.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 w-full sm:w-auto h-12 px-7 text-base font-semibold rounded-md bg-signal text-night hover:bg-signal-deep" aria-disabled="false" data-child-of="Anchor" data-o-y268ttsics9="">Get the code</a>
+</div>
+          <div data-olum="{&quot;compName&quot;:&quot;Anchor&quot;,&quot;compId&quot;:&quot;y268ttsics9&quot;}" data-child-of="Anchor" data-o-y268ttsics9="" data-o-if="olum-no-condition">
+      
+  <a data-slot="anchor" href="#how-it-works" aria-label="" target="" rel="" class="group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 gap-1.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 w-full sm:w-auto h-12 px-7 text-base font-semibold rounded-md bg-transparent border-white/40 text-white hover:bg-white/10 hover:text-white" aria-disabled="false" data-child-of="Anchor" data-o-y268ttsics9="">See how it works</a>
+</div>
+        </div>
+
+        <p class="mt-4 text-sm text-white/70" data-child-of="Hero" data-o-g8ogc7nv3qo="">Runs on your machine with Node. Pages are served on localhost and never uploaded.</p>
+      </div>
+
+      
+      <div class="lg:col-span-6 min-w-0" aria-hidden="true" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+        <div class="relative pb-28 sm:pb-32 lg:pl-6" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+          <div class="relative w-full sm:w-[90%] rounded-xl bg-night shadow-[0_30px_60px_-20px_rgba(5,8,40,0.65)] ring-1 ring-white/10 overflow-hidden" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+            <div class="flex items-center gap-1.5 h-10 px-4 bg-night-2 border-b border-white/10" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/20" data-child-of="Hero" data-o-g8ogc7nv3qo=""></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/20" data-child-of="Hero" data-o-g8ogc7nv3qo=""></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/20" data-child-of="Hero" data-o-g8ogc7nv3qo=""></span>
+              <span class="ms-3 font-mono text-xs text-white/50" data-child-of="Hero" data-o-g8ogc7nv3qo="">~/field-guide</span>
+            </div>
+            <div class="px-5 pt-5 pb-8 font-mono text-[12.5px] sm:text-[13px] leading-[1.9] overflow-x-auto" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+              <p class="whitespace-pre" data-child-of="Hero" data-o-g8ogc7nv3qo=""><span class="text-signal" data-child-of="Hero" data-o-g8ogc7nv3qo="">$</span> <span class="text-white" data-child-of="Hero" data-o-g8ogc7nv3qo="">npm run epub</span></p>
+              
+                <p class="whitespace-pre text-[#8ef0b0]" key="0" data-child-of="Hero" data-o-g8ogc7nv3qo="">epub: field-guide.epub (1.2 MB) -- "Field Guide"</p>
+              
+                <p class="whitespace-pre text-white/75" key="1" data-child-of="Hero" data-o-g8ogc7nv3qo="">  pages  12/12 + title page</p>
+              
+                <p class="whitespace-pre text-white/75" key="2" data-child-of="Hero" data-o-g8ogc7nv3qo="">  assets 2 css, 18 images, 3 fonts, 0 media</p>
+              
+                <p class="whitespace-pre text-signal" key="3" data-child-of="Hero" data-o-g8ogc7nv3qo="">  remote stylesheet dropped: fonts.googleapis.com</p>
+              
+              <p class="mt-1 whitespace-pre" data-child-of="Hero" data-o-g8ogc7nv3qo=""><span class="text-signal" data-child-of="Hero" data-o-g8ogc7nv3qo="">$</span> <span class="inline-block w-2 h-4 align-[-2px] bg-white/70" data-child-of="Hero" data-o-g8ogc7nv3qo=""></span></p>
+            </div>
+          </div>
+
+          
+          <div class="absolute right-1 bottom-0 w-[34%] sm:w-[28%] max-w-[170px] aspect-[3/4] rotate-[4deg] rounded-r-md rounded-l-sm bg-signal text-night shadow-[0_28px_50px_-16px_rgba(5,8,40,0.7)] overflow-hidden" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+            <div class="absolute inset-y-0 left-0 w-[11%] bg-cobalt-deep" data-child-of="Hero" data-o-g8ogc7nv3qo=""></div>
+            <div class="absolute inset-y-0 left-[11%] w-px bg-black/20" data-child-of="Hero" data-o-g8ogc7nv3qo=""></div>
+            <div class="absolute inset-0 pl-[20%] pr-[10%] pt-[16%] pb-[12%] flex flex-col" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+              <p class="text-[clamp(15px,3vw,22px)] font-black leading-[0.95] tracking-tight" data-child-of="Hero" data-o-g8ogc7nv3qo="">Field Guide</p>
+              <p class="mt-2 text-[clamp(10px,1.6vw,13px)] font-semibold" data-child-of="Hero" data-o-g8ogc7nv3qo="">Acme</p>
+              <div class="mt-auto flex items-center justify-between" data-child-of="Hero" data-o-g8ogc7nv3qo="">
+                <span class="font-mono text-[clamp(8px,1.3vw,10px)] font-semibold" data-child-of="Hero" data-o-g8ogc7nv3qo="">EPUB 3</span>
+                <span class="w-4 h-4 rounded-sm bg-cobalt" data-child-of="Hero" data-o-g8ogc7nv3qo=""></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-white/55" data-child-of="Hero" data-o-g8ogc7nv3qo="">Example output</p>
+      </div>
+    </div>
+  </div>
+</section></div>
+    <div data-olum="{&quot;compName&quot;:&quot;HowItWorks&quot;,&quot;compId&quot;:&quot;svixk95eyn&quot;}" data-child-of="HowItWorks" data-o-svixk95eyn="" data-o-if="olum-no-condition">
+      <section id="how-it-works" class="py-20 lg:py-28 bg-paper" data-child-of="HowItWorks" data-o-svixk95eyn="">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-child-of="HowItWorks" data-o-svixk95eyn="">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start" data-child-of="HowItWorks" data-o-svixk95eyn="">
+      <div class="lg:col-span-5 min-w-0" data-child-of="HowItWorks" data-o-svixk95eyn="">
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02]" data-child-of="HowItWorks" data-o-svixk95eyn="">Routes in, chapters out</h2>
+        <p class="mt-5 text-lg text-ink-2 leading-relaxed max-w-md" data-child-of="HowItWorks" data-o-svixk95eyn="">Every route of your site becomes one chapter. The root comes first, then the rest by path, unless you set the order yourself.</p>
+      </div>
+
+      
+      <ol class="lg:col-span-7 min-w-0 space-y-3" data-child-of="HowItWorks" data-o-svixk95eyn="">
+        
+          <li class="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 gap-y-1 rounded-lg border border-line bg-paper-2 p-4 sm:p-5" key="/" data-child-of="HowItWorks" data-o-svixk95eyn="">
+            <div class="min-w-0" data-child-of="HowItWorks" data-o-svixk95eyn="">
+              <code class="block font-mono text-base sm:text-lg font-semibold text-ink" data-child-of="HowItWorks" data-o-svixk95eyn="">/</code>
+              <code class="block font-mono text-xs text-ink-2 break-all mt-0.5" data-child-of="HowItWorks" data-o-svixk95eyn="">src/page.html</code>
+            </div>
+            <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none hidden sm:block w-5 h-5 text-cobalt-ink" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><path d="M5 12h14m-7-7 7 7-7 7" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+            <span class="justify-self-end rounded-md bg-cobalt px-3 py-1.5 text-sm font-semibold text-white whitespace-nowrap" data-child-of="HowItWorks" data-o-svixk95eyn="">Chapter 1</span>
+          </li>
+        
+          <li class="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 gap-y-1 rounded-lg border border-line bg-paper-2 p-4 sm:p-5" key="/page-2" data-child-of="HowItWorks" data-o-svixk95eyn="">
+            <div class="min-w-0" data-child-of="HowItWorks" data-o-svixk95eyn="">
+              <code class="block font-mono text-base sm:text-lg font-semibold text-ink" data-child-of="HowItWorks" data-o-svixk95eyn="">/page-2</code>
+              <code class="block font-mono text-xs text-ink-2 break-all mt-0.5" data-child-of="HowItWorks" data-o-svixk95eyn="">src/page-2/page.html</code>
+            </div>
+            <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none hidden sm:block w-5 h-5 text-cobalt-ink" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><path d="M5 12h14m-7-7 7 7-7 7" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+            <span class="justify-self-end rounded-md bg-cobalt px-3 py-1.5 text-sm font-semibold text-white whitespace-nowrap" data-child-of="HowItWorks" data-o-svixk95eyn="">Chapter 2</span>
+          </li>
+        
+          <li class="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 gap-y-1 rounded-lg border border-line bg-paper-2 p-4 sm:p-5" key="/guide/intro" data-child-of="HowItWorks" data-o-svixk95eyn="">
+            <div class="min-w-0" data-child-of="HowItWorks" data-o-svixk95eyn="">
+              <code class="block font-mono text-base sm:text-lg font-semibold text-ink" data-child-of="HowItWorks" data-o-svixk95eyn="">/guide/intro</code>
+              <code class="block font-mono text-xs text-ink-2 break-all mt-0.5" data-child-of="HowItWorks" data-o-svixk95eyn="">src/guide/intro/page.html</code>
+            </div>
+            <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none hidden sm:block w-5 h-5 text-cobalt-ink" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><path d="M5 12h14m-7-7 7 7-7 7" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+            <span class="justify-self-end rounded-md bg-cobalt px-3 py-1.5 text-sm font-semibold text-white whitespace-nowrap" data-child-of="HowItWorks" data-o-svixk95eyn="">Chapter 3</span>
+          </li>
+        
+      </ol>
+    </div>
+
+    <ol class="mt-16 lg:mt-20 grid md:grid-cols-3 gap-10 md:gap-8" data-child-of="HowItWorks" data-o-svixk95eyn="">
+      
+        <li class="min-w-0 border-t-2 border-ink pt-5" key="1" data-child-of="HowItWorks" data-o-svixk95eyn="">
+          <span class="block text-6xl font-black tracking-tighter leading-none text-cobalt-ink" data-child-of="HowItWorks" data-o-svixk95eyn="">1</span>
+          <h3 class="mt-5 text-xl font-bold" data-child-of="HowItWorks" data-o-svixk95eyn="">Build your pages</h3>
+          <p class="mt-2 text-base text-ink-2 leading-relaxed" data-child-of="HowItWorks" data-o-svixk95eyn="">Write each chapter as a route in any framework, with Tailwind or plain CSS. The build prerenders every route into dist/.</p>
+        </li>
+      
+        <li class="min-w-0 border-t-2 border-ink pt-5" key="2" data-child-of="HowItWorks" data-o-svixk95eyn="">
+          <span class="block text-6xl font-black tracking-tighter leading-none text-cobalt-ink" data-child-of="HowItWorks" data-o-svixk95eyn="">2</span>
+          <h3 class="mt-5 text-xl font-bold" data-child-of="HowItWorks" data-o-svixk95eyn="">Run one command</h3>
+          <p class="mt-2 text-base text-ink-2 leading-relaxed" data-child-of="HowItWorks" data-o-svixk95eyn="">npm run epub serves dist/ on localhost, opens each page in headless Chrome with JavaScript off, and keeps what it rendered.</p>
+        </li>
+      
+        <li class="min-w-0 border-t-2 border-ink pt-5" key="3" data-child-of="HowItWorks" data-o-svixk95eyn="">
+          <span class="block text-6xl font-black tracking-tighter leading-none text-cobalt-ink" data-child-of="HowItWorks" data-o-svixk95eyn="">3</span>
+          <h3 class="mt-5 text-xl font-bold" data-child-of="HowItWorks" data-o-svixk95eyn="">Open the EPUB</h3>
+          <p class="mt-2 text-base text-ink-2 leading-relaxed" data-child-of="HowItWorks" data-o-svixk95eyn="">You get one EPUB 3 file with a nav, an NCX for older readers, a page list and a cover taken from a screenshot of page 1.</p>
+        </li>
+      
+    </ol>
+  </div>
+</section></div>
+    <div data-olum="{&quot;compName&quot;:&quot;Features&quot;,&quot;compId&quot;:&quot;zb1oqdu9q6e&quot;}" data-child-of="Features" data-o-zb1oqdu9q6e="" data-o-if="olum-no-condition">
+      <section id="features" class="py-20 lg:py-28 bg-paper-2 border-y border-line" data-child-of="Features" data-o-zb1oqdu9q6e="">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-child-of="Features" data-o-zb1oqdu9q6e="">
+    <div class="max-w-3xl" data-child-of="Features" data-o-zb1oqdu9q6e="">
+      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02]" data-child-of="Features" data-o-zb1oqdu9q6e="">It keeps what the browser drew</h2>
+      <p class="mt-5 text-lg text-ink-2 leading-relaxed" data-child-of="Features" data-o-zb1oqdu9q6e="">The exporter is white label. It reads whatever HTML and CSS your build produces, so nothing in it is tied to one book, brand or client.</p>
+    </div>
+
+    
+    <ul class="mt-14 grid md:grid-cols-2 gap-x-14" data-child-of="Features" data-o-zb1oqdu9q6e="">
+      
+        <li class="min-w-0 flex gap-5 py-7 border-t border-line" key="Rendered by Chrome" data-child-of="Features" data-o-zb1oqdu9q6e="">
+          <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] inline-flex items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none w-6 h-6 mt-0.5 shrink-0 text-cobalt-ink" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><circle cx="12" cy="12" r="10" data-child-of="Icon" data-o-a7da2tm8c58=""></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+          <div class="min-w-0" data-child-of="Features" data-o-zb1oqdu9q6e="">
+            <h3 class="text-xl font-bold" data-child-of="Features" data-o-zb1oqdu9q6e="">Rendered by Chrome</h3>
+            <p class="mt-2 text-base text-ink-2 leading-relaxed" data-child-of="Features" data-o-zb1oqdu9q6e="">Each page's body is serialized as well-formed XHTML, so loose HTML, &amp;copy; entities, bare boolean attributes and inline SVG all come out valid.</p>
+          </div>
+        </li>
+      
+        <li class="min-w-0 flex gap-5 py-7 border-t border-line" key="Your styles, in order" data-child-of="Features" data-o-zb1oqdu9q6e="">
+          <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] inline-flex items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none w-6 h-6 mt-0.5 shrink-0 text-cobalt-ink" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" data-child-of="Icon" data-o-a7da2tm8c58=""></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" data-child-of="Icon" data-o-a7da2tm8c58=""></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" data-child-of="Icon" data-o-a7da2tm8c58=""></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" data-child-of="Icon" data-o-a7da2tm8c58=""></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" data-child-of="Icon" data-o-a7da2tm8c58=""></circle></svg></span></div>
+          <div class="min-w-0" data-child-of="Features" data-o-zb1oqdu9q6e="">
+            <h3 class="text-xl font-bold" data-child-of="Features" data-o-zb1oqdu9q6e="">Your styles, in order</h3>
+            <p class="mt-2 text-base text-ink-2 leading-relaxed" data-child-of="Features" data-o-zb1oqdu9q6e="">Local &lt;link&gt;s, inline &lt;style&gt;s and their @imports are kept in the order the page loads them, plus any book-only overrides you add.</p>
+          </div>
+        </li>
+      
+        <li class="min-w-0 flex gap-5 py-7 border-t border-line" key="Every asset packed" data-child-of="Features" data-o-zb1oqdu9q6e="">
+          <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] inline-flex items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none w-6 h-6 mt-0.5 shrink-0 text-cobalt-ink" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><rect width="18" height="18" x="3" y="3" rx="2" ry="2" data-child-of="Icon" data-o-a7da2tm8c58=""></rect><circle cx="9" cy="9" r="2" data-child-of="Icon" data-o-a7da2tm8c58=""></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+          <div class="min-w-0" data-child-of="Features" data-o-zb1oqdu9q6e="">
+            <h3 class="text-xl font-bold" data-child-of="Features" data-o-zb1oqdu9q6e="">Every asset packed</h3>
+            <p class="mt-2 text-base text-ink-2 leading-relaxed" data-child-of="Features" data-o-zb1oqdu9q6e="">Images, srcset, inline url(), fonts, audio and video are copied in and re-pointed. Remote media is packed from the copy Chrome downloaded.</p>
+          </div>
+        </li>
+      
+        <li class="min-w-0 flex gap-5 py-7 border-t border-line" key="Links between chapters" data-child-of="Features" data-o-zb1oqdu9q6e="">
+          <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] inline-flex items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none w-6 h-6 mt-0.5 shrink-0 text-cobalt-ink" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+          <div class="min-w-0" data-child-of="Features" data-o-zb1oqdu9q6e="">
+            <h3 class="text-xl font-bold" data-child-of="Features" data-o-zb1oqdu9q6e="">Links between chapters</h3>
+            <p class="mt-2 text-base text-ink-2 leading-relaxed" data-child-of="Features" data-o-zb1oqdu9q6e="">/page-2, ../ and page-10.html#top all point at the matching chapter. Links to pages outside the book are dropped, with a warning.</p>
+          </div>
+        </li>
+      
+        <li class="min-w-0 flex gap-5 py-7 border-t border-line" key="Only the fonts you use" data-child-of="Features" data-o-zb1oqdu9q6e="">
+          <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] inline-flex items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none w-6 h-6 mt-0.5 shrink-0 text-cobalt-ink" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><path d="M12 4v16M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2M9 20h6" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+          <div class="min-w-0" data-child-of="Features" data-o-zb1oqdu9q6e="">
+            <h3 class="text-xl font-bold" data-child-of="Features" data-o-zb1oqdu9q6e="">Only the fonts you use</h3>
+            <p class="mt-2 text-base text-ink-2 leading-relaxed" data-child-of="Features" data-o-zb1oqdu9q6e="">It keeps just the @font-face rules for fonts a page actually loaded, so the book doesn't carry every weight you declared.</p>
+          </div>
+        </li>
+      
+        <li class="min-w-0 flex gap-5 py-7 border-t border-line" key="Any framework" data-child-of="Features" data-o-zb1oqdu9q6e="">
+          <div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] inline-flex items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none w-6 h-6 mt-0.5 shrink-0 text-cobalt-ink" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" data-child-of="Icon" data-o-a7da2tm8c58=""><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" data-child-of="Icon" data-o-a7da2tm8c58=""></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" data-child-of="Icon" data-o-a7da2tm8c58=""></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div>
+          <div class="min-w-0" data-child-of="Features" data-o-zb1oqdu9q6e="">
+            <h3 class="text-xl font-bold" data-child-of="Features" data-o-zb1oqdu9q6e="">Any framework</h3>
+            <p class="mt-2 text-base text-ink-2 leading-relaxed" data-child-of="Features" data-o-zb1oqdu9q6e="">Astro, Next export, Eleventy, Hugo, Vite SSG or plain HTML. For a client-rendered SPA, turn on --js and Chrome runs the app first.</p>
+          </div>
+        </li>
+      
+    </ul>
+  </div>
+</section></div>
+    <div data-olum="{&quot;compName&quot;:&quot;Config&quot;,&quot;compId&quot;:&quot;c1zpfhxks7m&quot;}" data-child-of="Config" data-o-c1zpfhxks7m="" data-o-if="olum-no-condition">
+      <section id="config" class="py-20 lg:py-28 bg-night text-white" data-child-of="Config" data-o-c1zpfhxks7m="">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-child-of="Config" data-o-c1zpfhxks7m="">
+    <div class="grid lg:grid-cols-12 gap-12 items-start" data-child-of="Config" data-o-c1zpfhxks7m="">
+      <div class="lg:col-span-5 min-w-0" data-child-of="Config" data-o-c1zpfhxks7m="">
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02]" data-child-of="Config" data-o-c1zpfhxks7m="">One file, every key optional</h2>
+        <p class="mt-5 text-lg text-white/75 leading-relaxed" data-child-of="Config" data-o-c1zpfhxks7m="">A flag with the same name overrides any key, and --config switches files, so one project can ship several branded editions.</p>
+
+        <dl class="mt-10 border-t border-white/15" data-child-of="Config" data-o-c1zpfhxks7m="">
+          
+            <div class="py-5 border-b border-white/15" key="pages" data-child-of="Config" data-o-c1zpfhxks7m="">
+              <dt class="font-mono text-base font-semibold text-signal" data-child-of="Config" data-o-c1zpfhxks7m="">pages</dt>
+              <dd class="mt-1.5 text-base text-white/75 leading-relaxed" data-child-of="Config" data-o-c1zpfhxks7m="">Reading order. Without it, the root comes first, then the rest by path, so page-2 comes before page-10.</dd>
+            </div>
+          
+            <div class="py-5 border-b border-white/15" key="remove" data-child-of="Config" data-o-c1zpfhxks7m="">
+              <dt class="font-mono text-base font-semibold text-signal" data-child-of="Config" data-o-c1zpfhxks7m="">remove</dt>
+              <dd class="mt-1.5 text-base text-white/75 leading-relaxed" data-child-of="Config" data-o-c1zpfhxks7m="">CSS selectors stripped from every page, for site chrome a book doesn't need.</dd>
+            </div>
+          
+            <div class="py-5 border-b border-white/15" key="layout" data-child-of="Config" data-o-c1zpfhxks7m="">
+              <dt class="font-mono text-base font-semibold text-signal" data-child-of="Config" data-o-c1zpfhxks7m="">layout</dt>
+              <dd class="mt-1.5 text-base text-white/75 leading-relaxed" data-child-of="Config" data-o-c1zpfhxks7m="">"reflowable" for e-readers, or "fixed" for pre-paginated pages at your viewport size.</dd>
+            </div>
+          
+            <div class="py-5 border-b border-white/15" key="cover" data-child-of="Config" data-o-c1zpfhxks7m="">
+              <dt class="font-mono text-base font-semibold text-signal" data-child-of="Config" data-o-c1zpfhxks7m="">cover</dt>
+              <dd class="mt-1.5 text-base text-white/75 leading-relaxed" data-child-of="Config" data-o-c1zpfhxks7m="">"auto" uses a screenshot of page 1. Or pass a path to your own image, or "none".</dd>
+            </div>
+          
+        </dl>
+      </div>
+
+      <div class="lg:col-span-7 min-w-0 space-y-5" data-child-of="Config" data-o-c1zpfhxks7m="">
+        <div data-code="" class="min-w-0 overflow-hidden rounded-xl bg-night-2 ring-1 ring-white/10" data-child-of="Config" data-o-c1zpfhxks7m="">
+          <div class="flex items-center justify-between gap-3 h-12 ps-5 pe-1.5 border-b border-white/10" data-child-of="Config" data-o-c1zpfhxks7m="">
+            <span class="font-mono text-sm text-white/60" data-child-of="Config" data-o-c1zpfhxks7m="">epub.config.json</span>
+            <button type="button" class="h-9 px-3.5 rounded-md text-sm font-semibold text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-signal" data-child-of="Config" data-o-c1zpfhxks7m="">Copy</button>
+          </div>
+          <pre class="overflow-x-auto p-5 sm:p-6 font-mono text-sm leading-[1.75] text-white/90" data-child-of="Config" data-o-c1zpfhxks7m=""><code data-child-of="Config" data-o-c1zpfhxks7m="">{
+  "title": "Field Guide",
+  "author": "Acme",
+  "lang": "en",
+  "out": "field-guide.epub",
+  "pages": ["/", "/page-2"],
+  "exclude": ["/404"],
+  "remove": [".theme-switch"],
+  "css": ["epub.css"],
+  "cover": "auto",
+  "layout": "reflowable",
+  "fonts": "used"
+}</code></pre>
+        </div>
+
+        <div data-code="" class="min-w-0 overflow-hidden rounded-xl bg-night-2 ring-1 ring-white/10" data-child-of="Config" data-o-c1zpfhxks7m="">
+          <div class="flex items-center justify-between gap-3 h-12 ps-5 pe-1.5 border-b border-white/10" data-child-of="Config" data-o-c1zpfhxks7m="">
+            <span class="text-sm text-white/60" data-child-of="Config" data-o-c1zpfhxks7m="">Or from the command line</span>
+            <button type="button" class="h-9 px-3.5 rounded-md text-sm font-semibold text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-signal" data-child-of="Config" data-o-c1zpfhxks7m="">Copy</button>
+          </div>
+          <pre class="overflow-x-auto p-5 sm:p-6 font-mono text-sm leading-[1.75] text-white/90" data-child-of="Config" data-o-c1zpfhxks7m=""><code data-child-of="Config" data-o-c1zpfhxks7m="">node scripts/epub.mjs --input ../my-site/dist \
+  --title "Field Guide" --author "Acme" --out field-guide.epub</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section></div>
+    <div data-olum="{&quot;compName&quot;:&quot;Faq&quot;,&quot;compId&quot;:&quot;utc0ob88hz&quot;}" data-child-of="Faq" data-o-utc0ob88hz="" data-o-if="olum-no-condition">
+      <section id="faq" class="py-20 lg:py-28 bg-paper" data-child-of="Faq" data-o-utc0ob88hz="">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-child-of="Faq" data-o-utc0ob88hz="">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start" data-child-of="Faq" data-o-utc0ob88hz="">
+      <div class="lg:col-span-5 min-w-0" data-child-of="Faq" data-o-utc0ob88hz="">
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02]" data-child-of="Faq" data-o-utc0ob88hz="">What an EPUB can't carry</h2>
+        <p class="mt-5 text-lg text-ink-2 leading-relaxed max-w-md" data-child-of="Faq" data-o-utc0ob88hz="">The exporter prints a warning for everything it leaves out. These are the ones people hit first.</p>
+      </div>
+
+      
+      <div class="lg:col-span-7 min-w-0" data-child-of="Faq" data-o-utc0ob88hz="">
+      <div data-olum="{&quot;compName&quot;:&quot;Accordion&quot;,&quot;compId&quot;:&quot;nd9kya4m24&quot;}" data-child-of="Accordion" data-o-nd9kya4m24="" data-o-if="olum-no-condition">
+      <div data-slot="accordion" class="flex w-full flex-col gap-0 border-t-2 border-ink" data-child-of="Accordion" data-o-nd9kya4m24=""><div data-olum="{&quot;compName&quot;:&quot;AccordionItem&quot;,&quot;compId&quot;:&quot;n9frvsgywx&quot;}" data-child-of="AccordionItem" data-o-n9frvsgywx="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-item" class="group/accordion-item transition-colors [&amp;&gt;*:has([data-slot=accordion-content])]:grid [&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[0fr] [&amp;&gt;*:has([data-slot=accordion-content])]:transition-[grid-template-rows] has-[&gt;input:checked]:[&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[1fr] has-[&gt;input:checked]:[&amp;_[data-slot=accordion-trigger-icon]]:rotate-45 rounded-none border-0 border-b border-line bg-transparent px-0 has-[&gt;input:checked]:bg-transparent" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <input type="radio" aria-hidden="true" tabindex="-1" name="accordion" class="peer sr-only" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <div data-olum="{&quot;compName&quot;:&quot;AccordionTrigger&quot;,&quot;compId&quot;:&quot;6enkfr926lo&quot;}" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" data-o-if="olum-no-condition">
+      <div class="flex" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">
+  <button type="button" data-slot="accordion-trigger" class="group/accordion-trigger relative flex flex-1 items-center justify-between gap-4 border border-transparent text-left text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 w-full py-6 text-lg font-bold rounded-none" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" aria-controls="accordion-panel-111x1nh" aria-expanded="false">
+    Does it work with my framework?
+    <span data-slot="accordion-trigger-icon" class="shrink-0 font-label text-primary text-lg leading-none transition-transform duration-200" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">+</span>
+  </button>
+</div></div>
+            <div data-olum="{&quot;compName&quot;:&quot;AccordionContent&quot;,&quot;compId&quot;:&quot;vu9ivozx66a&quot;}" data-child-of="AccordionContent" data-o-vu9ivozx66a="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-content" class="overflow-hidden text-sm min-h-0" data-child-of="AccordionContent" data-o-vu9ivozx66a="" id="accordion-panel-111x1nh"><div class="-mt-1 [&amp;_a]:underline [&amp;_a]:underline-offset-3 [&amp;_a]:hover:text-foreground [&amp;_p:not(:last-child)]:mb-4 pb-6 text-base text-ink-2 max-w-2xl" data-child-of="AccordionContent" data-o-vu9ivozx66a="">Yes, as long as the build writes a folder of HTML. Point --input at it. Prerendered and static sites work as they are. For a client-rendered SPA, pass --js and list the routes in "pages": a route with no file of its own is served the app's index.html, the same fallback an SPA host uses.</div></div></div>
+</div></div>
+        
+          <div data-olum="{&quot;compName&quot;:&quot;AccordionItem&quot;,&quot;compId&quot;:&quot;n9frvsgywx&quot;}" data-child-of="AccordionItem" data-o-n9frvsgywx="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-item" class="group/accordion-item transition-colors [&amp;&gt;*:has([data-slot=accordion-content])]:grid [&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[0fr] [&amp;&gt;*:has([data-slot=accordion-content])]:transition-[grid-template-rows] has-[&gt;input:checked]:[&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[1fr] has-[&gt;input:checked]:[&amp;_[data-slot=accordion-trigger-icon]]:rotate-45 rounded-none border-0 border-b border-line bg-transparent px-0 has-[&gt;input:checked]:bg-transparent" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <input type="radio" aria-hidden="true" tabindex="-1" name="accordion" class="peer sr-only" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <div data-olum="{&quot;compName&quot;:&quot;AccordionTrigger&quot;,&quot;compId&quot;:&quot;6enkfr926lo&quot;}" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" data-o-if="olum-no-condition">
+      <div class="flex" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">
+  <button type="button" data-slot="accordion-trigger" class="group/accordion-trigger relative flex flex-1 items-center justify-between gap-4 border border-transparent text-left text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 w-full py-6 text-lg font-bold rounded-none" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" aria-controls="accordion-panel-y7m6c5u" aria-expanded="false">
+    Why did my Google Fonts disappear?
+    <span data-slot="accordion-trigger-icon" class="shrink-0 font-label text-primary text-lg leading-none transition-transform duration-200" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">+</span>
+  </button>
+</div></div>
+            <div data-olum="{&quot;compName&quot;:&quot;AccordionContent&quot;,&quot;compId&quot;:&quot;vu9ivozx66a&quot;}" data-child-of="AccordionContent" data-o-vu9ivozx66a="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-content" class="overflow-hidden text-sm min-h-0" data-child-of="AccordionContent" data-o-vu9ivozx66a="" id="accordion-panel-y7m6c5u"><div class="-mt-1 [&amp;_a]:underline [&amp;_a]:underline-offset-3 [&amp;_a]:hover:text-foreground [&amp;_p:not(:last-child)]:mb-4 pb-6 text-base text-ink-2 max-w-2xl" data-child-of="AccordionContent" data-o-vu9ivozx66a="">An EPUB can't load remote stylesheets, so a remote &lt;link&gt; or @import is dropped with a warning. Self-host the font and use a local @font-face instead.</div></div></div>
+</div></div>
+        
+          <div data-olum="{&quot;compName&quot;:&quot;AccordionItem&quot;,&quot;compId&quot;:&quot;n9frvsgywx&quot;}" data-child-of="AccordionItem" data-o-n9frvsgywx="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-item" class="group/accordion-item transition-colors [&amp;&gt;*:has([data-slot=accordion-content])]:grid [&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[0fr] [&amp;&gt;*:has([data-slot=accordion-content])]:transition-[grid-template-rows] has-[&gt;input:checked]:[&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[1fr] has-[&gt;input:checked]:[&amp;_[data-slot=accordion-trigger-icon]]:rotate-45 rounded-none border-0 border-b border-line bg-transparent px-0 has-[&gt;input:checked]:bg-transparent" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <input type="radio" aria-hidden="true" tabindex="-1" name="accordion" class="peer sr-only" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <div data-olum="{&quot;compName&quot;:&quot;AccordionTrigger&quot;,&quot;compId&quot;:&quot;6enkfr926lo&quot;}" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" data-o-if="olum-no-condition">
+      <div class="flex" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">
+  <button type="button" data-slot="accordion-trigger" class="group/accordion-trigger relative flex flex-1 items-center justify-between gap-4 border border-transparent text-left text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 w-full py-6 text-lg font-bold rounded-none" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" aria-controls="accordion-panel-djqdked" aria-expanded="false">
+    Why don't my responsive breakpoints apply?
+    <span data-slot="accordion-trigger-icon" class="shrink-0 font-label text-primary text-lg leading-none transition-transform duration-200" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">+</span>
+  </button>
+</div></div>
+            <div data-olum="{&quot;compName&quot;:&quot;AccordionContent&quot;,&quot;compId&quot;:&quot;vu9ivozx66a&quot;}" data-child-of="AccordionContent" data-o-vu9ivozx66a="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-content" class="overflow-hidden text-sm min-h-0" data-child-of="AccordionContent" data-o-vu9ivozx66a="" id="accordion-panel-djqdked"><div class="-mt-1 [&amp;_a]:underline [&amp;_a]:underline-offset-3 [&amp;_a]:hover:text-foreground [&amp;_p:not(:last-child)]:mb-4 pb-6 text-base text-ink-2 max-w-2xl" data-child-of="AccordionContent" data-o-vu9ivozx66a="">Reflowable readers use their own page size, so md: and up usually won't fire. Add book-only overrides with "css", or use "layout": "fixed" with a viewport that matches the design.</div></div></div>
+</div></div>
+        
+          <div data-olum="{&quot;compName&quot;:&quot;AccordionItem&quot;,&quot;compId&quot;:&quot;n9frvsgywx&quot;}" data-child-of="AccordionItem" data-o-n9frvsgywx="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-item" class="group/accordion-item transition-colors [&amp;&gt;*:has([data-slot=accordion-content])]:grid [&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[0fr] [&amp;&gt;*:has([data-slot=accordion-content])]:transition-[grid-template-rows] has-[&gt;input:checked]:[&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[1fr] has-[&gt;input:checked]:[&amp;_[data-slot=accordion-trigger-icon]]:rotate-45 rounded-none border-0 border-b border-line bg-transparent px-0 has-[&gt;input:checked]:bg-transparent" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <input type="radio" aria-hidden="true" tabindex="-1" name="accordion" class="peer sr-only" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <div data-olum="{&quot;compName&quot;:&quot;AccordionTrigger&quot;,&quot;compId&quot;:&quot;6enkfr926lo&quot;}" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" data-o-if="olum-no-condition">
+      <div class="flex" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">
+  <button type="button" data-slot="accordion-trigger" class="group/accordion-trigger relative flex flex-1 items-center justify-between gap-4 border border-transparent text-left text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 w-full py-6 text-lg font-bold rounded-none" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" aria-controls="accordion-panel-6ajmzx3" aria-expanded="false">
+    What about &lt;canvas&gt; and scripts?
+    <span data-slot="accordion-trigger-icon" class="shrink-0 font-label text-primary text-lg leading-none transition-transform duration-200" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">+</span>
+  </button>
+</div></div>
+            <div data-olum="{&quot;compName&quot;:&quot;AccordionContent&quot;,&quot;compId&quot;:&quot;vu9ivozx66a&quot;}" data-child-of="AccordionContent" data-o-vu9ivozx66a="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-content" class="overflow-hidden text-sm min-h-0" data-child-of="AccordionContent" data-o-vu9ivozx66a="" id="accordion-panel-6ajmzx3"><div class="-mt-1 [&amp;_a]:underline [&amp;_a]:underline-offset-3 [&amp;_a]:hover:text-foreground [&amp;_p:not(:last-child)]:mb-4 pb-6 text-base text-ink-2 max-w-2xl" data-child-of="AccordionContent" data-o-vu9ivozx66a="">Readers don't run the book's JavaScript, so scripts, on* handlers and javascript: URLs are removed, and anything drawn only by script at read time won't survive.</div></div></div>
+</div></div>
+        
+          <div data-olum="{&quot;compName&quot;:&quot;AccordionItem&quot;,&quot;compId&quot;:&quot;n9frvsgywx&quot;}" data-child-of="AccordionItem" data-o-n9frvsgywx="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-item" class="group/accordion-item transition-colors [&amp;&gt;*:has([data-slot=accordion-content])]:grid [&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[0fr] [&amp;&gt;*:has([data-slot=accordion-content])]:transition-[grid-template-rows] has-[&gt;input:checked]:[&amp;&gt;*:has([data-slot=accordion-content])]:grid-rows-[1fr] has-[&gt;input:checked]:[&amp;_[data-slot=accordion-trigger-icon]]:rotate-45 rounded-none border-0 border-b border-line bg-transparent px-0 has-[&gt;input:checked]:bg-transparent" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <input type="radio" aria-hidden="true" tabindex="-1" name="accordion" class="peer sr-only" data-child-of="AccordionItem" data-o-n9frvsgywx="">
+  <div data-olum="{&quot;compName&quot;:&quot;AccordionTrigger&quot;,&quot;compId&quot;:&quot;6enkfr926lo&quot;}" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" data-o-if="olum-no-condition">
+      <div class="flex" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">
+  <button type="button" data-slot="accordion-trigger" class="group/accordion-trigger relative flex flex-1 items-center justify-between gap-4 border border-transparent text-left text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 w-full py-6 text-lg font-bold rounded-none" data-child-of="AccordionTrigger" data-o-6enkfr926lo="" aria-controls="accordion-panel-njy7ofm" aria-expanded="false">
+    How do I know what was skipped?
+    <span data-slot="accordion-trigger-icon" class="shrink-0 font-label text-primary text-lg leading-none transition-transform duration-200" data-child-of="AccordionTrigger" data-o-6enkfr926lo="">+</span>
+  </button>
+</div></div>
+            <div data-olum="{&quot;compName&quot;:&quot;AccordionContent&quot;,&quot;compId&quot;:&quot;vu9ivozx66a&quot;}" data-child-of="AccordionContent" data-o-vu9ivozx66a="" data-o-if="olum-no-condition">
+      <div data-slot="accordion-content" class="overflow-hidden text-sm min-h-0" data-child-of="AccordionContent" data-o-vu9ivozx66a="" id="accordion-panel-njy7ofm"><div class="-mt-1 [&amp;_a]:underline [&amp;_a]:underline-offset-3 [&amp;_a]:hover:text-foreground [&amp;_p:not(:last-child)]:mb-4 pb-6 text-base text-ink-2 max-w-2xl" data-child-of="AccordionContent" data-o-vu9ivozx66a="">Read the warnings after each export. They list missing files, file types an EPUB can't carry, pages that rendered empty, dropped links, and remote images the browser never loaded.</div></div></div>
+</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section></div>
+    <div data-olum="{&quot;compName&quot;:&quot;Cta&quot;,&quot;compId&quot;:&quot;5uca5fqn63x&quot;}" data-child-of="Cta" data-o-5uca5fqn63x="" data-o-if="olum-no-condition">
+      <section class="bg-signal text-night" data-child-of="Cta" data-o-5uca5fqn63x="">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid lg:grid-cols-12 gap-8 items-end" data-child-of="Cta" data-o-5uca5fqn63x="">
+    <div class="lg:col-span-8 min-w-0" data-child-of="Cta" data-o-5uca5fqn63x="">
+      <h2 class="text-4xl sm:text-6xl font-black tracking-[-0.035em] leading-[0.98]" data-child-of="Cta" data-o-5uca5fqn63x="">Turn your next site into a book.</h2>
+      <p class="mt-5 text-lg max-w-xl" data-child-of="Cta" data-o-5uca5fqn63x="">Get the exporter from GitHub, replace the sample pages with your own, and run one command.</p>
+    </div>
+    <div class="lg:col-span-4 min-w-0 lg:justify-self-end" data-child-of="Cta" data-o-5uca5fqn63x="">
+      <div data-olum="{&quot;compName&quot;:&quot;Anchor&quot;,&quot;compId&quot;:&quot;y268ttsics9&quot;}" data-child-of="Anchor" data-o-y268ttsics9="" data-o-if="olum-no-condition">
+      
+  <a data-slot="anchor" href="https://github.com/getxscrolla/page-to-book" aria-label="" target="_blank" rel="noopener" class="group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-transparent gap-1.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 w-full sm:w-auto h-14 px-8 text-base font-semibold rounded-md bg-cobalt text-white hover:bg-cobalt-deep" aria-disabled="false" data-child-of="Anchor" data-o-y268ttsics9="">Get the code on GitHub</a>
+</div>
+      <p class="mt-3 text-sm" data-child-of="Cta" data-o-5uca5fqn63x=""><code class="font-mono font-semibold" data-child-of="Cta" data-o-5uca5fqn63x="">npm run epub</code> <span class="text-night/70" data-child-of="Cta" data-o-5uca5fqn63x="">Needs Node and npm. Puppeteer installs Chrome for you.</span></p>
+    </div>
+  </div>
+</section></div>
+  </main>
+
+  <div data-olum="{&quot;compName&quot;:&quot;Footer&quot;,&quot;compId&quot;:&quot;ydjvxj1094p&quot;}" data-child-of="Footer" data-o-ydjvxj1094p="" data-o-if="olum-no-condition">
+      <footer class="bg-paper border-t border-line pt-14 pb-10" data-child-of="Footer" data-o-ydjvxj1094p="">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-child-of="Footer" data-o-ydjvxj1094p="">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4" data-child-of="Footer" data-o-ydjvxj1094p="">
+      <div class="sm:col-span-2 min-w-0" data-child-of="Footer" data-o-ydjvxj1094p="">
+        <div data-olum="{&quot;compName&quot;:&quot;Logo&quot;,&quot;compId&quot;:&quot;fjw7dke34s&quot;}" data-child-of="Logo" data-o-fjw7dke34s="" data-o-if="olum-no-condition">
+      <a href="#main" class="flex items-center gap-2.5 text-ink" data-child-of="Logo" data-o-fjw7dke34s="">
+  
+  <svg viewBox="0 0 32 32" class="w-8 h-8 shrink-0" aria-hidden="true" data-child-of="Logo" data-o-fjw7dke34s="">
+    <rect width="32" height="32" rx="6" fill="#2331d4" data-child-of="Logo" data-o-fjw7dke34s=""></rect>
+    <path d="M9 7h11l4 4v14H9z" fill="#ffffff" data-child-of="Logo" data-o-fjw7dke34s=""></path>
+    <path d="M20 7v4h4" fill="#c9cdf5" data-child-of="Logo" data-o-fjw7dke34s=""></path>
+    <rect x="9" y="7" width="3.5" height="18" fill="#ffd60a" data-child-of="Logo" data-o-fjw7dke34s=""></rect>
+  </svg>
+  <span class="text-lg font-extrabold tracking-tight" data-child-of="Logo" data-o-fjw7dke34s="">Page to Book</span>
+</a></div>
+        <p class="text-sm text-ink-2 mt-4 max-w-xs leading-relaxed" data-child-of="Footer" data-o-ydjvxj1094p="">An HTML/CSS to EPUB exporter. Build any web app, export it as an ebook.</p>
+        <ul class="flex items-center gap-2 mt-5" data-child-of="Footer" data-o-ydjvxj1094p="">
+          
+            <li key="GitHub" data-child-of="Footer" data-o-ydjvxj1094p="">
+              <div data-olum="{&quot;compName&quot;:&quot;Anchor&quot;,&quot;compId&quot;:&quot;y268ttsics9&quot;}" data-child-of="Anchor" data-o-y268ttsics9="" data-o-if="olum-no-condition">
+      
+  <a data-slot="anchor" href="https://github.com/getxscrolla/page-to-book" aria-label="GitHub" target="_blank" rel="noopener" class="group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border-border bg-background hover:bg-muted size-9 w-10 h-10 text-ink-2 hover:text-ink" aria-disabled="false" data-child-of="Anchor" data-o-y268ttsics9=""><div data-olum="{&quot;compName&quot;:&quot;Icon&quot;,&quot;compId&quot;:&quot;a7da2tm8c58&quot;}" data-child-of="Icon" data-o-a7da2tm8c58="" data-o-if="olum-no-condition">
+      <span class="relative top-[2px] inline-flex items-center justify-center [&amp;_svg]:w-full [&amp;_svg]:h-full [&amp;_svg]:text-current [&amp;_svg]:stroke-current [&amp;_svg]:pointer-events-none w-4 h-4" data-child-of="Icon" data-o-a7da2tm8c58=""><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 512 512" data-child-of="Icon" data-o-a7da2tm8c58=""><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21" data-child-of="Icon" data-o-a7da2tm8c58=""></path></svg></span></div></a>
+</div>
+            </li>
+          
+        </ul>
+      </div>
+
+      
+        <nav aria-label="On this page" class="min-w-0" key="On this page" data-child-of="Footer" data-o-ydjvxj1094p="">
+          <h2 class="text-sm font-bold text-ink" data-child-of="Footer" data-o-ydjvxj1094p="">On this page</h2>
+          <ul class="mt-4 space-y-3" data-child-of="Footer" data-o-ydjvxj1094p="">
+            
+              <li key="How it works" data-child-of="Footer" data-o-ydjvxj1094p="">
+                
+                  <a href="#how-it-works" class="text-sm text-ink-2 hover:text-cobalt-ink transition-colors" data-child-of="Footer" data-o-ydjvxj1094p="">How it works</a>
+                
+                
+              </li>
+            
+              <li key="What it keeps" data-child-of="Footer" data-o-ydjvxj1094p="">
+                
+                  <a href="#features" class="text-sm text-ink-2 hover:text-cobalt-ink transition-colors" data-child-of="Footer" data-o-ydjvxj1094p="">What it keeps</a>
+                
+                
+              </li>
+            
+              <li key="Config" data-child-of="Footer" data-o-ydjvxj1094p="">
+                
+                  <a href="#config" class="text-sm text-ink-2 hover:text-cobalt-ink transition-colors" data-child-of="Footer" data-o-ydjvxj1094p="">Config</a>
+                
+                
+              </li>
+            
+              <li key="FAQ" data-child-of="Footer" data-o-ydjvxj1094p="">
+                
+                  <a href="#faq" class="text-sm text-ink-2 hover:text-cobalt-ink transition-colors" data-child-of="Footer" data-o-ydjvxj1094p="">FAQ</a>
+                
+                
+              </li>
+            
+          </ul>
+        </nav>
+      
+        <nav aria-label="Project" class="min-w-0" key="Project" data-child-of="Footer" data-o-ydjvxj1094p="">
+          <h2 class="text-sm font-bold text-ink" data-child-of="Footer" data-o-ydjvxj1094p="">Project</h2>
+          <ul class="mt-4 space-y-3" data-child-of="Footer" data-o-ydjvxj1094p="">
+            
+              <li key="Source on GitHub" data-child-of="Footer" data-o-ydjvxj1094p="">
+                
+                  <a href="https://github.com/getxscrolla/page-to-book" target="_blank" rel="noopener" class="text-sm text-ink-2 hover:text-cobalt-ink transition-colors" data-child-of="Footer" data-o-ydjvxj1094p="">Source on GitHub</a>
+                
+                
+              </li>
+            
+          </ul>
+        </nav>
+      
+    </div>
+
+    <p class="mt-12 pt-6 border-t border-line text-sm text-ink-2" data-child-of="Footer" data-o-ydjvxj1094p="">© 2026 Page to Book</p>
+  </div>
+</footer></div>
+</div></div></div>
+
+
+</body></html>

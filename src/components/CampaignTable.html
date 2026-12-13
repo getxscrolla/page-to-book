@@ -1,0 +1,75 @@
+<script>
+  // A mock of Ads Manager's campaigns table: one campaign per country.
+  const campaigns = [
+    { flag: "🇩🇪", name: "Germany & Austria" },
+    { flag: "🇷🇴", name: "Romania" },
+    { flag: "🇦🇺", name: "Australia" },
+    { flag: "🇬🇷", name: "Greece" },
+    { flag: "🇨🇭", name: "Switzerland (Italian)" },
+    { flag: "🇨🇭", name: "Switzerland (French)" },
+    { flag: "🇨🇦", name: "Canada" },
+    { flag: "🇩🇰", name: "Denmark" },
+    { flag: "🇳🇴", name: "Norway" },
+  ];
+</script>
+
+<!-- Wider inside than the card: the right edge is clipped on purpose, the way a
+     screenshot of the real table is. -->
+<div class="overflow-hidden rounded-2xl border-2 border-[#c6dcfb] bg-white text-[#1c1e21] shadow-[0_8px_26px_rgba(8,102,255,0.14)]">
+  <div class="min-w-[400px]">
+    <!-- tabs -->
+    <div class="flex h-8 bg-[#f1f4f8]">
+      <div class="flex w-[215px] shrink-0 items-center gap-2 rounded-tl-[14px] bg-white px-3 text-[12px] font-bold text-[#0a6cc4]">
+        <svg viewBox="0 0 20 20" class="size-[15px]" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#0a6cc4" /><path d="M10 4.5 15.5 15h-3L10 10.2 7.5 15h-3Z" fill="#fff" /></svg>
+        Campaigns
+      </div>
+      <div class="flex items-center gap-2 px-3 text-[12px] font-bold">
+        <svg viewBox="0 0 20 20" class="size-[15px]" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5.5" cy="5.5" r="3" /><circle cx="14.5" cy="5.5" r="3" /><circle cx="5.5" cy="14.5" r="3" /><circle cx="14.5" cy="14.5" r="3" /></svg>
+        Ad sets
+      </div>
+    </div>
+
+    <!-- toolbar -->
+    <div class="flex h-9 items-center gap-1.5 border-t border-[#e3e8ef] px-0 text-[11px] font-semibold">
+      <span class="flex h-[26px] items-center gap-1 rounded-md bg-[#0b6b4a] px-2 text-white">
+        <svg viewBox="0 0 20 20" class="size-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14" /></svg>
+        Create
+      </span>
+      <span class="flex h-[26px] items-center gap-1 rounded-md border border-[#dde3ea] px-2 text-[#9aa3b0]">
+        <svg viewBox="0 0 20 20" class="size-3" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="3" width="10" height="12" rx="2" /><path d="M4 7v9h8" /></svg>
+        Duplicate
+      </span>
+      <span class="flex h-[26px] items-center gap-1 rounded-md border border-[#dde3ea] px-2 text-[#9aa3b0]">
+        <svg viewBox="0 0 20 20" class="size-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 1-4 8-8 3 3-8 8Z" /></svg>
+        Edit
+      </span>
+      <span class="mx-0.5 h-5 w-px bg-[#dde3ea]"></span>
+      <span class="flex h-[26px] items-center gap-1 rounded-md border border-[#c9d0da] px-2 text-[#1c1e21]">
+        <svg viewBox="0 0 20 20" class="size-3 text-[#8b5cf6]" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="2.6 2.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /></svg>
+        Analyze
+      </span>
+      <span class="flex h-[26px] items-center gap-1 rounded-md border border-[#c9d0da] px-2 text-[#1c1e21]">
+        <svg viewBox="0 0 20 20" class="size-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h4M9 3v5l-5 8h12l-5-8V3" /></svg>
+        A/B test
+      </span>
+    </div>
+
+    <!-- header -->
+    <div class="grid h-[34px] grid-cols-[28px_66px_1fr] items-center border-y border-[#e3e8ef] text-[11px] font-bold">
+      <span class="ml-[3px] size-[15px] rounded-[4px] border border-[#d3d9e2] bg-white"></span>
+      <span class="flex h-full items-center justify-center gap-1.5 border-x border-[#e3e8ef] leading-[1.15]">Off /<br />On <span class="text-[10px]">⇅</span></span>
+      <span class="flex items-center justify-between pr-4 pl-3"><span>Campaign <span class="text-[10px]">⇅</span></span><span class="text-[8px]">▼</span></span>
+    </div>
+
+    <!-- rows -->
+    <for each="(row, i) of campaigns">
+      <div class="grid h-8 grid-cols-[28px_66px_1fr] items-center {i % 2 === 1 ? 'bg-[#f4f6f9]' : 'bg-white'}">
+        <span class="ml-[3px] size-[15px] rounded-[4px] border border-[#d3d9e2] bg-white"></span>
+        <span class="flex justify-center">
+          <span class="relative h-[13px] w-[27px] rounded-full bg-[#cbdcee]"><span class="absolute top-1/2 -right-px size-[15px] -translate-y-1/2 rounded-full bg-[#0a6cc4]"></span></span>
+        </span>
+        <span class="flex items-center gap-1.5 pl-3 text-[11.5px] font-medium text-[#1a62b8]"><span class="text-[10px] leading-none">{row.flag}</span>{row.name}</span>
+      </div>
+    </for>
+  </div>
+</div>

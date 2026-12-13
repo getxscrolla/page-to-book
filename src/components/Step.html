@@ -1,0 +1,18 @@
+<script>
+  import { props } from "olum";
+  // num/title/desc fill the left column; children is the visual on the right.
+  // first drops the divider above the row, wide gives the visual 337px, not 283.
+  const { num, title, desc, first, wide, children } = props();
+</script>
+
+<section class="flex flex-auto flex-col justify-center gap-4 py-3 md:flex-row md:items-center md:justify-between md:gap-6 {first ? '' : 'border-t border-hair'}">
+  <div class="flex gap-3 md:flex-1">
+    <span class="mt-px flex size-6 shrink-0 items-center justify-center rounded-md bg-meta text-[13px] leading-none font-bold text-white">{num}</span>
+    <div>
+      <h2 class="text-[19px] leading-6 font-bold tracking-[-0.015em] text-navy">{title}</h2>
+      <p class="mt-2 text-[13px] leading-[1.55] font-medium text-copy">{desc}</p>
+    </div>
+  </div>
+
+  <div class="w-full md:shrink-0 {wide ? 'md:w-[337px]' : 'md:w-[283px]'}">{children}</div>
+</section>

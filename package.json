@@ -1,0 +1,44 @@
+{
+  "name": "miracle",
+  "description": "HTML/CSS to EPUB: build any web app, export it as an ebook",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run css && concurrently -k -n css,app -c magenta,green \"npm run css:watch\" \"npm run dev:app\"",
+    "build": "npm run css && olum-compiler build",
+    "start": "olum-compiler start",
+    "css": "tailwindcss -i src/main.css -o public/main.css",
+    "css:watch": "npm run css -- --watch",
+    "dev:app": "olum-compiler dev",
+    "epub": "npm run build && node scripts/epub.mjs",
+    "epub:pack": "node scripts/epub.mjs"
+  },
+  "olum": {
+    "SITE_URL": "https://www.olumjs.top",
+    "SSG_DELAY": 500,
+    "alias": {
+      "@": "./src"
+    }
+  },
+  "keywords": [
+    "olum"
+  ],
+  "author": "Eissa Saber",
+  "license": "ISC",
+  "dependencies": {
+    "olum": "^0.10.1",
+    "olum-router": "^0.5.3",
+    "olum-store": "^0.1.0",
+    "olum-transition": "^0.2.1",
+    "tailwind-merge": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "concurrently": "^10.0.5",
+    "olum-compiler": "^2.1.0",
+    "olum-devtool": "^1.0.5",
+    "puppeteer": "^25.10.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.2.2"
+  }
+}

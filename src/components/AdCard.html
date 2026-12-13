@@ -1,0 +1,42 @@
+<script>
+  import { props } from "olum";
+  // An ad creative with its result bar. No `src` = a winner nobody gets to see:
+  // a blurred stand-in with "NOT SHARING THIS ONE" on top. `mock` picks which of
+  // the two stand-ins ("a" dark/warm, "b" blue band on white). `good` = green bar.
+  const { src, mock = "a", label, roas, good } = props();
+</script>
+
+<figure class="w-[119px] overflow-hidden rounded-[10px] bg-white shadow-[0_1px_4px_rgba(11,18,51,0.18)]">
+  <div class="relative h-[147px] overflow-hidden bg-white">
+    <if when="src">
+      <img src="{src}" alt="" class="size-full object-cover" />
+    </if>
+    <else>
+      <if when="mock === 'a'">
+        <div class="absolute -inset-2 blur-[6px]" style="background: linear-gradient(180deg, #34457f 0%, #5e78b4 22%, #7d93c5 38%, #3f7c82 52%, #5c4a3a 60%, #3a2515 100%)">
+          <div class="absolute top-[22%] left-[24%] h-[20%] w-[30%] rounded-full bg-[#d4772f]"></div>
+          <div class="absolute top-[11%] left-[16%] h-[8%] w-[60%] rounded-full bg-[#b9a064]/60"></div>
+          <div class="absolute top-[53%] right-[16%] left-[22%] h-[25%] bg-[#d6b95c]"></div>
+        </div>
+      </if>
+      <else>
+        <div class="absolute -inset-2 blur-[6px]">
+          <div class="absolute top-[9%] left-[26%] h-[6%] w-[48%] rounded-full bg-slate-400/70"></div>
+          <div class="absolute top-[17%] left-[36%] h-[4%] w-[28%] rounded-full bg-slate-300/80"></div>
+          <div class="absolute inset-x-0 top-[24%] h-[42%]" style="background: linear-gradient(90deg, #3a52b4 0%, #5f5fb0 45%, #d08a55 100%)">
+            <div class="absolute top-[30%] left-[8%] h-[30%] w-[22%] rounded-full bg-[#e3a96a]/80"></div>
+            <div class="absolute top-[40%] right-[10%] h-[30%] w-[26%] rounded-full bg-[#8d5a3a]/80"></div>
+          </div>
+          <div class="absolute top-[74%] left-[22%] h-[4%] w-[56%] rounded-full bg-slate-400/70"></div>
+          <div class="absolute top-[82%] left-[32%] h-[4%] w-[36%] rounded-full bg-slate-300/80"></div>
+        </div>
+      </else>
+      <p class="absolute inset-x-[10px] top-1/2 -translate-y-1/2 rounded-lg bg-[#27366f]/85 px-2 py-[7px] text-center text-[8.5px] leading-[1.35] font-extrabold tracking-wide text-white uppercase">Not sharing<br />this one</p>
+    </else>
+  </div>
+
+  <figcaption class="flex h-[17px] items-center justify-between px-2 text-[7.5px] font-extrabold text-white {good ? 'bg-ok' : 'bg-bad'}">
+    <span>{label}</span>
+    <span>ROAS {roas}</span>
+  </figcaption>
+</figure>

@@ -1,0 +1,96 @@
+<head>
+  <title>What actually wins — 2 of 2</title>
+  <meta name="description" content="From my own ads. Winners blurred, losers shown." />
+</head>
+
+<script>
+  import Sheet from "@/components/Sheet";
+  import Step from "@/components/Step";
+  import AdCard from "@/components/AdCard";
+
+  // Rule 8: the three screens an ad can pretend to be.
+  const phones = ["Lock screen", "Notes", "Input field"];
+  const noteRows = [1, 2, 3, 4, 5];
+
+  // Rule 10: one winner, sixteen languages.
+  const flags = ["🇬🇧", "🇩🇪", "🇫🇷", "🇮🇹", "🇪🇸", "🇳🇱", "🇵🇱", "🇨🇿", "🇸🇰", "🇭🇷", "🇭🇺", "🇷🇴", "🇬🇷", "🇸🇪", "🇩🇰", "🇳🇴"];
+</script>
+
+<div class="min-h-screen bg-transparent px-3 py-6 sm:px-6 sm:py-10">
+  <Sheet title="What actually" accent="wins" subtitle="From my own ads. Winners blurred, losers shown." footer="Page 2 of 2 · @joshiii999">
+
+    <Step first="{true}" num="6" title="Show it. Don't label it." desc="Same couple, same ad set. Arrows that explain the product: ROAS from 4.53 to 0.96.">
+      <div class="flex gap-[7px]">
+        <AdCard mock="a" label="Without arrows" roas="4.53" good="{true}" />
+        <AdCard src="/assets/ad-arrows.png" label="With arrows" roas="0.96" />
+      </div>
+    </Step>
+
+    <Step num="7" title="Cartoon beats photoreal" desc="Photoreal AI people lost in my tests. The illustrated version won.">
+      <div class="flex gap-[7px]">
+        <AdCard src="/assets/ad-photoreal.png" label="Photoreal AI" roas="1.23" />
+        <AdCard mock="b" label="#1" roas="4.62" good="{true}" />
+      </div>
+    </Step>
+
+    <Step num="8" title="Wrap it in a phone screen" desc="Lock screen, notes, an input field. Things people already read every day.">
+      <div class="flex justify-center gap-[11px] text-[10.5px] font-bold text-navy">
+        <figure class="flex flex-col items-center gap-2.5">
+          <div class="h-[127px] w-[78px] rounded-[15px] border-[2.5px] border-navy bg-white px-2 pt-[19px]">
+            <p class="text-center text-[16px] leading-none font-extrabold tracking-[-0.01em]">21:47</p>
+            <div class="mt-3.5 rounded-md bg-info-soft px-1.5 py-[7px]">
+              <div class="h-[3px] w-[55%] rounded-full bg-meta"></div>
+              <div class="mt-[3px] h-[2.5px] w-full rounded-full bg-[#9cc0f7]"></div>
+              <div class="mt-[3px] h-[2.5px] w-[75%] rounded-full bg-[#9cc0f7]"></div>
+            </div>
+          </div>
+          <figcaption>Lock screen</figcaption>
+        </figure>
+
+        <figure class="flex flex-col items-center gap-2.5">
+          <div class="h-[127px] w-[78px] rounded-[15px] border-[2.5px] border-navy bg-white px-2.5 pt-[11px]">
+            <div class="h-[6px] w-[34px] rounded-full bg-[#f2a516]"></div>
+            <div class="mt-[7px] space-y-[5.5px]">
+              <for each="row of noteRows">
+                <div class="flex items-center gap-1.5">
+                  <span class="size-2 shrink-0 rounded-full border-2 border-[#f2a516]"></span>
+                  <span class="h-[2.5px] flex-1 rounded-full bg-[#fbc94a]"></span>
+                </div>
+              </for>
+            </div>
+          </div>
+          <figcaption>Notes</figcaption>
+        </figure>
+
+        <figure class="flex flex-col items-center gap-2.5">
+          <div class="h-[127px] w-[78px] rounded-[15px] border-[2.5px] border-navy bg-white px-2.5 pt-[27px]">
+            <div class="h-[3.5px] w-[52px] rounded-full bg-navy"></div>
+            <div class="mt-[9px] flex h-5 items-center rounded-md border-[1.5px] border-meta px-1.5"><span class="h-2.5 w-px bg-meta"></span></div>
+            <div class="mt-[9px] h-[15px] rounded-md bg-meta"></div>
+          </div>
+          <figcaption>Input field</figcaption>
+        </figure>
+      </div>
+    </Step>
+
+    <Step num="9" title="Tired winner? New scene." desc="A winner lasts about a week at full budget. Don't add money. Build a new scene in the same layout.">
+      <div class="relative text-[10.5px] font-bold text-navy">
+        <p class="absolute top-0 left-1 text-[11px]">Cost per purchase</p>
+        <svg viewBox="0 0 283 80" class="w-full" fill="none" aria-hidden="true">
+          <line x1="9" y1="74" x2="275" y2="74" stroke="#a9ccf9" stroke-width="1.2" />
+          <polyline points="8,55 47,57 87,53 125,54 163,40 276,4" stroke="#d62d2d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="172" y="17" fill="#d62d2d" font-size="17" font-weight="700" font-family="Inter, system-ui, sans-serif">2x</text>
+        </svg>
+        <div class="mt-1.5 flex justify-between px-1"><span>Day 1</span><span>Day 8</span></div>
+      </div>
+    </Step>
+
+    <Step num="10" title="Translate, don't redesign" desc="My winners run in 16 languages. Only the headline changes.">
+      <div class="grid grid-cols-8 gap-y-3 text-center text-[21px] leading-none">
+        <for each="flag of flags"><span>{flag}</span></for>
+      </div>
+      <p class="mt-3 text-[11.5px] font-bold text-navy">Same picture. One line translated.</p>
+    </Step>
+
+  </Sheet>
+</div>

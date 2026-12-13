@@ -1,0 +1,48 @@
+<script>
+  import Logo from "./Logo";
+  import Icon from "./ui/Icon/Icon";
+  import Anchor from "./ui/Anchor/Anchor";
+  import { footerContent, socialLinks } from "../utils/data";
+</script>
+
+<footer class="bg-noir border-t border-hairline pt-12 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="sm:col-span-2">
+        <Logo size="sm" />
+        <p class="text-xs text-ivory-muted mt-3 max-w-xs leading-relaxed">{footerContent.tagline}</p>
+        <ul class="flex items-center gap-2 mt-4">
+          <for each="link of socialLinks" key="link.name">
+            <li>
+              <Anchor variant="secondary" size="icon-lg" href="{link.url}" target="_blank" rel="noopener" ariaLabel="{link.name}" class="border-hairline-2 text-ivory-muted hover:bg-veil-2 hover:text-ivory">
+                <Icon icon="{link.icon}" class="w-4 h-4" />
+              </Anchor>
+            </li>
+          </for>
+        </ul>
+      </div>
+
+      <for each="column of footerContent.columns" key="column.title">
+        <nav aria-label="{column.title}">
+          <h2 class="text-[11px] font-label uppercase tracking-widest text-ivory">{column.title}</h2>
+          <ul class="mt-4 space-y-2.5">
+            <for each="link of column.links" key="link.label">
+              <li>
+                <if when="link.external">
+                  <a href="{link.href}" target="_blank" rel="noopener" class="text-xs text-ivory-muted hover:text-ivory transition-colors">{link.label}</a>
+                </if>
+                <else>
+                  <a href="{link.href}" class="text-xs text-ivory-muted hover:text-ivory transition-colors">{link.label}</a>
+                </else>
+              </li>
+            </for>
+          </ul>
+        </nav>
+      </for>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-hairline text-xs text-ivory-muted">
+      <p>{footerContent.copyright}</p>
+    </div>
+  </div>
+</footer>

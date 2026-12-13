@@ -1,0 +1,62 @@
+<script>
+  import { props, onMount } from "olum";
+  import { twMerge } from "tailwind-merge";
+
+  const { disabled = false, class: className = "", children } = props();
+
+  onMount(() => {
+    const item = host.closest('[data-slot="accordion-item"]');
+    const input = item && item.querySelector(":scope > input");
+    const btn = host.querySelector("button");
+
+    const onClick = () => {
+      if (!input || input.disabled) return;
+      // Toggle for both types: unchecking a radio is not something a user can
+      // do by clicking it (native radios only ever get checked by a click), but
+      // "single, collapsible" needs exactly that, so it's done here in JS.
+      // Checking a radio still auto-unchecks its same-name siblings natively.
+      input.checked = !input.checked;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+
+    // Open/closed is a property of the hidden input, which onClick above flips
+    // directly rather than through a re-render — so aria-expanded cannot be
+    // expressed in the markup and is wired here instead. It is re-synced from
+    // the whole accordion's change events, not just this item's: a radio item
+    // that collapses because a *sibling* opened fires no event of its own, so
+    // listening only to `input` would leave stale aria-expanded="true" behind.
+    const root = item && item.closest('[data-slot="accordion"]');
+    const panel = item && item.querySelector('[data-slot="accordion-content"]');
+
+    // Random rather than a counter: the component script runs per instance, so
+    // there is no module scope to keep a counter in, and the id only has to be
+    // unique — nothing outside this block ever refers to it by name.
+    if (panel) {
+      if (!panel.id) panel.id = `accordion-panel-${Math.random().toString(36).slice(2, 9)}`;
+      btn.setAttribute("aria-controls", panel.id);
+    }
+
+    const sync = () => btn.setAttribute("aria-expanded", input && input.checked ? "true" : "false");
+    sync();
+
+    const target = root || item;
+    if (target) target.addEventListener("change", sync);
+    btn.addEventListener("click", onClick);
+    return () => {
+      if (target) target.removeEventListener("change", sync);
+      btn.removeEventListener("click", onClick);
+    };
+  });
+
+  const base =
+    "group/accordion-trigger relative flex flex-1 items-center justify-between gap-4 rounded-lg border border-transparent py-5 text-left text-sm font-semibold text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 w-full";
+
+  const classes = () => twMerge(base, className);
+</script>
+
+<div class="flex">
+  <button type="button" data-slot="accordion-trigger" disabled="{disabled}" class="{classes()}">
+    {children}
+    <span data-slot="accordion-trigger-icon" class="shrink-0 font-label text-primary text-lg leading-none transition-transform duration-200">+</span>
+  </button>
+</div>

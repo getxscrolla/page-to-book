@@ -1,0 +1,20 @@
+<script>
+  import Anchor from "./ui/Anchor/Anchor";
+  import { ctaContent, REPO_URL } from "../utils/data";
+</script>
+
+<section class="py-16 bg-noir border-t border-hairline">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative bg-noir-2 rounded-3xl p-8 sm:p-12 text-center border border-amber/20 shadow-2xl shadow-amber/5 overflow-hidden">
+      <div class="absolute inset-0 glow"></div>
+      <div class="relative">
+        <h2 class="text-2xl sm:text-3xl font-display font-semibold">{ctaContent.title}</h2>
+        <p class="text-ivory-muted text-xs sm:text-sm mt-2 max-w-xl mx-auto">{ctaContent.subtitle}</p>
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Anchor href="{REPO_URL}" target="_blank" rel="noopener" class="w-full sm:w-auto h-auto px-6 py-3 text-xs rounded-lg shadow hover:bg-amber-dim">{ctaContent.cta}</Anchor>
+        </div>
+        <p class="text-[10px] text-ivory-muted mt-4">{ctaContent.note}</p>
+      </div>
+    </div>
+  </div>
+</section>

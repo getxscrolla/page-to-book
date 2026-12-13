@@ -1,252 +1,198 @@
 @import "./components/ui/olum-ui.css";
 
+/* ── Self-hosted fonts ──────────────────────────────────────────────────────
+   Served from /fonts instead of fonts.googleapis.com: the hero <h1> is the LCP
+   element and it is blocked on the display face, so going through a third-party
+   stylesheet on another origin cost a DNS + TLS + round trip before the font
+   request could even start. These are the variable (wght 400–700) latin subsets
+   — one file per family instead of the 12 static weights the old link pulled.
+   Re-download them with `npm run fonts` (see scripts/fonts.mjs). */
+
 @font-face {
-  font-family: Kitab-Regular;
-  src: url("./fonts/Kitab-Regular.ttf");
-}
-@font-face {
-  font-family: Kitab-Regular2;
-  src: url("./fonts/Kitab-Regular2.ttf");
-}
-@font-face {
-  font-family: Kitab-Bold;
-  src: url("./fonts/Kitab-Bold.ttf");
-}
-@font-face {
-  font-family: almushaf;
-  src: url("./fonts/almushaf.ttf");
-}
-/* arabic */
-@font-face {
-  font-family: "Tajawal";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("./fonts/Iura6YBj_oCad4k1nzSBC45I.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC;
+  src: url("/fonts/bricolage-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* latin */
 @font-face {
-  font-family: "Tajawal";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("./fonts/Iura6YBj_oCad4k1nzGBCw.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* arabic */
-@font-face {
-  font-family: "Tajawal";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./fonts/Iurf6YBj_oCad4k1l8KiHrRpiYlJ.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC;
-}
-/* latin */
-@font-face {
-  font-family: "Tajawal";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./fonts/Iurf6YBj_oCad4k1l8KiHrFpiQ.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/bricolage-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* ── Palette ────────────────────────────────────────────────────────────────
-   Borrowed from scrolla-app, which is also a reading surface, and re-tuned for
-   a mushaf. Two surfaces do the work: `--paper` is the sheet the ayahs sit on
-   and `--rail` is everything that is not the sheet, so the recitation is the
-   only lit thing on screen. The `--olum-*` block re-points olum-ui's tokens at
-   these names, which is what keeps any component added later in this warm
-   family instead of shadcn's neutral one. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+
+/* Metric-matched fallbacks. `font-display: swap` means the first paint uses a
+   local face, so without these the text reflows when the webfont lands — most
+   visibly on the hero <h1>. The overrides scale Arial (Liberation Sans is
+   metric-compatible on Linux) so each occupies the same box as the real face;
+   numbers are computed from each font's hmtx/hhea tables against Arial's
+   frequency-weighted average advance (@capsizecss/metrics is the source). */
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 105.43%;
+  ascent-override: 88.21%;
+  descent-override: 25.61%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 91.03%;
+  ascent-override: 106.42%;
+  descent-override: 26.50%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Bricolage Fallback", system-ui, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  /* Small uppercase labels (eyebrows, badges, footer headings) are Inter and
+     carry their character from case and tracking. Commands and config get a
+     system monospace stack rather than a third download. */
+  --font-label: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --color-noir: #14130f;
+  --color-noir-2: #1c1a15;
+  --color-noir-3: #241f19;
+  --color-ivory: #ede8dd;
+  --color-ivory-muted: #9c968a;
+  --color-ink: #14130f;
+  /* Accents come in two flavours. -solid is the *fill* — it always stays bright
+     because it carries dark `text-ink` on top and reads the same on either
+     ground. Bare --color-amber / --color-teal are the *ink* accents (text,
+     icons, hairlines) and get darkened under .light, where the bright tone
+     only manages 1.9:1 against the cream background. */
+  --color-amber: #f2a65a;
+  --color-amber-solid: #f2a65a;
+  --color-amber-dim: #b97a3a;
+  --color-teal: #6fa8a0;
+  --color-hairline: rgba(255, 255, 255, 0.05);
+  --color-hairline-2: rgba(255, 255, 255, 0.1);
+  --color-veil: rgba(255, 255, 255, 0.05);
+  --color-veil-2: rgba(255, 255, 255, 0.1);
+  --color-veil-3: rgba(255, 255, 255, 0.15);
+}
+
+/* The warm palette, layered over the olum-ui tokens so Button,
+   Badge, Accordion, Card, etc. pick it up automatically. Dark is the default
+   (matches the source design); .light overrides both sets of variables. */
 :root {
-  --paper: #fffdf9; /* the sheet the page is printed on */
-  --rail: #f3efe7; /* the desk the sheet lies on */
-  --ink: #1d1a14; /* the ayah text */
-  --ink-2: #5f594c; /* surah names, secondary labels */
-  --ink-3: #837c6c; /* the faintest text: juz, page number */
-  --line: #e6dfd0; /* structural rules and the sheet's edge */
-  --line-2: #f0eadd; /* the fill under a pressed control */
-  --brand: #88510a; /* ayah marks and the active theme button */
-  --brand-soft: #f5ead8;
-
   --olum-radius: 0.625rem;
-  --olum-background: var(--paper);
-  --olum-foreground: var(--ink);
-  --olum-primary: var(--brand);
-  --olum-primary-foreground: #fdfaf6;
-  --olum-secondary: var(--line-2);
-  --olum-secondary-foreground: var(--ink);
-  --olum-muted: var(--line);
-  --olum-muted-foreground: var(--ink-2);
-  --olum-accent: var(--brand-soft);
-  --olum-accent-foreground: var(--brand);
-  --olum-border: var(--line);
-  --olum-ring: color-mix(in srgb, var(--brand) 45%, transparent);
+  --olum-background: var(--color-noir);
+  --olum-foreground: var(--color-ivory);
+  /* -solid, not -amber: the default Button/Anchor/Badge variant pairs this with
+     --olum-primary-foreground (ink), so it has to stay the bright fill. */
+  --olum-primary: var(--color-amber-solid);
+  --olum-primary-foreground: var(--color-ink);
+  --olum-secondary: var(--color-veil);
+  --olum-secondary-foreground: var(--color-ivory);
+  --olum-muted: var(--color-noir-2);
+  --olum-muted-foreground: var(--color-ivory-muted);
+  --olum-accent: var(--color-veil-2);
+  --olum-accent-foreground: var(--color-ivory);
+  --olum-border: var(--color-hairline-2);
+  --olum-ring: var(--color-amber);
+  color-scheme: dark;
 }
 
-/* The lamp turned down rather than off: the cream of an old printed mushaf.
-   The ink ramp is stepped to roughly the same contrast against paper that the
-   light theme has against white, so nothing reads fainter here than there. */
-.warm {
-  --paper: #f6ecd6;
-  --rail: #eadfc4;
-  --ink: #23190a;
-  --ink-2: #574a30;
-  --ink-3: #6f6246;
-  --line: #dccfae;
-  --line-2: #e6dabb;
-  --brand: #7a4708;
-  --brand-soft: #ecdfc4;
+html.light {
+  color-scheme: light;
+
+  --color-noir: #faf7f0;
+  --color-noir-2: #f1ecdf;
+  --color-noir-3: #e8e0cc;
+  --color-ivory: #1c1a15;
+  /* Every one of these clears WCAG AA (4.5:1) against all three light grounds
+     — noir, noir-2 and the noir-3 that cards hover to. The bright dark-mode
+     values managed 1.9:1 (amber) and 2.5:1 (teal) against the cream. */
+  --color-ivory-muted: #635d4e; /* 6.12 / 5.55 / 4.98 */
+  --color-amber: #8a500c; /* 6.07 / 5.51 / 4.94 */
+  --color-teal: #35665e; /* 6.11 / 5.54 / 4.97 */
+  --color-hairline: rgba(20, 19, 15, 0.08);
+  --color-hairline-2: rgba(20, 19, 15, 0.14);
+  --color-veil: rgba(20, 19, 15, 0.04);
+  --color-veil-2: rgba(20, 19, 15, 0.07);
+  --color-veil-3: rgba(20, 19, 15, 0.1);
 }
 
-/* Same room, lamp off. The surfaces swap order: in daylight the desk sits a
-   step below the sheet, at night it sits a step above it. olum-ui.css ships its
-   own `.dark` block, so every token it sets there has to be re-pointed or the
-   components drop back to a neutral grey while the page around them stays
-   warm. */
-.dark {
-  --paper: #14120e;
-  --rail: #0e0d0a;
-  --ink: #f1ece3;
-  --ink-2: #a49d91;
-  --ink-3: #857e72;
-  --line: #292420;
-  --line-2: #201c18;
-  --brand: #e2a463;
-  --brand-soft: #2b2117;
-
-  --olum-background: var(--paper);
-  --olum-foreground: var(--ink);
-  --olum-primary: var(--brand);
-  --olum-primary-foreground: #14120e;
-  --olum-secondary: var(--line-2);
-  --olum-secondary-foreground: var(--ink);
-  --olum-muted: var(--line);
-  --olum-muted-foreground: var(--ink-2);
-  --olum-accent: var(--brand-soft);
-  --olum-accent-foreground: var(--brand);
-  --olum-border: var(--line);
-  --olum-ring: color-mix(in srgb, var(--brand) 45%, transparent);
+html {
+  /* offsets anchor jumps so a section's heading doesn't land under the sticky h-16 header */
+  scroll-padding-top: 5rem;
 }
 
-/* `warm:` alongside olum-ui's `dark:`, for the rare rule a token can't carry. */
-@custom-variant warm (&:where(.warm, .warm *));
-
-@theme inline {
-  /* Tajawal for chrome -- labels, numbers, buttons. The mushaf face is for
-     scripture only, and reads badly at 11px in a button. */
-  --font-sans: "Tajawal", system-ui, -apple-system, sans-serif;
-  --font-mushaf: almushaf, "Kitab-Regular", serif;
-  --font-kitab: "Kitab-Regular", serif;
-
-  --color-paper: var(--paper);
-  --color-rail: var(--rail);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-line: var(--line);
-  --color-line-2: var(--line-2);
-  --color-brand: var(--brand);
-  --color-brand-soft: var(--brand-soft);
-}
-
-@layer base {
-  body {
-    font-family: var(--font-sans);
-    background-color: transparent;
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* The one thing that must not follow the UI font. */
-  [dir="rtl"].mushaf,
-  .mushaf {
-    font-family: var(--font-mushaf);
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
+/* The hover/colour transitions and the accordion's grid-rows animation are all
+   opt-in the other way round, so kill them wholesale rather than auditing every
+   utility class. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* olum-ui paints the accordion's +/x glyph with `text-primary`, i.e. the *fill*
+   amber — which is 1.9:1 against the light card it sits on. It is ink here, not
+   a fill, so point it at the theme-aware accent instead of forking the
+   primitive. */
+[data-slot="accordion-trigger-icon"] {
+  color: var(--color-amber);
+}
+
+.glow {
+  background: radial-gradient(circle at 50% 30%, rgba(242, 166, 90, 0.18), transparent 65%);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-noir);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-amber-dim);
+  border-radius: 999px;
+}
+
+/* olum wraps every component instance in a plain <div>, so inside a flex or
+   grid container that wrapper -- not the component's own root -- becomes the
+   item, and `flex-1` / `ml-auto` / `w-full` on the component land one level too
+   deep. `.shell` takes the wrappers back out of layout (as in the app). */
 @layer components {
-  /* olum wraps every component instance in a plain <div>, so inside a flex or
-     grid container that wrapper -- not the component's own root -- becomes the
-     item, and `w-full` / `flex-1` on the component land one level too deep.
-     `.shell` takes the wrapper back out of layout. (The carousel on / hits the
-     same problem and solves it inline with an arbitrary variant; this is the
-     reusable form.) */
   .shell > [data-olum] {
     display: contents;
   }
-
-  /* Small, spaced, never competing with the scripture: the juz readout, the
-     word above a surah name, the page number under the sheet. */
-  .eyebrow {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.12em;
-  }
-
-  /* The end-of-ayah mark. A ring rather than the ۝ glyph: the glyph's size and
-     baseline vary wildly between the fonts this project bundles, and a mark
-     that shifts every third ayah reads as a defect. Sized in `em` so it grows
-     with the scripture around it and never breaks the line rhythm.
-
-     The number lives in its own nested span rather than sizing the ring
-     itself: `width`/`height` in `em` resolve against the *element's own*
-     font-size, so shrinking the ring's font-size to print a small digit was
-     shrinking the ring right along with it -- a small ring around a small
-     digit reads as neither round nor centered. Splitting them lets the ring
-     stay sized off the verse text while the digit gets its own, larger,
-     ratio. */
-  .ayah-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5em;
-    height: 1.5em;
-    margin: 0 0.15em;
-    border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent);
-    border-radius: 9999px;
-    background-color: var(--brand-soft);
-    vertical-align: middle;
-    user-select: none;
-  }
-
-  .ayah-mark-num {
-    color: var(--brand);
-    font-family: var(--font-sans);
-    font-size: 0.6em;
-    font-weight: 500;
-    line-height: 1;
-    position: relative;
-    top: 2.5px;
-  }
-
-  /* Same ring, same digit size, but the page number under the sheet isn't an
-     ayah mark -- a flat neutral fill keeps it from reading as one more verse
-     ending. */
-  .ayah-mark-page {
-    background-color: transparent;
-  }
-}
-
-/* ── Infographic palette ────────────────────────────────────────────────────
-   The two "Meta ads" pages are a fixed light design (they are meant to be read,
-   screenshotted and shared as-is), so they take their own tokens instead of the
-   paper/ink theme above, which follows the reader's light / warm / dark choice. */
-@theme {
-  --font-inter: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-  --color-meta: #0866ff; /* Meta blue: rules, badges, accents */
-  --color-navy: #0b1233; /* headings */
-  --color-navy-2: #1b2f78; /* handle + subtitle */
-  --color-copy: #3c4458; /* body copy */
-  --color-hair: #e3e9f3; /* row dividers */
-  --color-ok: #0d9460; /* good */
-  --color-ok-soft: #e6f7ee;
-  --color-bad: #d62d2d; /* bad / kill */
-  --color-bad-soft: #fdecec;
-  --color-info-soft: #eaf1fe;
-  --color-pill: #e12d2a; /* the countdown pill */
 }

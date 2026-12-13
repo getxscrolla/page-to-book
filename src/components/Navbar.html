@@ -1,0 +1,95 @@
+<script>
+  import Logo from "./Logo";
+  import Anchor from "./ui/Anchor/Anchor";
+  import Icon from "./ui/Icon/Icon";
+  import { Sun, Moon, Menu, X } from "olum-icons/lucide";
+  import { navLinks, navbarContent, REPO_URL } from "../utils/data";
+  import { theme } from "../utils/theme";
+
+  const MENU_ID = "mobile-nav";
+
+  // Below lg the links live in this panel instead of the header row.
+  const state = { menuOpen: false };
+
+  const toggleMenu = () => (state.menuOpen = !state.menuOpen);
+  const closeMenu = () => (state.menuOpen = false);
+
+  // Every link here jumps within the page and none unmounts the Navbar, so the
+  // panel has to be told to close.
+  const onPanelClick = (e) => {
+    if (e.target.closest("a")) closeMenu();
+  };
+
+  const onKeydown = (e) => {
+    if (e.key === "Escape" && state.menuOpen) closeMenu();
+  };
+</script>
+
+<header onkeydown="onKeydown($event)" class="sticky top-0 z-50 bg-noir/85 backdrop-blur-md border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- On the narrowest phones the mark stands alone, to make room for the
+         controls; the name stays for screen readers. -->
+    <div class="max-[400px]:[&_a>span]:sr-only">
+      <Logo />
+    </div>
+
+    <nav aria-label="{navbarContent.primaryNavLabel}" class="hidden lg:flex items-center gap-8 text-sm font-medium text-ivory-muted">
+      <for each="link of navLinks" key="link.href">
+        <a href="{link.href}" class="hover:text-ivory transition-colors">{link.label}</a>
+      </for>
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-3">
+      <button
+        type="button"
+        onclick="theme.toggle()"
+        aria-pressed="{theme.isLight}"
+        aria-label="{theme.isLight ? navbarContent.themeToggleLabel.whenLight : navbarContent.themeToggleLabel.whenDark}"
+        class="w-9 h-9 flex items-center justify-center rounded-lg bg-veil hover:bg-veil-2 border border-hairline-2 transition-colors cursor-pointer"
+      >
+        <if when="theme.isLight">
+          <Icon icon="{Sun}" class="w-4 h-4 text-ivory" />
+        </if>
+        <else>
+          <Icon icon="{Moon}" class="w-4 h-4 text-ivory" />
+        </else>
+      </button>
+
+      <Anchor href="{REPO_URL}" target="_blank" rel="noopener" class="h-auto px-3 sm:px-4 py-2.5 text-sm whitespace-nowrap rounded-lg hover:bg-amber-dim">{navbarContent.getStarted}</Anchor>
+
+      <button
+        type="button"
+        onclick="toggleMenu()"
+        aria-expanded="{state.menuOpen}"
+        aria-controls="{MENU_ID}"
+        aria-label="{state.menuOpen ? navbarContent.menuLabel.close : navbarContent.menuLabel.open}"
+        class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-veil hover:bg-veil-2 border border-hairline-2 transition-colors cursor-pointer"
+      >
+        <if when="state.menuOpen">
+          <Icon icon="{X}" class="w-4 h-4 text-ivory" />
+        </if>
+        <else>
+          <Icon icon="{Menu}" class="w-4 h-4 text-ivory" />
+        </else>
+      </button>
+    </div>
+  </div>
+
+  <!-- Always in the DOM and hidden with `hidden`, so the toggle's aria-controls
+       never points at an element that doesn't exist. -->
+  <nav
+    id="{MENU_ID}"
+    hidden="{!state.menuOpen}"
+    onclick="onPanelClick($event)"
+    aria-label="{navbarContent.primaryNavLabel}"
+    class="lg:hidden border-t border-hairline bg-noir"
+  >
+    <ul class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col">
+      <for each="link of navLinks" key="link.href">
+        <li class="border-b border-hairline last:border-b-0">
+          <a href="{link.href}" class="block py-3.5 text-sm font-medium text-ivory-muted hover:text-ivory transition-colors">{link.label}</a>
+        </li>
+      </for>
+    </ul>
+  </nav>
+</header>

@@ -6,7 +6,7 @@
   const handleClick = (e) => onclick && onclick(e);
 
   const classes = () =>
-    twMerge("inline-flex items-center justify-center relative top-1", "[&_svg]:w-full [&_svg]:h-full [&_svg]:text-current [&_svg]:stroke-current [&_svg]:pointer-events-none", className);
+    twMerge("relative top-[2px] inline-flex items-center justify-center", "[&_svg]:w-full [&_svg]:h-full [&_svg]:text-current [&_svg]:stroke-current [&_svg]:pointer-events-none", className);
 </script>
 
 <span html="icon" class="{classes()}" onclick="handleClick()"></span>

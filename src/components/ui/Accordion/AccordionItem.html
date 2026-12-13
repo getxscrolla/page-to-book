@@ -1,0 +1,25 @@
+<script>
+  import { props } from "olum";
+  import { twMerge } from "tailwind-merge";
+
+  const { name = "accordion", type = "checkbox", defaultOpen = false, disabled = false, class: className = "", children } = props();
+
+  // Each item is its own bordered, rounded box (rather than rows in one
+  // divided list) — bg-background/bg-muted swap on open comes straight from
+  // the theme tokens, same as the site's "open:bg-noir-2" boxed FAQ look.
+  const base =
+    "group/accordion-item rounded-xl border border-border bg-background px-5 transition-colors has-[>input:checked]:bg-muted " +
+    "[&>*:has([data-slot=accordion-content])]:grid [&>*:has([data-slot=accordion-content])]:grid-rows-[0fr] [&>*:has([data-slot=accordion-content])]:transition-[grid-template-rows] " +
+    "has-[>input:checked]:[&>*:has([data-slot=accordion-content])]:grid-rows-[1fr] " +
+    "has-[>input:checked]:[&_[data-slot=accordion-trigger-icon]]:rotate-45";
+
+  const classes = () => twMerge(base, className);
+</script>
+
+<!-- The input only holds open/closed state for the CSS; the trigger button
+     (with aria-expanded) is the control. Hidden from assistive tech and out of
+     the tab order, or keyboard users land on an invisible, unlabeled radio. -->
+<div data-slot="accordion-item" class="{classes()}">
+  <input type="{type}" aria-hidden="true" tabindex="-1" name="{name}" class="peer sr-only" checked="{defaultOpen}" disabled="{disabled}" />
+  {children}
+</div>

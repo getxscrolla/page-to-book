@@ -1,0 +1,25 @@
+<script>
+  import { steps, howItWorksContent } from "../utils/data";
+</script>
+
+<section id="how-it-works" class="py-20 bg-noir-2/40 border-t border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-xs font-label uppercase tracking-widest text-amber">{howItWorksContent.eyebrow}</span>
+      <h2 class="text-3xl font-display font-semibold mt-3">{howItWorksContent.title}</h2>
+      <p class="mt-2 text-ivory-muted text-sm">{howItWorksContent.subtitle}</p>
+    </div>
+
+    <div class="relative grid md:grid-cols-3 gap-10 md:gap-6">
+      <div class="hidden md:block absolute top-6 left-[16.5%] right-[16.5%] h-px bg-amber/40"></div>
+
+      <for each="step of steps" key="step.n">
+        <div class="relative text-center md:text-start">
+          <div class="relative z-10 w-12 h-12 rounded-full bg-amber-solid text-ink font-display font-bold flex items-center justify-center mx-auto md:mx-0 mb-5">{step.n}</div>
+          <h3 class="font-semibold text-ivory text-base mb-2">{step.title}</h3>
+          <p class="text-xs text-ivory-muted leading-relaxed">{step.desc}</p>
+        </div>
+      </for>
+    </div>
+  </div>
+</section>

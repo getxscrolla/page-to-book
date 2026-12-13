@@ -1,0 +1,25 @@
+<script>
+  import Accordion from "./ui/Accordion/Accordion";
+  import AccordionItem from "./ui/Accordion/AccordionItem";
+  import AccordionTrigger from "./ui/Accordion/AccordionTrigger";
+  import AccordionContent from "./ui/Accordion/AccordionContent";
+  import { faqs, faqContent } from "../utils/data";
+</script>
+
+<section id="faq" class="py-20 bg-noir border-t border-hairline">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <h2 class="text-3xl font-display font-semibold">{faqContent.title}</h2>
+      <p class="text-ivory-muted text-sm mt-2">{faqContent.subtitle}</p>
+    </div>
+
+    <Accordion>
+      <for each="faq of faqs" key="faq.q">
+        <AccordionItem type="radio">
+          <AccordionTrigger>{faq.q}</AccordionTrigger>
+          <AccordionContent>{faq.a}</AccordionContent>
+        </AccordionItem>
+      </for>
+    </Accordion>
+  </div>
+</section>

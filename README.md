@@ -1,4 +1,4 @@
-# Page to Book: landing page
+# Page to Book: landing page 
 
 The landing page for Page to Book, the HTML/CSS to EPUB exporter. It is an [Olum.js](https://olumjs.top/) site with Tailwind, structured like the Scrolla landing site (one component per section, all copy in one data file, olum-ui primitives) but with its own look: cobalt and signal yellow on white, Schibsted Grotesk, and a light theme by default with a dark toggle.
 

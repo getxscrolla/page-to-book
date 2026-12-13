@@ -1,0 +1,343 @@
+<head>
+  <title>Page to Book: export a web app as an EPUB</title>
+  <meta name="description" content="Build a book as a web app with HTML and CSS, then export it as an EPUB 3 file that looks the way it does in the browser. One command, any framework." />
+</head>
+
+<script>
+  // The landing page for the exporter itself. It lives outside the book:
+  // epub.config.json lists "/landing" under "exclude", so `npm run epub` never
+  // packs it as a chapter. Every claim here comes from README.md; keep them in step.
+
+  const repo = "https://github.com/getxscrolla/page-to-book";
+
+  const nav = [
+    { href: "#how", label: "How it works" },
+    { href: "#config", label: "Config" },
+    { href: "#limits", label: "Limits" },
+  ];
+
+  // A real sequence: what one `npm run epub` does, in order.
+  const steps = [
+    { title: "Build", body: "Tailwind compiles, then the Olum build prerenders every route into dist/." },
+    { title: "Render", body: "The exporter serves dist/ on localhost and opens each page in headless Chrome, with JavaScript off." },
+    { title: "Keep what the browser drew", body: "The rendered body as well-formed XHTML, the page's stylesheets in order, and every image, font, audio and video file they reference." },
+    { title: "Re-link", body: "Links between pages point at the matching chapter. Links to pages outside the book are dropped, with a warning." },
+    { title: "Package", body: "An EPUB 3 file with the OPF, nav, an NCX for older readers, a page list, and a cover from a screenshot of page 1." },
+  ];
+
+  const routes = [
+    { src: "src/page.html", route: "/", out: "dist/index.html" },
+    { src: "src/page-2/page.html", route: "/page-2", out: "dist/page-2/index.html" },
+    { src: "src/guide/intro/page.html", route: "/guide/intro", out: "dist/guide/intro/index.html" },
+  ];
+
+  const cleans = [
+    "Loose HTML is fine: unclosed tags, &copy;, bare boolean attributes and inline SVG come out as valid XHTML.",
+    "Scripts, <noscript>, <template>, on* handlers and javascript: URLs are removed. Readers won't run them.",
+    "Only the @font-face rules for fonts a page actually loaded are kept, so the book doesn't carry every weight.",
+    "Remote images, audio and video are packed from the copy Chrome downloaded, because an EPUB can't point at them.",
+  ];
+
+  const anySite = [
+    {
+      label: "A prerendered or static site: Astro, Next export, Eleventy, Hugo, Vite SSG, plain HTML",
+      code: 'node scripts/epub.mjs --input ../my-site/dist \\\n  --title "Field Guide" --author "Acme" --out field-guide.epub',
+    },
+    {
+      label: "A client-rendered SPA: list the routes and let Chrome run the app first",
+      code: "node scripts/epub.mjs --input ../my-spa/dist --js --wait 300 \\\n  --config my-spa.epub.json",
+    },
+  ];
+
+  const config = `{
+  "title": "How I run Meta ads",
+  "author": "@joshiii999",
+  "lang": "en",
+  "out": "meta-ads.epub",
+  "pages": ["/", "/page-2"],
+  "exclude": ["/404", "/landing"],
+  "remove": [".theme-switch"],
+  "css": ["epub.css"],
+  "cover": "auto",
+  "layout": "reflowable",
+  "viewport": "900x1300",
+  "fonts": "used",
+  "js": false
+}`;
+
+  const keys = [
+    { key: "pages", body: "Reading order. Without it: the root first, then by path in natural order, so page-2 comes before page-10." },
+    { key: "remove", body: "Selectors stripped from every page, for site chrome a book doesn't need." },
+    { key: "css", body: "Book-only overrides, added after the page's own stylesheets." },
+    { key: "layout", body: "\"reflowable\" for e-readers, or \"fixed\" for pre-paginated pages at the viewport size." },
+  ];
+
+  const limits = [
+    { title: "Remote stylesheets are dropped", body: "A remote <link> such as Google Fonts, or a remote @import, can't be packed. Self-host the font in public/fonts/ with a local @font-face." },
+    { title: "Breakpoints rarely apply", body: "Reflowable readers use their own page size, so md: and up usually won't fire. Add css overrides, or use a fixed layout with a matching viewport." },
+    { title: "Nothing drawn by script survives", body: "<canvas> and anything rendered at read time are lost, because readers don't run the book's JavaScript." },
+    { title: "Lazy images far down a page", body: "A remote image the browser never loaded is dropped with a warning. Every skip is printed, so read the warnings after each export." },
+  ];
+
+  const quickstart = `git clone ${repo}.git
+cd page-to-book
+npm install
+npm run epub`;
+
+  // Copies the code block next to the button. The label flips for a moment so
+  // the click has a visible answer, then goes back.
+  const copy = (e) => {
+    const btn = e.currentTarget;
+    const code = btn.closest("[data-code]")?.querySelector("pre")?.textContent || "";
+    const done = (label) => {
+      btn.textContent = label;
+      setTimeout(() => (btn.textContent = "Copy"), 1600);
+    };
+    if (!navigator.clipboard) return done("Select and copy");
+    navigator.clipboard.writeText(code).then(
+      () => done("Copied"),
+      () => done("Select and copy"),
+    );
+  };
+</script>
+
+<div class="min-h-screen overflow-x-clip bg-paper text-ink">
+  <!-- Header -->
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-4 sm:px-8">
+      <a href="#top" class="flex items-center gap-2.5 text-[17px] font-medium text-ink">
+        <svg viewBox="0 0 32 32" class="size-7" aria-hidden="true">
+          <rect x="3" y="5" width="15" height="22" rx="2" fill="var(--line)" />
+          <rect x="11" y="5" width="18" height="22" rx="2.5" fill="var(--brand)" />
+          <path d="M15 11h10M15 15h10M15 19h6" stroke="var(--paper)" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        Page to Book
+      </a>
+      <nav class="flex items-center gap-1 text-[15px]">
+        <for each="item of nav">
+          <a href="{item.href}" class="hidden rounded-lg px-3 py-2 text-ink-2 hover:bg-line-2 hover:text-ink md:inline-block">{item.label}</a>
+        </for>
+        <a href="{repo}" target="_blank" rel="noopener" class="ml-2 inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-3.5 font-medium text-ink hover:border-ink-3 focus-visible:outline-2 focus-visible:outline-brand">
+          <svg viewBox="0 0 16 16" class="size-4" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero: the copy on one side, the thing it does on the other. -->
+  <section id="top" class="mx-auto grid max-w-[1200px] items-center gap-12 px-4 pt-12 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:pt-20 lg:pb-24">
+    <div class="min-w-0">
+      <h1 class="max-w-[14ch] text-[40px] leading-[1.05] font-medium tracking-[-0.02em] sm:text-[52px]">Write a book as a web app. Ship it as an EPUB.</h1>
+      <p class="mt-6 max-w-[56ch] text-[17px] leading-[1.6] text-ink-2">Page to Book opens every route of your built site in headless Chrome and packs what the browser drew, with its markup, CSS, fonts, images and links, into one EPUB&nbsp;3 file. It knows nothing about your content, so the same command works for any book, brand or client.</p>
+
+      <div data-code class="mt-8 flex max-w-[460px] items-center justify-between gap-3 rounded-xl bg-[#1d1a14] py-2 pr-2 pl-5 text-[#f1ece3] dark:bg-rail dark:ring-1 dark:ring-line">
+        <pre class="overflow-x-auto font-['IBM_Plex_Mono',ui-monospace,monospace] text-[15px]"><code>npm run epub</code></pre>
+        <button type="button" onclick="copy($event)" class="min-h-11 shrink-0 cursor-pointer rounded-lg bg-white/10 px-4 text-[14px] font-medium hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-brand">Copy</button>
+      </div>
+      <p class="mt-3 text-[14px] text-ink-3">Builds the app, prerenders every route, and writes the file named in epub.config.json.</p>
+    </div>
+
+    <!-- The picture: a page in a browser, the same page on an e-reader. -->
+    <div class="relative min-w-0" aria-hidden="true">
+      <div class="relative rounded-[28px] bg-rail p-5 sm:p-8">
+        <!-- Browser window -->
+        <div class="w-[86%] overflow-hidden rounded-xl bg-paper shadow-[0_1px_0_var(--line),0_18px_40px_-20px_rgba(29,26,20,0.35)] ring-1 ring-line">
+          <div class="flex items-center gap-3 border-b border-line bg-line-2 px-3.5 py-2.5">
+            <div class="flex gap-1.5">
+              <span class="size-2.5 rounded-full bg-[#e0796b]"></span>
+              <span class="size-2.5 rounded-full bg-[#e6b84f]"></span>
+              <span class="size-2.5 rounded-full bg-[#6fb36b]"></span>
+            </div>
+            <div class="flex-1 truncate rounded-md bg-paper px-3 py-1 font-['IBM_Plex_Mono',ui-monospace,monospace] text-[12px] text-ink-3">localhost:4173/page-2</div>
+          </div>
+          <div class="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-4 p-5 sm:p-6">
+            <div class="min-w-0">
+              <div class="h-3.5 w-[85%] rounded bg-ink"></div>
+              <div class="mt-2 h-3.5 w-[55%] rounded bg-ink"></div>
+              <div class="mt-4 space-y-2">
+                <div class="h-2 rounded bg-line"></div>
+                <div class="h-2 rounded bg-line"></div>
+                <div class="h-2 w-[80%] rounded bg-line"></div>
+              </div>
+              <div class="mt-4 inline-flex h-6 items-center rounded-full bg-brand px-3 text-[11px] font-medium text-paper">Rule 2</div>
+            </div>
+            <div class="relative min-w-0 overflow-hidden rounded-lg bg-brand-soft">
+              <svg viewBox="0 0 120 110" class="block h-full w-full">
+                <circle cx="88" cy="28" r="13" fill="var(--brand)" opacity="0.55" />
+                <path d="M0 110 L38 54 L62 82 L80 64 L120 110 Z" fill="var(--brand)" />
+                <path d="M38 54 L62 82 L50 82 Z" fill="var(--ink)" opacity="0.18" />
+              </svg>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 px-5 pb-6 sm:px-6">
+            <div class="h-14 rounded-md bg-line-2 ring-1 ring-line"></div>
+            <div class="h-14 rounded-md bg-line-2 ring-1 ring-line"></div>
+            <div class="h-14 rounded-md bg-line-2 ring-1 ring-line"></div>
+          </div>
+        </div>
+
+        <!-- E-reader: the same page, reflowed into one column -->
+        <div class="absolute right-4 -bottom-8 w-[42%] max-w-[230px] rounded-[22px] bg-[#1d1a14] p-2.5 pb-6 shadow-[0_24px_50px_-18px_rgba(29,26,20,0.55)] ring-1 ring-black/10 sm:right-8 dark:bg-[#2b2620] dark:ring-white/10">
+          <div class="rounded-[13px] bg-[#fbf8f1] px-3.5 pt-4 pb-3 text-[#1d1a14]">
+            <div class="h-2.5 w-[90%] rounded-sm bg-[#1d1a14]"></div>
+            <div class="mt-1.5 h-2.5 w-[60%] rounded-sm bg-[#1d1a14]"></div>
+            <div class="mt-3 space-y-1.5">
+              <div class="h-1.5 rounded-sm bg-[#d9d1bf]"></div>
+              <div class="h-1.5 rounded-sm bg-[#d9d1bf]"></div>
+              <div class="h-1.5 w-[75%] rounded-sm bg-[#d9d1bf]"></div>
+            </div>
+            <div class="mt-3 overflow-hidden rounded-md bg-[#f5ead8]">
+              <svg viewBox="0 0 120 60" class="block w-full">
+                <circle cx="92" cy="16" r="8" fill="#88510a" opacity="0.55" />
+                <path d="M0 60 L38 26 L62 46 L80 34 L120 60 Z" fill="#88510a" />
+              </svg>
+            </div>
+            <div class="mt-3 space-y-1.5">
+              <div class="h-1.5 rounded-sm bg-[#d9d1bf]"></div>
+              <div class="h-1.5 w-[65%] rounded-sm bg-[#d9d1bf]"></div>
+            </div>
+            <p class="mt-3 text-center text-[10px] text-[#837c6c]">2 of 2</p>
+          </div>
+        </div>
+
+        <!-- The file it writes -->
+        <div class="absolute -bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-[14px] font-medium shadow-[0_10px_24px_-12px_rgba(29,26,20,0.45)] ring-1 ring-line sm:left-8">
+          <svg viewBox="0 0 20 20" class="size-4 text-brand" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h8.5L16 7v9.5H4z" /><path d="M12 3.5V7h4" /><path d="M7 11.5l2 2 4-4" /></svg>
+          meta-ads.epub
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="scroll-mt-6 bg-rail">
+    <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 lg:py-24">
+      <h2 class="max-w-[22ch] text-[32px] leading-[1.1] font-medium tracking-[-0.015em] sm:text-[40px]">One command, from routes to a finished book</h2>
+      <p class="mt-4 max-w-[62ch] text-[17px] leading-[1.6] text-ink-2">So a page opened from the unzipped book looks like the same page served from dist/.</p>
+
+      <ol class="mt-12 grid gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5">
+        <for each="(step, i) of steps">
+          <li class="min-w-0 bg-paper p-6">
+            <span class="flex size-8 items-center justify-center rounded-full bg-brand-soft text-[15px] font-medium text-brand">{i + 1}</span>
+            <h3 class="mt-5 text-[18px] leading-[1.25] font-medium">{step.title}</h3>
+            <p class="mt-2 text-[15px] leading-[1.55] text-ink-2">{step.body}</p>
+          </li>
+        </for>
+      </ol>
+
+      <ul class="mt-10 grid gap-x-10 gap-y-4 md:grid-cols-2">
+        <for each="line of cleans">
+          <li class="flex min-w-0 gap-3 text-[16px] leading-[1.55] text-ink-2">
+            <svg viewBox="0 0 20 20" class="mt-1 size-4 shrink-0 text-brand" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg>
+            <span class="min-w-0">{line}</span>
+          </li>
+        </for>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Routes become chapters -->
+  <section class="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 lg:py-24">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div class="min-w-0">
+        <h2 class="max-w-[16ch] text-[32px] leading-[1.1] font-medium tracking-[-0.015em] sm:text-[40px]">Every route is a chapter</h2>
+        <p class="mt-4 max-w-[52ch] text-[17px] leading-[1.6] text-ink-2">Each page you add to src/ becomes one XHTML file in the book. The root comes first, then the rest by path. To set your own order, list the routes in "pages".</p>
+      </div>
+      <div class="min-w-0 space-y-3">
+        <for each="(r, i) of routes">
+          <div class="grid min-w-0 items-center gap-x-4 gap-y-1 rounded-xl bg-paper p-4 ring-1 ring-line sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:p-5">
+            <code class="min-w-0 font-['IBM_Plex_Mono',ui-monospace,monospace] text-[14px] break-all text-ink-2">{r.src}</code>
+            <code class="font-['IBM_Plex_Mono',ui-monospace,monospace] text-[14px] text-ink">{r.route}</code>
+            <span class="justify-self-start rounded-full bg-brand-soft px-3 py-1 text-[14px] font-medium text-brand sm:justify-self-end">Chapter {i + 1}</span>
+          </div>
+        </for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Any site -->
+  <section class="border-y border-line bg-rail">
+    <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 lg:py-24">
+      <h2 class="max-w-[24ch] text-[32px] leading-[1.1] font-medium tracking-[-0.015em] sm:text-[40px]">Works with any folder of built HTML</h2>
+      <p class="mt-4 max-w-[62ch] text-[17px] leading-[1.6] text-ink-2">The exporter only needs the build output, so it isn't tied to this project's framework. Point <code class="font-['IBM_Plex_Mono',ui-monospace,monospace] text-[15px] text-ink">--input</code> at another app's dist/. With <code class="font-['IBM_Plex_Mono',ui-monospace,monospace] text-[15px] text-ink">--js</code>, a route that has no file of its own gets the app's index.html, the same fallback an SPA host uses.</p>
+
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        <for each="sample of anySite">
+          <div data-code class="min-w-0 overflow-hidden rounded-2xl bg-[#1d1a14] text-[#f1ece3] dark:bg-paper dark:ring-1 dark:ring-line">
+            <div class="flex items-center justify-between gap-3 border-b border-white/10 py-2 pr-2 pl-5">
+              <p class="min-w-0 text-[14px] leading-[1.4] text-[#c9c1b2]">{sample.label}</p>
+              <button type="button" onclick="copy($event)" class="min-h-11 shrink-0 cursor-pointer rounded-lg bg-white/10 px-4 text-[14px] font-medium hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-brand">Copy</button>
+            </div>
+            <pre class="overflow-x-auto p-5 font-['IBM_Plex_Mono',ui-monospace,monospace] text-[14px] leading-[1.7]"><code>{sample.code}</code></pre>
+          </div>
+        </for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Config -->
+  <section id="config" class="mx-auto max-w-[1200px] scroll-mt-6 px-4 py-16 sm:px-8 lg:py-24">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+      <div class="min-w-0">
+        <h2 class="max-w-[18ch] text-[32px] leading-[1.1] font-medium tracking-[-0.015em] sm:text-[40px]">One config file, every key optional</h2>
+        <p class="mt-4 max-w-[52ch] text-[17px] leading-[1.6] text-ink-2">A flag with the same name overrides any key, and <code class="font-['IBM_Plex_Mono',ui-monospace,monospace] text-[15px] text-ink">--config</code> switches files, so one project can ship several branded editions. Title, language and direction fall back to what the first page says.</p>
+        <dl class="mt-8 divide-y divide-line border-y border-line">
+          <for each="k of keys">
+            <div class="grid gap-1 py-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4">
+              <dt class="font-['IBM_Plex_Mono',ui-monospace,monospace] text-[14px] text-brand">{k.key}</dt>
+              <dd class="text-[16px] leading-[1.55] text-ink-2">{k.body}</dd>
+            </div>
+          </for>
+        </dl>
+      </div>
+      <div data-code class="min-w-0 self-start overflow-hidden rounded-2xl bg-[#1d1a14] text-[#f1ece3] dark:bg-rail dark:ring-1 dark:ring-line">
+        <div class="flex items-center justify-between gap-3 border-b border-white/10 py-2 pr-2 pl-5">
+          <p class="font-['IBM_Plex_Mono',ui-monospace,monospace] text-[14px] text-[#c9c1b2]">epub.config.json</p>
+          <button type="button" onclick="copy($event)" class="min-h-11 shrink-0 cursor-pointer rounded-lg bg-white/10 px-4 text-[14px] font-medium hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-brand">Copy</button>
+        </div>
+        <pre class="overflow-x-auto p-5 font-['IBM_Plex_Mono',ui-monospace,monospace] text-[14px] leading-[1.7]"><code>{config}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limits -->
+  <section id="limits" class="scroll-mt-6 bg-rail">
+    <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 lg:py-24">
+      <h2 class="max-w-[24ch] text-[32px] leading-[1.1] font-medium tracking-[-0.015em] sm:text-[40px]">What an EPUB can't carry</h2>
+      <p class="mt-4 max-w-[62ch] text-[17px] leading-[1.6] text-ink-2">The exporter prints a warning for anything it skips: missing files, file types an EPUB can't hold, pages that rendered empty, dropped links.</p>
+      <div class="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
+        <for each="l of limits">
+          <div class="min-w-0 border-t-2 border-ink pt-5">
+            <h3 class="text-[19px] leading-[1.3] font-medium">{l.title}</h3>
+            <p class="mt-2 max-w-[60ch] text-[16px] leading-[1.6] text-ink-2">{l.body}</p>
+          </div>
+        </for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="bg-[#1d1a14] text-[#f1ece3] dark:bg-[#0e0d0a]">
+    <div class="mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:py-24">
+      <div class="min-w-0">
+        <h2 class="max-w-[18ch] text-[32px] leading-[1.1] font-medium tracking-[-0.015em] sm:text-[44px]">Export the sample book in a minute</h2>
+        <p class="mt-4 max-w-[52ch] text-[17px] leading-[1.6] text-[#c9c1b2]">The repo ships with a two-page book. Clone it, run the export, and open the .epub in any reader. Then replace the pages in src/ with your own.</p>
+        <a href="{repo}" target="_blank" rel="noopener" class="mt-8 inline-flex min-h-12 items-center rounded-xl bg-[#e2a463] px-6 text-[16px] font-medium text-[#1d1a14] hover:bg-[#ecb57a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2a463]">Open the repo on GitHub</a>
+      </div>
+      <div data-code class="min-w-0 overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10">
+        <div class="flex items-center justify-between gap-3 border-b border-white/10 py-2 pr-2 pl-5">
+          <p class="text-[14px] text-[#c9c1b2]">Needs Node and npm. Puppeteer installs Chrome.</p>
+          <button type="button" onclick="copy($event)" class="min-h-11 shrink-0 cursor-pointer rounded-lg bg-white/10 px-4 text-[14px] font-medium hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-[#e2a463]">Copy</button>
+        </div>
+        <pre class="overflow-x-auto p-5 font-['IBM_Plex_Mono',ui-monospace,monospace] text-[15px] leading-[1.8]"><code>{quickstart}</code></pre>
+      </div>
+    </div>
+    <footer class="border-t border-white/10">
+      <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-6 text-[14px] text-[#a49d91] sm:px-8">
+        <p>Page to Book, an HTML/CSS to EPUB exporter.</p>
+        <a href="{repo}" target="_blank" rel="noopener" class="hover:text-[#f1ece3]">github.com/getxscrolla/page-to-book</a>
+      </div>
+    </footer>
+  </section>
+</div>

@@ -9,7 +9,7 @@
   "layout": "reflowable",
   "fonts": "used",
   "titlePage": true,
-  "exclude": ["/404"],
+  "exclude": ["/404", "/landing"],
   "remove": [],
   "css": []
 }

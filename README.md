@@ -26,6 +26,8 @@ Every route is a page of the book, which becomes one chapter (one XHTML file):
 
 The default reading order is the root first, then by path in natural order (`page-2` before `page-10`). To set the order yourself, list the routes in `"pages"`.
 
+`src/landing/page.html` (`/landing`) is the exporter's own landing page, not part of the book: it is listed under `exclude` in `epub.config.json`, so `npm run epub` leaves it out.
+
 ## What the exporter does
 
 `scripts/epub.mjs` serves the input folder on localhost and opens each page in headless Chrome (Puppeteer). For each page it:

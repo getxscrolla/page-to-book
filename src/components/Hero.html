@@ -1,68 +1,31 @@
 <script>
-  import Anchor from "./ui/Anchor/Anchor";
-  import { heroContent, heroTerminal, heroBook, REPO_URL } from "../utils/data";
-
-  const toneClass = { ok: "text-[#8ef0b0]", plain: "text-white/75", warn: "text-signal" };
+  import StarChart from "./StarChart";
+  import { heroContent, heroSample, APP_URL, SCROLLA_URL } from "../utils/data";
 </script>
 
-<!-- One cobalt field from the header down: the cover of the product. -->
-<section class="relative overflow-hidden bg-cobalt text-white">
-  <!-- Faint ruled lines, like the endpapers of a notebook. -->
-  <div aria-hidden="true" class="absolute inset-0 opacity-[0.07] bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,#ffffff_31px,#ffffff_32px)]"></div>
+<section class="sunrise text-center">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-32 lg:pt-36 pb-20">
+    <h1 class="text-[clamp(1.85rem,9.6vw,6rem)] leading-[1.02]"><span class="block">{heroContent.titleLines[0]} </span><span class="block">{heroContent.titleLines[1]}</span></h1>
+    <p class="mt-6 mx-auto max-w-xl text-lg sm:text-xl leading-relaxed">{heroContent.description}</p>
+    <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+      <a href="#start" class="btn bg-ink text-white hover:bg-[#34348a]">{heroContent.primaryCta}</a>
+      <a href="{APP_URL}" target="_blank" rel="noopener" class="btn bg-white/60 hover:bg-white">{heroContent.secondaryCta}</a>
+    </div>
 
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
-      <div class="lg:col-span-6 min-w-0">
-        <h1 class="text-[44px] sm:text-6xl lg:text-[76px] font-extrabold tracking-[-0.035em] leading-[0.98]">{heroContent.title}</h1>
-
-        <p class="mt-7 text-lg sm:text-xl leading-relaxed text-white/85 max-w-xl">{heroContent.description}</p>
-
-        <div class="shell mt-9 flex flex-col sm:flex-row gap-3">
-          <Anchor href="{REPO_URL}" target="_blank" rel="noopener" class="w-full sm:w-auto h-12 px-7 text-base font-semibold rounded-md bg-signal text-night hover:bg-signal-deep">{heroContent.primaryCta}</Anchor>
-          <Anchor href="#how-it-works" variant="outline" class="w-full sm:w-auto h-12 px-7 text-base font-semibold rounded-md bg-transparent border-white/40 text-white hover:bg-white/10 hover:text-white">{heroContent.secondaryCta}</Anchor>
-        </div>
-
-        <p class="mt-4 text-sm text-white/70">{heroContent.ctaNote}</p>
+    <!-- The headline, shown: the file you write, and the page it becomes. -->
+    <div class="mt-14 lg:mt-16 grid md:grid-cols-2 rounded-3xl overflow-hidden text-left shadow-[0_40px_80px_-30px_rgb(60_50_140/0.35)]" aria-hidden="true">
+      <div class="min-w-0 bg-white/55 p-6 sm:p-9">
+        <p class="text-sm text-ink-2">{heroSample.file}</p>
+        <pre class="mt-6 overflow-hidden text-[13px] sm:text-sm leading-[1.9]"><code><for each="(line, i) of heroSample.code" key="i"><span class="block {line.text ? 'font-semibold' : 'text-ink-2'}">{line.text || line.tag}</span></for></code></pre>
       </div>
-
-      <!--
-        The picture: the command running in a terminal, and the book it made.
-        The exporter has no window of its own; its output is the product.
-      -->
-      <div class="lg:col-span-6 min-w-0" aria-hidden="true">
-        <div class="relative pb-28 sm:pb-32 lg:pl-6">
-          <div class="relative w-full sm:w-[90%] rounded-xl bg-night shadow-[0_30px_60px_-20px_rgba(5,8,40,0.65)] ring-1 ring-white/10 overflow-hidden">
-            <div class="flex items-center gap-1.5 h-10 px-4 bg-night-2 border-b border-white/10">
-              <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
-              <span class="ms-3 font-mono text-xs text-white/50">{heroTerminal.title}</span>
-            </div>
-            <div class="px-5 pt-5 pb-8 font-mono text-[12.5px] sm:text-[13px] leading-[1.9] overflow-x-auto">
-              <p class="whitespace-pre"><span class="text-signal">$</span> <span class="text-white">{heroTerminal.command}</span></p>
-              <for each="(line, i) of heroTerminal.lines" key="i">
-                <p class="whitespace-pre {toneClass[line.tone]}">{line.text}</p>
-              </for>
-              <p class="mt-1 whitespace-pre"><span class="text-signal">$</span> <span class="inline-block w-2 h-4 align-[-2px] bg-white/70"></span></p>
-            </div>
-          </div>
-
-          <!-- The book: a yellow hardcover with a cobalt spine. -->
-          <div class="absolute right-1 bottom-0 w-[34%] sm:w-[28%] max-w-[170px] aspect-[3/4] rotate-[4deg] rounded-r-md rounded-l-sm bg-signal text-night shadow-[0_28px_50px_-16px_rgba(5,8,40,0.7)] overflow-hidden">
-            <div class="absolute inset-y-0 left-0 w-[11%] bg-cobalt-deep"></div>
-            <div class="absolute inset-y-0 left-[11%] w-px bg-black/20"></div>
-            <div class="absolute inset-0 pl-[20%] pr-[10%] pt-[16%] pb-[12%] flex flex-col">
-              <p class="text-[clamp(15px,3vw,22px)] font-black leading-[0.95] tracking-tight">{heroBook.title}</p>
-              <p class="mt-2 text-[clamp(10px,1.6vw,13px)] font-semibold">{heroBook.author}</p>
-              <div class="mt-auto flex items-center justify-between">
-                <span class="font-mono text-[clamp(8px,1.3vw,10px)] font-semibold">{heroBook.format}</span>
-                <span class="w-4 h-4 rounded-sm bg-cobalt"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="mt-2 text-xs text-white/55">{heroTerminal.sampleNote}</p>
+      <div class="min-w-0 bg-white p-6 sm:p-9">
+        <p class="text-sm text-ink-2">{heroSample.output}</p>
+        <p class="mt-6 font-display text-4xl sm:text-5xl leading-none tracking-tight">{heroSample.heading}</p>
+        <div class="mt-6 h-44 sm:h-52 rounded-xl bg-night py-4 [&>*]:h-full"><StarChart /></div>
+        <p class="mt-6 text-lg leading-relaxed">{heroSample.body}</p>
       </div>
     </div>
+
+    <p class="mt-12">{heroContent.supportedBy} <a href="{SCROLLA_URL}" target="_blank" rel="noopener" class="link">{heroContent.supporter}</a></p>
   </div>
 </section>

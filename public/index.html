@@ -3,35 +3,66 @@
   <head>
     <!-- Site-wide baseline. A page.html <head> replaces the tags it re-declares
          (in place) and appends the rest, so keep only defaults here. -->
-    <title>Page to Book: export a web app as an EPUB</title>
+    <title>HTML to EPUB: write your ebook as a web app | Page to Book</title>
     <meta charset="UTF-8" />
     <meta name="generator" content="OlumJS">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Write a book as a web app with HTML and CSS, then export it as an EPUB 3 file that looks the way it does in the browser." />
+    <meta name="description" content="Turn HTML and CSS into an EPUB ebook. Clone the public repo, write each chapter as a web page, and run npm run epub on your own machine. No online converter." />
     <meta name="author" content="Eissa Saber" />
-    <meta name="theme-color" content="#2331d4" />
+    <meta name="theme-color" content="#bcd2ff" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Self-hosted fonts. Schibsted Grotesk draws every word, including the
-         hero <h1>, so it is preloaded. crossorigin is required even
-         same-origin, or the browser fetches the file twice. -->
+    <!-- Self-hosted fonts. The two the first screen needs are preloaded.
+         crossorigin is required even same-origin, or they are fetched twice. -->
+    <link rel="preload" href="/fonts/literata-display-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/main.css" />
 
-    <script>
-      // Light is the default. Runs before the first paint so a visitor who
-      // chose dark never sees a white flash; src/utils/theme.js mirrors this class.
-      (function () {
-        try {
-          if (localStorage.getItem("page-to-book-theme") === "dark") {
-            document.documentElement.classList.add("dark");
-          }
-        } catch (e) {}
-      })();
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://page2book.scrolla.top/#website",
+      "name": "Page to Book",
+      "url": "https://page2book.scrolla.top/",
+      "description": "Turn HTML and CSS into an EPUB ebook. Clone the public repo, write each chapter as a web page, and run npm run epub on your own machine. No online converter.",
+      "inLanguage": "en",
+      "sponsor": {
+        "@type": "Organization",
+        "name": "Scrolla",
+        "url": "https://www.scrolla.top/"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Page to Book",
+      "url": "https://page2book.scrolla.top/",
+      "description": "Turn HTML and CSS into an EPUB ebook. Clone the public repo, write each chapter as a web page, and run npm run epub on your own machine. No online converter.",
+      "codeRepository": "https://github.com/getxscrolla/page-to-book/tree/app",
+      "programmingLanguage": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "runtimePlatform": "Node.js",
+      "author": {
+        "@type": "Person",
+        "name": "Eissa Saber"
+      },
+      "sponsor": {
+        "@type": "Organization",
+        "name": "Scrolla",
+        "url": "https://www.scrolla.top/"
+      }
+    }
+  ]
+}
     </script>
   </head>
-  <body class="bg-paper text-ink antialiased selection:bg-signal selection:text-night"></body>
+  <body class="bg-day text-ink antialiased selection:bg-sun selection:text-night"></body>
 </html>

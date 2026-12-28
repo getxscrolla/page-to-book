@@ -1,140 +1,157 @@
-@import "./components/ui/olum-ui.css";
+@import "tailwindcss" source("./");
+/* The olum-ui kit in components/ui is not used by this page, so its classes
+   stay out of the build. Drop this line, and import olum-ui.css, to use it. */
+@source not "./components/ui";
 
-/* ── Self-hosted fonts ──────────────────────────────────────────────────────
-   Schibsted Grotesk, drawn for a news publisher, carries every word on the
-   page: headlines at 800, body at 400. JetBrains Mono is only for what a reader
-   would type or paste: commands, config, file names. Variable files, one per
-   subset. */
+/* Literata was drawn for reading ebooks; one static display cut sets the
+   headlines. Schibsted Grotesk does the rest, JetBrains Mono the code. */
+@font-face {
+  font-family: "Literata";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/literata-display-latin.woff2") format("woff2");
+}
 @font-face {
   font-family: "Schibsted Grotesk";
-  font-style: normal;
   font-weight: 400 900;
   font-display: swap;
   src: url("/fonts/schibsted-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Schibsted Grotesk";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("/fonts/schibsted-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  font-style: normal;
   font-weight: 400 600;
   font-display: swap;
   src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* One reading day, top to bottom: sunrise, daylight, afternoon, dusk, night.
+   Text only ever sits on the flat colours or the pale morning sky. */
 @theme {
-  --font-sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-display: "Literata", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  /* Book cloth and paper. Cobalt is the binding: the header, the hero and
-     every primary button. Signal yellow is used sparingly, for the one thing
-     to press and the book cover. Both are fills and stay the same in either
-     theme; the -ink variants are for text and get lighter in dark. */
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-line: var(--line);
-  --color-cobalt: #2331d4;
-  --color-cobalt-deep: #1a25a8;
-  --color-cobalt-ink: var(--cobalt-ink);
-  --color-signal: #ffd60a;
-  --color-signal-deep: #f0c400;
-  --color-night: #0c0f22; /* code panels and the config band, in both themes */
-  --color-night-2: #161a36;
+  --color-ink: #20205a;
+  --color-ink-2: #54558a;
+  --color-day: #f8f8ff;
+  --color-afternoon: #ffe8d4;
+  --color-dusk: #43296f;
+  --color-night: #14153c;
+  --color-ground: #0c0d2a;
+  --color-sun: #ffb27d;
 }
 
-:root {
-  color-scheme: light;
-  --paper: #ffffff;
-  --paper-2: #f3f3f0;
-  --ink: #0e1120;
-  --ink-2: #4c5168;
-  --line: #e1e2e8;
-  --cobalt-ink: #2331d4;
-
-  --olum-radius: 0.5rem;
-  --olum-background: var(--paper);
-  --olum-foreground: var(--ink);
-  --olum-primary: #2331d4;
-  --olum-primary-foreground: #ffffff;
-  --olum-secondary: var(--paper-2);
-  --olum-secondary-foreground: var(--ink);
-  --olum-muted: var(--paper-2);
-  --olum-muted-foreground: var(--ink-2);
-  --olum-accent: var(--paper-2);
-  --olum-accent-foreground: var(--ink);
-  --olum-border: var(--line);
-  --olum-ring: #2331d4;
+@layer base {
+  html {
+    scroll-padding-top: 2rem;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Code to copy must look like what gets pasted: no ligatures for </ or //. */
+  pre,
+  code {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
 }
 
-/* The same page at night: paper goes to deep ink-blue, the cloth stays. */
-.dark {
-  color-scheme: dark;
-  --paper: #0a0c1a;
-  --paper-2: #121530;
-  --ink: #eceef8;
-  --ink-2: #a3a8c4;
-  --line: #23274a;
-  --cobalt-ink: #9aa3ff;
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+  }
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
 
-  --olum-background: var(--paper);
-  --olum-foreground: var(--ink);
-  --olum-primary: #2331d4;
-  --olum-primary-foreground: #ffffff;
-  --olum-secondary: var(--paper-2);
-  --olum-secondary-foreground: var(--ink);
-  --olum-muted: var(--paper-2);
-  --olum-muted-foreground: var(--ink-2);
-  --olum-accent: var(--paper-2);
-  --olum-accent-foreground: var(--ink);
-  --olum-border: var(--line);
-  --olum-ring: #9aa3ff;
-}
+  /* Skies */
+  .sunrise {
+    background: linear-gradient(#bcd2ff, #dcdcff 30%, #fbe3e4 58%, #ffe9dc 72%, var(--color-day));
+  }
+  .to-afternoon {
+    height: 12rem;
+    background: linear-gradient(var(--color-day), var(--color-afternoon));
+  }
+  .sunset {
+    height: clamp(16rem, 34vw, 26rem);
+    background: linear-gradient(var(--color-afternoon), #ffc39b 25%, #f58e84 50%, #a34f8c 76%, var(--color-dusk));
+  }
+  .nightfall {
+    height: 12rem;
+    background: linear-gradient(var(--color-dusk), var(--color-night));
+  }
 
-html {
-  /* anchor jumps land below the sticky h-16 header */
-  scroll-padding-top: 5rem;
-}
+  /* The steps number themselves, in the margin on wide screens. */
+  .steps {
+    counter-reset: step;
+  }
+  .step {
+    counter-increment: step;
+    position: relative;
+  }
+  .step::before {
+    content: counter(step);
+    display: block;
+    font: 500 2.5rem/1 var(--font-display);
+    color: #e0703c;
+    margin-bottom: 0.75rem;
+  }
+  @media (width >= 64rem) {
+    .step::before {
+      position: absolute;
+      right: calc(100% + 2.25rem);
+      top: -0.1rem;
+      margin: 0;
+    }
+  }
 
-body {
-  font-family: var(--font-sans);
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details > summary::after {
+    content: "+";
+    font: 400 1.75rem/1 var(--font-sans);
+    transition: rotate 0.2s;
+  }
+  details[open] > summary::after {
+    rotate: 45deg;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* The FAQ's +/x is ink here, not a fill. */
-[data-slot="accordion-trigger-icon"] {
-  color: var(--cobalt-ink);
-}
-
-/* olum wraps every component instance in a plain <div>, so inside a flex or
-   grid container that wrapper becomes the item. `.shell` takes the wrappers
-   back out of layout. */
-@layer components {
-  .shell > [data-olum] {
-    display: contents;
   }
 }

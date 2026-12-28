@@ -1,17 +1,11 @@
 <script>
-  import { props } from "olum";
   import { logoContent } from "../utils/data";
-  // tone="light" for the cobalt header, "ink" on paper.
-  const { tone = "light" } = props();
 </script>
 
-<a href="#main" class="flex items-center gap-2.5 {tone === 'light' ? 'text-white' : 'text-ink'}">
-  <!-- A page with its corner folded, held in a yellow spine. -->
-  <svg viewBox="0 0 32 32" class="w-8 h-8 shrink-0" aria-hidden="true">
-    <rect width="32" height="32" rx="6" fill="{tone === 'light' ? '#ffffff' : '#2331d4'}" />
-    <path d="M9 7h11l4 4v14H9z" fill="{tone === 'light' ? '#2331d4' : '#ffffff'}" />
-    <path d="M20 7v4h4" fill="{tone === 'light' ? '#8c95ec' : '#c9cdf5'}" />
-    <rect x="9" y="7" width="3.5" height="18" fill="#ffd60a" />
+<a href="#main" class="flex items-center gap-3">
+  <!-- A bookmark ribbon. -->
+  <svg viewBox="0 0 16 24" class="h-7 shrink-0" aria-hidden="true">
+    <path d="M0 2.500A2.500 2.500 0 0 1 2.500 0h11A2.500 2.500 0 0 1 16 2.500V24l-8-6.500L0 24z" fill="#ff7f50" />
   </svg>
-  <span class="text-lg font-extrabold tracking-tight">{logoContent.name}</span>
+  <span class="text-lg font-bold tracking-tight whitespace-nowrap">{logoContent.name}</span>
 </a>

@@ -13,7 +13,7 @@
   },
   "olum": {
     "SSG_DELAY": 100,
-    "SITE_URL": "https://github.com/getxscrolla/page-to-book"
+    "SITE_URL": "https://page2book.scrolla.top"
   },
   "keywords": [
     "olum"
@@ -21,7 +21,7 @@
   "author": "Eissa Saber",
   "license": "ISC",
   "dependencies": {
-    "olum": "^0.13.0",
+    "olum": "^0.13.1",
     "olum-helpers": "^0.2.0",
     "olum-icons": "^0.4.0",
     "olum-router": "^0.6.1",

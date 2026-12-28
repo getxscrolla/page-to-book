@@ -1,0 +1,32 @@
+<script>
+  import { props } from "olum";
+  import { copyLabels } from "../utils/data";
+
+  // A block to copy from. Its background is --code, set by the section, so
+  // it suits the time of day. `wrap` is for prose, where scrolling sideways
+  // would hide the end of a line.
+  const { label, code, wrap = false } = props();
+
+  // The button's label flips for a moment so the click has a visible answer.
+  const copy = (e) => {
+    const btn = e.currentTarget;
+    const text = btn.closest("[data-code]")?.querySelector("pre")?.textContent || "";
+    const done = (message) => {
+      btn.textContent = message;
+      setTimeout(() => (btn.textContent = copyLabels.copy), 1600);
+    };
+    if (!navigator.clipboard) return done(copyLabels.failed);
+    navigator.clipboard.writeText(text).then(
+      () => done(copyLabels.copied),
+      () => done(copyLabels.failed),
+    );
+  };
+</script>
+
+<div data-code class="min-w-0 rounded-2xl bg-(--code) text-left">
+  <div class="flex items-center justify-between gap-3 pt-2 ps-5 pe-2">
+    <span class="text-sm opacity-80 truncate">{label}</span>
+    <button type="button" onclick="copy($event)" aria-live="polite" class="shrink-0 h-10 px-4 rounded-full text-sm font-semibold hover:bg-current/10 cursor-pointer">{copyLabels.copy}</button>
+  </div>
+  <pre tabindex="0" class="{wrap ? 'whitespace-pre-wrap break-words' : ''} overflow-x-auto rounded-b-2xl px-5 pt-1 pb-5 text-sm leading-[1.8]"><code>{code}</code></pre>
+</div>

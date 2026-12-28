@@ -1,10 +1,16 @@
 // All copy for the landing page lives here, and components only lay it out.
-// Every claim about the exporter comes from its README on the `tool` / `app`
-// branches: check there before changing what it says it does.
-import { Globe, Palette, Image, Link2, Type, Layers } from "olum-icons/lucide";
-import { Github } from "olum-icons/fontawesome/brands";
+// Every claim about the exporter comes from its README on the `app` branch:
+// check there before changing what it says it does.
 
 export const REPO_URL = "https://github.com/getxscrolla/page-to-book";
+// The exporter is on `app`. The default branch is this landing page, so every
+// "get the code" link and the clone command have to name the branch.
+export const APP_URL = `${REPO_URL}/tree/app`;
+export const README_URL = `${REPO_URL}/blob/app/README.md`;
+export const CLONE_COMMAND = `git clone -b app ${REPO_URL}.git`;
+export const OLUM_URL = "https://olumjs.top/";
+// The canonical host: scrolla.top itself redirects here.
+export const SCROLLA_URL = "https://www.scrolla.top/";
 
 export const logoContent = { name: "Page to Book" };
 
@@ -12,122 +18,174 @@ export const navbarContent = {
   primaryNavLabel: "Primary",
   skipToContent: "Skip to content",
   getStarted: "Get the code",
-  themeToggleLabel: { whenDark: "Switch to light theme", whenLight: "Switch to dark theme" },
-  menuLabel: { open: "Open menu", close: "Close menu" },
 };
 
 // Keep in the same order as the sections in src/page.html.
 export const navLinks = [
-  { href: "#how-it-works", label: "How it works" },
+  { href: "#start", label: "Make a book" },
   { href: "#features", label: "What it keeps" },
   { href: "#config", label: "Config" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export const heroContent = {
-  title: "Your website, bound as an ebook.",
-  description:
-    "Write each chapter as a web page, styled with the CSS you already know. One command opens every route in headless Chrome and packs what it drew into an EPUB 3 file that looks the way it does in the browser.",
-  primaryCta: "Get the code",
-  secondaryCta: "See how it works",
-  ctaNote: "Runs on your machine with Node. Pages are served on localhost and never uploaded.",
+  titleLines: ["Write it for the web.", "Read it as a book."],
+  description: "Page to Book is a public repo you clone. Write each chapter as a web page, run npm run epub on your own machine, and get an EPUB in your own HTML and CSS.",
+  primaryCta: "Make your book",
+  secondaryCta: "Open the app branch",
+  supportedBy: "Supported by",
+  supporter: "Scrolla, the online EPUB reader",
 };
 
-// The terminal in the hero. The lines follow the exporter's real output; the
-// book and its numbers are a made-up example, marked as such on the page.
-export const heroTerminal = {
-  title: "~/field-guide",
-  command: "npm run epub",
-  lines: [
-    { text: 'epub: field-guide.epub (1.2 MB) -- "Field Guide"', tone: "ok" },
-    { text: "  pages  12/12 + title page", tone: "plain" },
-    { text: "  assets 2 css, 18 images, 3 fonts, 0 media", tone: "plain" },
-    { text: "  remote stylesheet dropped: fonts.googleapis.com", tone: "warn" },
+// The hero window: a file, and the page it becomes. Lines are either markup
+// (tag) or the reader's words (text), which are set bolder.
+export const heroSample = {
+  file: "src/page.html",
+  output: "field-guide.epub",
+  heading: "Finding north",
+  body: "Take the two stars at the end of the Plough. Follow the line they make, and you reach Polaris.",
+  code: [
+    { tag: '<main class="p-8">' },
+    { tag: '  <h1 class="font-serif text-5xl">' },
+    { text: "    Finding north" },
+    { tag: "  </h1>" },
+    { tag: '  <img src="/assets/plough.svg">' },
+    { tag: '  <p class="mt-6 text-lg">' },
+    { text: "    Take the two stars at the end" },
+    { text: "    of the Plough. Follow the line" },
+    { text: "    they make, and you reach Polaris." },
+    { tag: "  </p>" },
+    { tag: "</main>" },
   ],
-  sampleNote: "Example output",
 };
 
-export const heroBook = { title: "Field Guide", author: "Acme", format: "EPUB 3" };
+export const copyLabels = { copy: "Copy", copied: "Copied", failed: "Select and copy" };
 
-export const howItWorksContent = {
-  title: "Routes in, chapters out",
-  subtitle: "Every route of your site becomes one chapter. The root comes first, then the rest by path, unless you set the order yourself.",
+export const guideContent = {
+  title: "Make your book",
+  subtitle: "The app branch is a working Olum project with a sample book inside. Swap the sample for your own pages and export.",
+  clone: { title: "Get the project", desc: "Clone the app branch, where the project lives. The main branch only holds this website." },
+  dev: { title: "Start the live preview", desc: "Open localhost:3000, or the port it prints if 3000 is taken. The book reloads in your browser each time you save." },
+  write: {
+    title: "Write your pages",
+    desc: "Replace the sample in src/page.html with your first chapter. It is plain HTML with Tailwind, and the <title> becomes the chapter's name in the contents.",
+    more: "The sample has a second chapter in src/page-2/page.html. Replace it with yours, or delete the folder so it doesn't end up in your book. Images go in public/assets. Each folder with a page.html adds a chapter, sorted by path unless you list the order in \"pages\".",
+  },
+  name: { title: "Name your book", desc: "Replace the sample's epub.config.json, including its id, which belongs to the sample book. Without an id, the exporter derives one from your title and author. Set your own if those might change, so readers keep their bookmarks." },
+  run: {
+    title: "Export the EPUB",
+    desc: "Stop the preview with Ctrl+C, then run this. It builds every page and writes field-guide.epub, the name set in \"out\", to the project folder. Open it in any EPUB reader, or read it in the browser with",
+    link: "Scrolla",
+  },
+  readme: "Every option is in the app branch README",
+  olum: "Olum documentation",
+  agentTitle: "Using a coding agent?",
+  agentDesc: "Give it this prompt along with your text, or the web app you want to turn into a book.",
 };
 
-// The README's own example of how routes map to chapters.
+export const cloneCommands = `${CLONE_COMMAND}
+cd page-to-book
+npm install`;
+
+export const pageSample = `<head>
+  <title>Finding north</title>
+</head>
+
+<main class="mx-auto max-w-2xl p-8">
+  <h1 class="text-4xl font-bold">Finding north</h1>
+  <p class="mt-4 text-lg">
+    Take the two stars at the end of the Plough.
+  </p>
+</main>`;
+
+export const configSample = `{
+  "title": "Field Guide",
+  "author": "Your Name",
+  "lang": "en",
+  "out": "field-guide.epub"
+}`;
+
+export const agentPrompt = `Make an EPUB from my content with Page to Book.
+Read the instructions first: https://raw.githubusercontent.com/getxscrolla/page-to-book/app/README.md
+Clone the project: ${CLONE_COMMAND}
+Replace the sample pages in src/ with my book, one page.html per chapter, and delete any sample page left over.
+In epub.config.json, set my title, author and out, and remove the sample's id.
+Then run npm run epub and fix any warnings it prints.`;
+
+// The README's example routes, in the exporter's default order.
 export const routeMap = [
-  { src: "src/page.html", route: "/", chapter: "Chapter 1" },
-  { src: "src/page-2/page.html", route: "/page-2", chapter: "Chapter 2" },
-  { src: "src/guide/intro/page.html", route: "/guide/intro", chapter: "Chapter 3" },
-];
-
-export const steps = [
-  { n: 1, title: "Build your pages", desc: "Write each chapter as a route in any framework, with Tailwind or plain CSS. The build prerenders every route into dist/." },
-  { n: 2, title: "Run one command", desc: "npm run epub serves dist/ on localhost, opens each page in headless Chrome with JavaScript off, and keeps what it rendered." },
-  { n: 3, title: "Open the EPUB", desc: "You get one EPUB 3 file with a nav, an NCX for older readers, a page list and a cover taken from a screenshot of page 1." },
+  { src: "src/page.html", chapter: "Chapter 1" },
+  { src: "src/guide/intro/page.html", chapter: "Chapter 2" },
+  { src: "src/page-2/page.html", chapter: "Chapter 3" },
 ];
 
 export const featuresContent = {
   title: "It keeps what the browser drew",
-  subtitle: "The exporter is white label. It reads whatever HTML and CSS your build produces, so nothing in it is tied to one book, brand or client.",
 };
 
 export const features = [
-  { icon: Globe, title: "Rendered by Chrome", desc: "Each page's body is serialized as well-formed XHTML, so loose HTML, &copy; entities, bare boolean attributes and inline SVG all come out valid." },
-  { icon: Palette, title: "Your styles, in order", desc: "Local <link>s, inline <style>s and their @imports are kept in the order the page loads them, plus any book-only overrides you add." },
-  { icon: Image, title: "Every asset packed", desc: "Images, srcset, inline url(), fonts, audio and video are copied in and re-pointed. Remote media is packed from the copy Chrome downloaded." },
-  { icon: Link2, title: "Links between chapters", desc: "/page-2, ../ and page-10.html#top all point at the matching chapter. Links to pages outside the book are dropped, with a warning." },
-  { icon: Type, title: "Only the fonts you use", desc: "It keeps just the @font-face rules for fonts a page actually loaded, so the book doesn't carry every weight you declared." },
-  { icon: Layers, title: "Any framework", desc: "Astro, Next export, Eleventy, Hugo, Vite SSG or plain HTML. For a client-rendered SPA, turn on --js and Chrome runs the app first." },
+  { title: "Rendered by Chrome", desc: "Each page's body is serialized as well-formed XHTML, so loose HTML, &copy; entities, bare boolean attributes and inline SVG all come out valid." },
+  { title: "Your styles, in order", desc: "Local <link>s, inline <style>s and their @imports are kept in the order the page loads them, plus any book-only overrides you add." },
+  { title: "Every asset packed", desc: "Images, srcset, inline url(), fonts, audio and video are copied in and re-pointed. Remote media is packed from the copy Chrome downloaded." },
+  { title: "Links between chapters", desc: "/page-2, ../ and page-10.html#top all point at the matching chapter. Links to pages outside the book are dropped, with a warning." },
+  { title: "Only the fonts you use", desc: "It keeps just the @font-face rules for fonts a page actually loaded, so the book doesn't carry every weight you declared." },
+  { title: "Real components", desc: "Pages are an Olum app, so chapters can share headers, figures and data. JavaScript runs at build time, and the book gets the finished HTML." },
 ];
 
 export const configContent = {
-  title: "One file, every key optional",
-  subtitle: "A flag with the same name overrides any key, and --config switches files, so one project can ship several branded editions.",
+  title: "More control when you want it",
+  subtitle: "Title and author are enough to start. Every key in epub.config.json is optional. Single values such as title, out or layout can also be passed as flags, which win over the file.",
   fileLabel: "epub.config.json",
-  cliLabel: "Or from the command line",
-  copy: "Copy",
-  copied: "Copied",
-  copyFailed: "Select and copy",
+  commandLabel: "Another edition from the same pages",
+  note: "For a second edition, keep a second config file with its own title and out, and name it with --config. epub:pack exports the last build again without rebuilding.",
 };
 
-export const configSample = `{
+export const fullConfigSample = `{
   "title": "Field Guide",
-  "author": "Acme",
+  "author": "Your Name",
   "lang": "en",
   "out": "field-guide.epub",
   "pages": ["/", "/page-2"],
   "exclude": ["/404"],
   "remove": [".theme-switch"],
-  "css": ["epub.css"],
   "cover": "auto",
   "layout": "reflowable",
   "fonts": "used"
 }`;
 
-export const cliSample = `node scripts/epub.mjs --input ../my-site/dist \\
-  --title "Field Guide" --author "Acme" --out field-guide.epub`;
+export const configCommand = "npm run epub:pack -- --config other-edition.json";
 
 export const configKeys = [
   { key: "pages", desc: "Reading order. Without it, the root comes first, then the rest by path, so page-2 comes before page-10." },
   { key: "remove", desc: "CSS selectors stripped from every page, for site chrome a book doesn't need." },
-  { key: "layout", desc: "\"reflowable\" for e-readers, or \"fixed\" for pre-paginated pages at your viewport size." },
+  { key: "layout", desc: "\"reflowable\" for e-readers, or \"fixed\" for pre-paginated pages at the size set in \"viewport\", such as 900x1300." },
   { key: "cover", desc: "\"auto\" uses a screenshot of page 1. Or pass a path to your own image, or \"none\"." },
 ];
 
 export const faqContent = {
-  title: "What an EPUB can't carry",
-  subtitle: "The exporter prints a warning for everything it leaves out. These are the ones people hit first.",
+  title: "Good to know",
 };
 
 export const faqs = [
   {
-    q: "Does it work with my framework?",
-    a: "Yes, as long as the build writes a folder of HTML. Point --input at it. Prerendered and static sites work as they are. For a client-rendered SPA, pass --js and list the routes in \"pages\": a route with no file of its own is served the app's index.html, the same fallback an SPA host uses.",
+    q: "Can I make the EPUB online, here?",
+    a: "No. This website only explains the project. The work happens in the repo's app branch: clone it, write your pages, run npm run epub, and the EPUB is written to your disk. Your pages are served on localhost and never uploaded.",
+  },
+  {
+    q: "What do I need installed?",
+    a: "Git, npm and Node 22.12 or newer. npm install also downloads Chrome through Puppeteer. If your npm setup blocks install scripts and Chrome is missing, run npx puppeteer browsers install chrome.",
+  },
+  {
+    q: "Do I need to know Olum?",
+    a: "Not to start. A page is an HTML file, and Tailwind classes work in it. When pages repeat themselves, Olum gives you components, loops and data; the sample book uses all three.",
+  },
+  {
+    q: "I already have a web app. Can I use its pages?",
+    a: "Yes. Move the pages you want into src/ and export as usual. If you would rather leave the app where it is, build it and point the script at its output from inside page-to-book: node scripts/epub.mjs --input ../my-app/dist. epub.config.json is not read in that case, so pass --title and --author too. The README covers client-rendered apps.",
   },
   {
     q: "Why did my Google Fonts disappear?",
-    a: "An EPUB can't load remote stylesheets, so a remote <link> or @import is dropped with a warning. Self-host the font and use a local @font-face instead.",
+    a: "An EPUB can't load remote stylesheets, so a remote <link> or @import is dropped with a warning. Put the font file in public/fonts and add an @font-face for it in src/main.css instead. The sample's public/index.html links Google Fonts, so you will see this warning until you remove that link.",
   },
   {
     q: "Why don't my responsive breakpoints apply?",
@@ -143,21 +201,28 @@ export const faqs = [
   },
 ];
 
+export const supporterContent = {
+  title: "Supported by Scrolla",
+  desc: "Scrolla is a free online EPUB reader built around continuous scrolling. Open the book you just exported in your browser, with nothing to install.",
+  cta: "Read your EPUB on Scrolla",
+};
+
 export const ctaContent = {
-  title: "Turn your next site into a book.",
-  subtitle: "Get the exporter from GitHub, replace the sample pages with your own, and run one command.",
-  cta: "Get the code on GitHub",
-  command: "npm run epub",
-  note: "Needs Node and npm. Puppeteer installs Chrome for you.",
+  title: "Start your first chapter tonight.",
+  subtitle: "The project, a sample book and the full instructions are all in the app branch.",
+  cta: "Open the app branch",
 };
 
 export const footerContent = {
-  tagline: "An HTML/CSS to EPUB exporter. Build any web app, export it as an ebook.",
-  columns: [
-    { title: "On this page", links: navLinks },
-    { title: "Project", links: [{ href: REPO_URL, label: "Source on GitHub", external: true }] },
+  tagline: "A public starter repo for writing an ebook as a web app.",
+  navLabel: "Footer",
+  links: [
+    ...navLinks,
+    { href: APP_URL, label: "App branch", external: true },
+    { href: README_URL, label: "Instructions", external: true },
+    { href: `${REPO_URL}/issues`, label: "Report a problem", external: true },
+    { href: SCROLLA_URL, label: "Scrolla EPUB reader", external: true },
   ],
   copyright: `© ${new Date().getFullYear()} Page to Book`,
 };
 
-export const socialLinks = [{ name: "GitHub", url: REPO_URL, icon: Github }];

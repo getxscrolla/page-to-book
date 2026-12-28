@@ -1,26 +1,18 @@
 <script>
-  import Icon from "./ui/Icon/Icon";
   import { features, featuresContent } from "../utils/data";
 </script>
 
-<section id="features" class="py-20 lg:py-28 bg-paper-2 border-y border-line">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-3xl">
-      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02]">{featuresContent.title}</h2>
-      <p class="mt-5 text-lg text-ink-2 leading-relaxed">{featuresContent.subtitle}</p>
-    </div>
-
-    <!-- A ruled list, not a grid of cards: each item is a line in a spec. -->
-    <ul class="mt-14 grid md:grid-cols-2 gap-x-14">
+<section id="features" class="bg-afternoon pt-8">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <h2 class="text-5xl sm:text-6xl leading-none max-w-3xl">{featuresContent.title}</h2>
+    <ul class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12">
       <for each="feature of features" key="feature.title">
-        <li class="min-w-0 flex gap-5 py-7 border-t border-line">
-          <Icon icon="{feature.icon}" class="w-6 h-6 mt-0.5 shrink-0 text-cobalt-ink" />
-          <div class="min-w-0">
-            <h3 class="text-xl font-bold">{feature.title}</h3>
-            <p class="mt-2 text-base text-ink-2 leading-relaxed">{feature.desc}</p>
-          </div>
+        <li>
+          <h3 class="text-2xl leading-tight">{feature.title}</h3>
+          <p class="mt-3 text-lg leading-relaxed text-ink/85">{feature.desc}</p>
         </li>
       </for>
     </ul>
   </div>
+  <div class="sunset mt-8" aria-hidden="true"></div>
 </section>

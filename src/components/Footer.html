@@ -1,46 +1,23 @@
 <script>
   import Logo from "./Logo";
-  import Icon from "./ui/Icon/Icon";
-  import Anchor from "./ui/Anchor/Anchor";
-  import { footerContent, socialLinks } from "../utils/data";
+  import { footerContent } from "../utils/data";
 </script>
 
-<footer class="bg-paper border-t border-line pt-14 pb-10">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="sm:col-span-2 min-w-0">
-        <Logo tone="ink" />
-        <p class="text-sm text-ink-2 mt-4 max-w-xs leading-relaxed">{footerContent.tagline}</p>
-        <ul class="flex items-center gap-2 mt-5">
-          <for each="link of socialLinks" key="link.name">
-            <li>
-              <Anchor variant="outline" size="icon-lg" href="{link.url}" target="_blank" rel="noopener" ariaLabel="{link.name}" class="w-10 h-10 text-ink-2 hover:text-ink">
-                <Icon icon="{link.icon}" class="w-4 h-4" />
-              </Anchor>
-            </li>
+<footer class="bg-ground text-white pt-16 pb-12">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col md:flex-row md:items-start justify-between gap-10">
+      <div>
+        <Logo />
+        <p class="mt-4 text-white/75 max-w-xs">{footerContent.tagline}</p>
+      </div>
+      <nav aria-label="{footerContent.navLabel}">
+        <ul class="grid grid-cols-2 gap-x-14 gap-y-3">
+          <for each="item of footerContent.links" key="item.label">
+            <li><a href="{item.href}" target="{item.external ? '_blank' : null}" rel="{item.external ? 'noopener' : null}" class="hover:underline underline-offset-4">{item.label}</a></li>
           </for>
         </ul>
-      </div>
-
-      <for each="column of footerContent.columns" key="column.title">
-        <nav aria-label="{column.title}" class="min-w-0">
-          <h2 class="text-sm font-bold text-ink">{column.title}</h2>
-          <ul class="mt-4 space-y-3">
-            <for each="link of column.links" key="link.label">
-              <li>
-                <if when="link.external">
-                  <a href="{link.href}" target="_blank" rel="noopener" class="text-sm text-ink-2 hover:text-cobalt-ink transition-colors">{link.label}</a>
-                </if>
-                <else>
-                  <a href="{link.href}" class="text-sm text-ink-2 hover:text-cobalt-ink transition-colors">{link.label}</a>
-                </else>
-              </li>
-            </for>
-          </ul>
-        </nav>
-      </for>
+      </nav>
     </div>
-
-    <p class="mt-12 pt-6 border-t border-line text-sm text-ink-2">{footerContent.copyright}</p>
+    <p class="mt-12 text-sm text-white/75">{footerContent.copyright}</p>
   </div>
 </footer>

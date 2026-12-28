@@ -1,0 +1,28 @@
+<script>
+  import CodeBlock from "./CodeBlock";
+  import { configContent, fullConfigSample, configCommand, configKeys } from "../utils/data";
+</script>
+
+<section id="config" class="bg-dusk [--code:#56398a] text-white pt-8">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <h2 class="text-5xl sm:text-6xl leading-none max-w-3xl">{configContent.title}</h2>
+    <p class="mt-6 text-xl leading-relaxed text-white/85 max-w-2xl">{configContent.subtitle}</p>
+
+    <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12 items-start">
+      <dl class="space-y-8">
+        <for each="item of configKeys" key="item.key">
+          <div>
+            <dt><code class="text-lg font-semibold text-sun">{item.key}</code></dt>
+            <dd class="mt-2 text-lg leading-relaxed text-white/85">{item.desc}</dd>
+          </div>
+        </for>
+      </dl>
+      <div class="min-w-0">
+        <CodeBlock label="{configContent.fileLabel}" code="{fullConfigSample}" />
+        <p class="mt-10 mb-5 text-lg leading-relaxed text-white/85">{configContent.note}</p>
+        <CodeBlock label="{configContent.commandLabel}" code="{configCommand}" />
+      </div>
+    </div>
+  </div>
+  <div class="nightfall mt-8" aria-hidden="true"></div>
+</section>

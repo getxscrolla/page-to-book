@@ -1,38 +1,42 @@
 <head>
-  <title>Page to Book: export a web app as an EPUB</title>
-  <meta name="description" content="Write a book as a web app with HTML and CSS, then export it as an EPUB 3 file that looks the way it does in the browser. One command, any framework." />
+  <title>HTML to EPUB: write your ebook as a web app | Page to Book</title>
+  <meta name="description" content="Turn HTML and CSS into an EPUB ebook. Clone the public repo, write each chapter as a web page, and run npm run epub on your own machine. No online converter." />
+  <link rel="canonical" href="https://page2book.scrolla.top/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Page to Book: export a web app as an EPUB" />
-  <meta property="og:description" content="Write a book as a web app with HTML and CSS, then export it as an EPUB 3 file that looks the way it does in the browser." />
+  <meta property="og:site_name" content="Page to Book" />
+  <meta property="og:url" content="https://page2book.scrolla.top/" />
+  <meta property="og:title" content="HTML to EPUB: write your ebook as a web app | Page to Book" />
+  <meta property="og:description" content="Turn HTML and CSS into an EPUB ebook. Clone the public repo, write each chapter as a web page, and run npm run epub on your own machine. No online converter." />
+  <meta property="og:image" content="https://page2book.scrolla.top/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Page to Book. Write it for the web. Read it as a book." />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 
 <script>
-  import SkipLink from "./components/SkipLink";
   import Navbar from "./components/Navbar";
   import Hero from "./components/Hero";
-  import HowItWorks from "./components/HowItWorks";
+  import Guide from "./components/Guide";
   import Features from "./components/Features";
-  import Config from "./components/Config";
+  import Options from "./components/Options";
   import Faq from "./components/Faq";
-  import Cta from "./components/Cta";
+  import Night from "./components/Night";
   import Footer from "./components/Footer";
 </script>
 
-<div class="min-h-screen flex flex-col">
-  <SkipLink />
+<!-- One reading day, top to bottom: sunrise, day, afternoon, dusk, night. Each
+     section ends in the gradient that leads to the next one's colour. Keep
+     navLinks in data.js in the same order. -->
+<div>
   <Navbar />
-
-  <!-- Order: what it is (hero), how it runs, what it keeps, how to configure
-       it, what it can't do (FAQ), then the ask. Keep navLinks in data.js in
-       the same order. -->
-  <main id="main" class="flex-1">
+  <main id="main">
     <Hero />
-    <HowItWorks />
+    <Guide />
     <Features />
-    <Config />
+    <Options />
     <Faq />
-    <Cta />
+    <Night />
   </main>
-
   <Footer />
 </div>

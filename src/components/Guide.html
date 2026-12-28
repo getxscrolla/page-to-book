@@ -1,0 +1,65 @@
+<script>
+  import CodeBlock from "./CodeBlock";
+  import { guideContent, cloneCommands, pageSample, configSample, agentPrompt, routeMap, README_URL, OLUM_URL, SCROLLA_URL } from "../utils/data";
+
+  const c = guideContent;
+  const title = "text-2xl sm:text-3xl leading-tight";
+  const text = "mt-3 mb-5 text-lg leading-relaxed text-ink-2";
+</script>
+
+<!-- Set like a chapter: one column, one measure, numbers in the margin. -->
+<section id="start" class="bg-day [--code:#e9e8ff] pt-8 lg:pt-12">
+  <div class="max-w-2xl mx-auto px-5 sm:px-8 lg:px-0">
+    <h2 class="text-5xl sm:text-6xl leading-none">{c.title}</h2>
+    <p class="mt-6 text-xl leading-relaxed text-ink-2">{c.subtitle}</p>
+
+    <ol class="steps mt-16 space-y-16">
+      <li class="step">
+        <h3 class="{title}">{c.clone.title}</h3>
+        <p class="{text}">{c.clone.desc}</p>
+        <CodeBlock label="Terminal" code="{cloneCommands}" />
+      </li>
+      <li class="step">
+        <h3 class="{title}">{c.dev.title}</h3>
+        <p class="{text}">{c.dev.desc}</p>
+        <CodeBlock label="Terminal" code="npm run dev" />
+      </li>
+      <li class="step">
+        <h3 class="{title}">{c.write.title}</h3>
+        <p class="{text}">{c.write.desc}</p>
+        <CodeBlock label="src/page.html" code="{pageSample}" />
+        <p class="{text} mt-6">{c.write.more}</p>
+        <dl>
+          <for each="row of routeMap" key="row.src">
+            <div class="flex justify-between gap-4 py-3 border-t border-ink/15">
+              <dt class="min-w-0"><code class="text-sm break-all">{row.src}</code></dt>
+              <dd class="shrink-0 font-semibold">{row.chapter}</dd>
+            </div>
+          </for>
+        </dl>
+      </li>
+      <li class="step">
+        <h3 class="{title}">{c.name.title}</h3>
+        <p class="{text}">{c.name.desc}</p>
+        <CodeBlock label="epub.config.json" code="{configSample}" />
+      </li>
+      <li class="step">
+        <h3 class="{title}">{c.run.title}</h3>
+        <p class="{text}">{c.run.desc} <a href="{SCROLLA_URL}" target="_blank" rel="noopener" class="link text-ink">{c.run.link}</a>.</p>
+        <CodeBlock label="Terminal" code="npm run epub" />
+      </li>
+    </ol>
+
+    <div class="mt-20">
+      <h3 class="{title}">{c.agentTitle}</h3>
+      <p class="{text}">{c.agentDesc}</p>
+      <CodeBlock label="Prompt" code="{agentPrompt}" wrap="{true}" />
+    </div>
+
+    <p class="mt-10 text-lg flex flex-wrap gap-x-8 gap-y-3">
+      <a href="{README_URL}" target="_blank" rel="noopener" class="link">{c.readme}</a>
+      <a href="{OLUM_URL}" target="_blank" rel="noopener" class="link">{c.olum}</a>
+    </p>
+  </div>
+  <div class="to-afternoon" aria-hidden="true"></div>
+</section>

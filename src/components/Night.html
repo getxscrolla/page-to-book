@@ -1,0 +1,21 @@
+<script>
+  import StarChart from "./StarChart";
+  import { ctaContent, supporterContent, APP_URL, SCROLLA_URL } from "../utils/data";
+</script>
+
+<!-- The sky from the sample chapter, at full size. -->
+<section class="bg-night text-white text-center">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 pt-8 pb-28">
+    <div class="mx-auto w-[min(100%,24rem)]"><StarChart /></div>
+
+    <h2 class="mt-8 text-5xl sm:text-7xl leading-none">{ctaContent.title}</h2>
+    <p class="mt-6 mx-auto max-w-lg text-xl leading-relaxed text-white/85">{ctaContent.subtitle}</p>
+    <a href="{APP_URL}" target="_blank" rel="noopener" class="btn mt-9 bg-sun text-night hover:bg-[#ffc79f]">{ctaContent.cta}</a>
+
+    <div class="mt-24">
+      <h2 class="text-3xl">{supporterContent.title}</h2>
+      <p class="mt-4 mx-auto max-w-lg text-lg leading-relaxed text-white/85">{supporterContent.desc}</p>
+      <p class="mt-5 text-lg"><a href="{SCROLLA_URL}" target="_blank" rel="noopener" class="link">{supporterContent.cta}</a></p>
+    </div>
+  </div>
+</section>

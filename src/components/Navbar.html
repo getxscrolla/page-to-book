@@ -1,97 +1,19 @@
 <script>
   import Logo from "./Logo";
-  import Anchor from "./ui/Anchor/Anchor";
-  import Icon from "./ui/Icon/Icon";
-  import { Sun, Moon, Menu, X } from "olum-icons/lucide";
-  import { navLinks, navbarContent, REPO_URL } from "../utils/data";
-  import { theme } from "../utils/theme";
-
-  const MENU_ID = "mobile-nav";
-
-  // Below lg the links live in this panel instead of the header row.
-  const state = { menuOpen: false };
-
-  const toggleMenu = () => (state.menuOpen = !state.menuOpen);
-  const closeMenu = () => (state.menuOpen = false);
-
-  // Every link here jumps within the page and none unmounts the Navbar, so the
-  // panel has to be told to close.
-  const onPanelClick = (e) => {
-    if (e.target.closest("a")) closeMenu();
-  };
-
-  const onKeydown = (e) => {
-    if (e.key === "Escape" && state.menuOpen) closeMenu();
-  };
-
-  const iconButton =
-    "w-10 h-10 flex items-center justify-center rounded-md text-white hover:bg-white/10 border border-white/25 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
+  import { navLinks, navbarContent, APP_URL } from "../utils/data";
 </script>
 
-<!-- The cobalt bar is the book's cloth; it runs straight into the hero. -->
-<header onkeydown="onKeydown($event)" class="sticky top-0 z-50 bg-cobalt text-white border-b border-white/15">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-    <div class="max-[400px]:[&_a>span]:sr-only">
-      <Logo tone="light" />
-    </div>
-
-    <nav aria-label="{navbarContent.primaryNavLabel}" class="hidden lg:flex items-center gap-1 text-[15px] font-medium">
-      <for each="link of navLinks" key="link.href">
-        <a href="{link.href}" class="px-3 py-2 rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors">{link.label}</a>
+<!-- Lies on the hero's sky and scrolls away with it. Small screens keep the
+     logo and the repo link; the section links are in the footer too. -->
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:p-4 focus:bg-day">{navbarContent.skipToContent}</a>
+<header class="absolute inset-x-0 top-0 z-10">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+    <Logo />
+    <nav aria-label="{navbarContent.primaryNavLabel}" class="hidden md:flex gap-7 font-medium">
+      <for each="item of navLinks" key="item.href">
+        <a href="{item.href}" class="hover:underline underline-offset-8">{item.label}</a>
       </for>
     </nav>
-
-    <div class="flex items-center gap-2">
-      <button
-        type="button"
-        onclick="theme.toggle()"
-        aria-pressed="{theme.isDark}"
-        aria-label="{theme.isDark ? navbarContent.themeToggleLabel.whenDark : navbarContent.themeToggleLabel.whenLight}"
-        class="{iconButton}"
-      >
-        <if when="theme.isDark">
-          <Icon icon="{Moon}" class="w-4 h-4" />
-        </if>
-        <else>
-          <Icon icon="{Sun}" class="w-4 h-4" />
-        </else>
-      </button>
-
-      <Anchor href="{REPO_URL}" target="_blank" rel="noopener" class="h-10 px-4 text-sm font-semibold rounded-md bg-signal text-night hover:bg-signal-deep">{navbarContent.getStarted}</Anchor>
-
-      <button
-        type="button"
-        onclick="toggleMenu()"
-        aria-expanded="{state.menuOpen}"
-        aria-controls="{MENU_ID}"
-        aria-label="{state.menuOpen ? navbarContent.menuLabel.close : navbarContent.menuLabel.open}"
-        class="lg:hidden {iconButton}"
-      >
-        <if when="state.menuOpen">
-          <Icon icon="{X}" class="w-4 h-4" />
-        </if>
-        <else>
-          <Icon icon="{Menu}" class="w-4 h-4" />
-        </else>
-      </button>
-    </div>
+    <a href="{APP_URL}" target="_blank" rel="noopener" class="btn min-h-11! px-5! bg-white/45 hover:bg-white/80">{navbarContent.getStarted}</a>
   </div>
-
-  <!-- Always in the DOM and hidden with `hidden`, so the toggle's aria-controls
-       never points at an element that doesn't exist. -->
-  <nav
-    id="{MENU_ID}"
-    hidden="{!state.menuOpen}"
-    onclick="onPanelClick($event)"
-    aria-label="{navbarContent.primaryNavLabel}"
-    class="lg:hidden border-t border-white/15 bg-cobalt"
-  >
-    <ul class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col">
-      <for each="link of navLinks" key="link.href">
-        <li class="border-b border-white/15 last:border-b-0">
-          <a href="{link.href}" class="block py-3.5 text-base font-medium text-white/85 hover:text-white">{link.label}</a>
-        </li>
-      </for>
-    </ul>
-  </nav>
 </header>

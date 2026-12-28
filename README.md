@@ -6,6 +6,8 @@ The pages in `src/` (an [Olum.js](https://olumjs.top/) app with Tailwind) are th
 
 ## Quick start
 
+You need Node 22.12 or newer.
+
 ```bash
 npm install
 npm run dev     # edit src/page.html etc. with live reload
@@ -43,7 +45,7 @@ It also writes the EPUB 3 package around the pages: the OPF, the nav, an NCX for
 
 ## Configuration: `epub.config.json`
 
-Every key is optional. A flag of the same name (`--title`, `--out`, ...) overrides it, and `--config other.json` switches files, so one project can ship several branded editions. If you pass `--input` without `--config`, this file is not read, so another app's book never inherits this one's `id` or title.
+Every key is optional. A flag of the same name (`--title`, `--out`, ...) overrides it, except for the lists `pages`, `exclude`, `remove` and `css`, which can only be set in the file. The flag for `titlePage` is `--title-page` or `--no-title-page`. `--config other.json` switches files, so one project can ship several branded editions. If you pass `--input` without `--config`, this file is not read, so another app's book never inherits this one's `id` or title.
 
 ```jsonc
 {

@@ -23,10 +23,10 @@ Every route is a page of the book, which becomes one chapter (one XHTML file):
 | Source                      | Route          | Built to                      |
 | --------------------------- | -------------- | ----------------------------- |
 | `src/page.html`             | `/`            | `dist/index.html`             |
-| `src/page-2/page.html`      | `/page-2`      | `dist/page-2/index.html`      |
+| `src/chapter-1/page.html`   | `/chapter-1`   | `dist/chapter-1/index.html`   |
 | `src/guide/intro/page.html` | `/guide/intro` | `dist/guide/intro/index.html` |
 
-The default reading order is the root first, then by path in natural order (`page-2` before `page-10`). To set the order yourself, list the routes in `"pages"`.
+The default reading order is the root first, then by path in natural order (`chapter-2` before `chapter-10`). To set the order yourself, list the routes in `"pages"`.
 
 ## What the exporter does
 
@@ -37,7 +37,7 @@ The default reading order is the root first, then by path in natural order (`pag
 - keeps the page's stylesheets in order: local `<link>`s, inline `<style>`s (each written to its own file), and their `@import`s;
 - copies in every file the page or its CSS references (images, `srcset`, inline `style="url()"`, fonts, audio and video) and rewrites each URL to point at its place in the book;
 - packs remote images, audio and video from the copy Chrome downloaded, because an EPUB may not point at them;
-- re-points links between pages (`/page-2`, `../`, `page-10.html#top`) at the matching chapter, and drops links to pages that aren't in the book or to bare files;
+- re-points links between pages (`/chapter-2`, `../`, `chapter-10.html#top`) at the matching chapter, and drops links to pages that aren't in the book or to bare files;
 - keeps only the `@font-face` rules for fonts a page actually loaded (`fonts: "used"`);
 - uses a screenshot of the first page as the cover (`cover: "auto"`).
 
@@ -49,17 +49,17 @@ Every key is optional. A flag of the same name (`--title`, `--out`, ...) overrid
 
 ```jsonc
 {
-  "title": "How I run Meta ads",   // default: first page's <h1>, then <title>, then package name
-  "author": "@joshiii999",
+  "title": "The Future of Reading", // default: first page's <h1>, then <title>, then package name
+  "author": "Eissa Saber",
   "publisher": "",
   "description": "",
   "lang": "en",                   // default: <html lang> of the first page
   "dir": "ltr",                   // default: <html dir>, or rtl for ar/he/fa/ur/...
   "id": "urn:uuid:...",           // keep it fixed so readers keep bookmarks; default is derived from title + author
-  "out": "meta-ads.epub",         // default: <title-slug>.epub
+  "out": "the-future-of-reading.epub", // default: <title-slug>.epub
   "input": "dist",                // any folder of built HTML
 
-  "pages": ["/", "/page-2"],      // reading order; also { "path": "/x", "title": "Contents label" }
+  "pages": ["/", "/chapter-1"],   // reading order; also { "path": "/x", "title": "Contents label" }
   "exclude": ["/404"],
   "selector": "body",             // e.g. "main" to keep only the article
   "remove": [".theme-switch"],    // selectors to strip from every page (site chrome)

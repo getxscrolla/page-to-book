@@ -1,0 +1,111 @@
+<head>
+  <title>Beyond the Page: New Ways to Read</title>
+  <meta name="description" content="Once the text is the fixed thing and the screen is only a view of it, other designs become possible." />
+</head>
+
+<script>
+  import ChapterHead from "@/components/ChapterHead";
+</script>
+
+<section class="bk" role="doc-chapter">
+  <ChapterHead part="Part III: Designing Something Better" label="Chapter 8" title="Beyond the Page: New Ways to Read" dek="Once the text is the fixed thing and the screen is only a view of it, other designs become possible." />
+
+  <p>Here is a small change of mind that alters a great deal. Stop thinking of an ebook as a stack of pages, and stop thinking of it as a scroll as well. Think of it as a text: a sequence of chapters, paragraphs, sentences and words, in an order the author chose. That sequence is the book. What appears on the screen at any moment is a <em>view</em> of it, and there can be as many views as we like.</p>
+
+  <p>It sounds like a programmer’s distinction. In practice it settles some old quarrels and opens up some new possibilities.</p>
+
+  <h2 id="c8-places-in-the-text">Places in the text</h2>
+
+  <p>If pages belong to the view, then a place in the book cannot be a page number. It has to be a position in the text itself: this word, in this sentence, in this paragraph. Pages, screens and scroll positions are all worked out from that.</p>
+
+  <p>Follow this through and several annoyances disappear. You can change the type size and still be looking at the same sentence. You can read on a phone in one layout and carry on with a laptop in another. A bookmark can mark the line that struck you, and not just the region where it occurred. A highlight stays on its words however they are arranged. And two people with different devices can be sent to the same spot.</p>
+
+  <p>Addresses for human beings are harder, since nobody wants to say “character 48,211”. But paragraphs could be numbered within chapters, as verses have been for centuries. “Chapter 8, paragraph 5” is easy to say, and it is true in every edition and at every size. Where there is a print edition, its page numbers can be kept as well, as labels laid over the text, for the sake of classrooms and footnotes. What was a fact about the object becomes one of several ways of pointing.</p>
+
+  <figure>
+    <svg viewBox="0 0 600 330" role="img" aria-label="Diagram. A single line represents the text, with one marked position on it. Three views are drawn below it: a paginated view, a scrolling view and an audio view. Each shows the same marked position in a different spot." fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M30 50h540" stroke-width="6" opacity="0.35" stroke-linecap="round" />
+      <circle cx="330" cy="50" r="10" fill="#c07a2c" stroke="none" />
+      <g stroke="#c07a2c" stroke-dasharray="4 5"><path d="M330 62L120 146M330 62L302 160M330 62L484 180" /></g>
+      <rect x="50" y="110" width="104" height="150" rx="4" /><path d="M66 130h72M66 166h72M66 184h72M66 202h72M66 220h72M66 238h50" opacity="0.5" /><path d="M66 148h72" stroke="#c07a2c" stroke-width="5" />
+      <rect x="248" y="110" width="104" height="150" rx="4" /><path d="M264 126h72M264 144h72M264 180h72M264 198h72M264 216h72M264 234h72M264 278h72M264 92h72" opacity="0.5" /><path d="M264 162h72" stroke="#c07a2c" stroke-width="5" />
+      <rect x="426" y="110" width="124" height="150" rx="4" /><path d="M440 185v10M450 176v28M460 166v48M470 178v24M496 172v36M506 180v20M516 164v52M526 178v24M536 186v8" opacity="0.5" /><path d="M483 160v60" stroke="#c07a2c" stroke-width="5" />
+      <g fill="currentColor" stroke="none" font-size="20" text-anchor="middle"><text x="102" y="308">Pages</text><text x="300" y="308">Scroll</text><text x="488" y="308">Audio</text><text x="30" y="28" text-anchor="start">The text</text></g>
+    </svg>
+    <figcaption>The place belongs to the text. Each view works out for itself where to show it.</figcaption>
+  </figure>
+
+  <h2 id="c8-continuous-reading-done-properly">Continuous reading, done properly</h2>
+
+  <p>A continuous view is the most obvious alternative to pages, and too often it is built as a web page with a book poured into it. To do it properly means giving back what was taken away.</p>
+
+  <p>Start with <em>thresholds</em>. An endless strip with no marks is disorienting, so the places where the author paused should be strong enough to see in passing. A new chapter ought to feel like entering a room.</p>
+
+  <p>Then there is <em>steadiness</em>. A long book is too big to lay out all at once, so the software prepares some of it ahead of the reader and lets go of some of it behind. Done badly, this makes the text lurch. Done well, nobody ever knows. The line being read stays still while everything else is arranged around it.</p>
+
+  <p>There is <em>measure</em>, too: when they ask, readers should be able to see how long this chapter is and how far into it they have come. And there is <em>return</em>, which Chapter 4 discussed.</p>
+
+  <p>Scrolla is one example of this approach. The whole book is a single vertical scroll. Chapters run into one another under numbered dividers, and the aim is that the reader’s line holds still while neighboring chapters are loaded and released. The approach has a strength and a debt. The strength is continuity: an argument that runs across what would have been five page breaks arrives whole. The debt is everything the page did quietly, which a continuous reader has to notice and repay one job at a time. On the evidence of Chapter 6, none of them, mine included, can yet claim to have finished.</p>
+
+  <h2 id="c8-one-book-several-views">One book, several views</h2>
+
+  <p>If a view is only a view, the reader can have more than one. A few that seem to me worth having:</p>
+
+  <p><strong>The reading view</strong> is the one we have been discussing, paged or continuous, with nothing else on the screen.</p>
+
+  <p><strong>The overview</strong> shows the book from a height: the chapters drawn to scale, the headings, your own highlights and notes in their places. It answers the questions a reader of paper answers by riffling. How long is this? Where was the part about the trial? How much of it did I mark?</p>
+
+  <p><strong>The study view</strong> puts the text beside something else. That might be the notes, a diagram that stays put while the text about it moves, a translation, or another chapter of the same book. Paper allows this when you have two copies and a large table.</p>
+
+  <p><strong>The listening view</strong> follows a voice, and can be handed over to the ears altogether when you leave the house.</p>
+
+  <p>The important part is moving between them. Each has to know the same place in the text, so that you can go up to the overview, look around, and come back down to the word you left.</p>
+
+  <h2 id="c8-layouts-that-adapt-to-more-than-width">Layouts that adapt to more than width</h2>
+
+  <p>“Responsive” design usually means that the layout adjusts to the width of the screen. A reading layout could respond to a good deal more, and some of it is easy.</p>
+
+  <p>It can respond to the text. Poetry needs its line breaks protected, and would be better shrunk a little, or set with its overflowing lines neatly indented, than broken anyhow. Dialogue can be set tighter than philosophy. A wide table can turn into a list on a narrow phone.</p>
+
+  <p>It can respond to the distance. Type on a tablet propped against a kitchen wall should be larger than on the same tablet held in the hand.</p>
+
+  <p>It can respond to circumstances, though here one has to be careful. Turning the page warmer in the evening is welcome if it was asked for. Changing the type size because software has decided that you look tired would be insufferable. The rule I would suggest is that a layout may adapt without asking when the change preserves what the reader has chosen, and has to ask when it would overrule it.</p>
+
+  <h2 id="c8-traces">Traces</h2>
+
+  <p>Used books tell you things. A cookbook falls open at the good recipes, and a library copy is soft at the pages that everyone photocopies. In 1992 a group of researchers gave this idea a lovely name, “read wear”, and built documents that showed on screen which parts had been read and edited most (<a href="/bibliography#hill-1992">Hill et al., 1992</a>).</p>
+
+  <p>Digital books could do a great deal more with it. A faint mark might show how far you got last time and where you lingered. In a book you have read before, the sentences you marked ten years ago could be waiting. If you put a novel down in June and pick it up in September, it could offer you the last page you read and the names of the people on it.</p>
+
+  <p>The same traces, collected by a company and added up, are surveillance. The idea is a good one as long as the wear stays on the reader’s own copy.</p>
+
+  <h2 id="c8-interactions-that-belong-to-text">Interactions that belong to text</h2>
+
+  <p>Most attempts at novelty in reading software bring in ideas from elsewhere, such as games or social networks. I think there is more to be found in things that only make sense for text. Some examples, offered as sketches:</p>
+
+  <ul>
+    <li>Press on a character’s name, and see the sentence in which they first appeared.</li>
+    <li>Select a term in a technical book, and see the author’s own definition before any dictionary’s.</li>
+    <li>Pinch a chapter closed, to its headings and then to its first lines, and open it again at the part you want.</li>
+    <li>Mark a passage as “not understood”, and be shown it again at the end of the chapter.</li>
+    <li>Stop at a hard paragraph, and have everything around it dim.</li>
+  </ul>
+
+  <p>What these have in common is that the material is already in the book. They need no new content, and they give nobody a reason to leave.</p>
+
+  <h2 id="c8-experiments-that-did-not-work">Experiments that did not work</h2>
+
+  <p>It is worth keeping a list of failures as well, since each was proposed as the future of reading.</p>
+
+  <p>The boldest was to abolish layout altogether. Apps based on rapid serial visual presentation flash one word at a time in a fixed spot, so the eyes need not move and, it was promised, reading becomes far faster. When one well-known version was tested, it reduced literal comprehension and made readers’ eyes more tired (<a href="/bibliography#benedetto-2015">Benedetto et al., 2015</a>). An earlier study on a phone found that readers rated the method as more demanding than ordinary pages (<a href="/bibliography#oquist-2007">Öquist and Lundin, 2007</a>). A likely reason is that it takes away the reader’s freedom to pause, slow down and look back, and those turn out to be most of what skilled reading consists of (<a href="/bibliography#rayner-2016">Rayner et al., 2016</a>).</p>
+
+  <p>Here is the lesson I draw from it. The eye movements that looked like waste were doing work. Before removing something from reading because it is inefficient, find out what it was for. That applies to people who want to abolish the page quite as much as it does to people who want to abolish the line.</p>
+
+  <p>Automatic scrolling, where the text moves by itself at a set pace, is a milder case. Some people love it, and it can be a great help to somebody who cannot use their hands. But it makes the machine the one who decides when you have finished a sentence. As an option it is kind. As a default it would be an assembly line.</p>
+
+  <h2 id="c8-what-would-count-as-progress">What would count as progress</h2>
+
+  <p>Almost none of this requires an invention. Positions in the text, several views, careful continuity, folding, private traces and adaptable layouts are all well within reach of ordinary software, and EPUB already lets a publisher state whether a book is better paged or scrolled (<a href="/bibliography#epub-33">W3C, EPUB 3.3</a>). What has been missing is the assumption that these things are worth doing.</p>
+
+  <p>There is an easy way to tell a real alternative from a gimmick. Imagine someone who has been using it for a month. Do they still notice it? If the answer is yes, and it is what they tell their friends about, it is probably a toy. If they have forgotten that it is there, and would be lost without it, then it has become part of reading. The page passed that test long ago. Anything that hopes to stand beside it must pass it too.</p>
+</section>

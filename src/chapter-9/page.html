@@ -1,0 +1,100 @@
+<head>
+  <title>The Digital Reading Environment</title>
+  <meta name="description" content="Dictionaries, highlights, search, sync, statistics and a voice. What each is good for, and when it gets in the way." />
+</head>
+
+<script>
+  import ChapterHead from "@/components/ChapterHead";
+</script>
+
+<section class="bk" role="doc-chapter">
+  <ChapterHead part="Part III: Designing Something Better" label="Chapter 9" title="The Digital Reading Environment" dek="Dictionaries, highlights, search, sync, statistics and a voice. What each is good for, and when it gets in the way." />
+
+  <p>A reading room is more than a chair. There is a lamp, a dictionary on the shelf, a pencil, perhaps somebody you can ask. None of them is the book, and all of them change what you can do with it. Reading software supplies the same sort of room, and its makers face the same temptation as anyone furnishing one, which is to put in too much.</p>
+
+  <p>The previous chapters were about the text and how it is shown. This one is about the tools around it. I have a simple test for them. A tool has earned its place if it answers a need that arises <em>during reading</em>, and returns you to the text faster than you could have managed without it.</p>
+
+  <h2 id="c9-the-lamp-themes-type-and-brightness">The lamp: themes, type and brightness</h2>
+
+  <p>These are the first controls people look for and the last they should have to think about. Chapter 5 covered the evidence. What remains is a matter of manners.</p>
+
+  <p>Settings should be reachable without leaving the page, and the page itself should change as you adjust them, since nobody knows what “1.6 line height” means until they see it. Two or three well-made themes are worth more than a color picker. Brightness deserves a control inside the app as well as on the device, because reading at night often calls for a screen dimmer than the one you want for everything else, and the evidence on bright screens and sleep points the same way (<a href="/bibliography#chang-2015">Chang et al., 2015</a>).</p>
+
+  <h2 id="c9-the-dictionary-help-at-the-point-of-need">The dictionary: help at the point of need</h2>
+
+  <p>Looking up a word is the purest example of a digital improvement on paper. In a printed book, an unknown word presents a choice between ignorance and getting up. Most people, most of the time, choose ignorance. On a screen you press on the word, read the meaning, and are back in the sentence within a few seconds.</p>
+
+  <p>Even this has a cost. When researchers compared digital and paper books for young children, built-in dictionaries helped vocabulary, but did nothing for understanding of the story, and in some cases harmed it (<a href="/bibliography#furenes-2021">Furenes et al., 2021</a>). That is what one would expect, since attention spent on the word is taken from the tale. For adults the balance is probably kinder, but the design lesson carries over. The answer should be short, it should appear beside the word, and it should go away at a touch. A definition that fills the screen has turned a glance into an errand.</p>
+
+  <p>The same goes for looking up people, places and ideas. An encyclopedia entry can rescue a chapter. It can also be the first step on a journey that ends, forty minutes later, with a video about bridges.</p>
+
+  <h2 id="c9-the-pencil-highlights-notes-and-bookmarks">The pencil: highlights, notes and bookmarks</h2>
+
+  <p>Marking a book is the oldest form of interaction there is. Digital marks have obvious advantages. They can be gathered up, searched and copied, and they do no harm to the book. They also have one weakness, which is that they are too easy to make.</p>
+
+  <p>The research on highlighting is a useful corrective. A major review of study techniques found that highlighting does not reliably improve students’ performance, and recommended testing yourself instead (<a href="/bibliography#dunlosky-2013">Dunlosky et al., 2013</a>). A more recent meta-analysis was a little kinder. Readers’ own highlighting helped them remember the text but did not reliably help them understand it, while highlighting supplied by a teacher helped with both (<a href="/bibliography#ponce-2022">Ponce et al., 2022</a>). Dragging a finger across a sentence is not the same as thinking about it.</p>
+
+  <p>Writing something is different. In an experiment with 405 teenagers in England, those who took notes understood and remembered more three days later than those who had only put questions to an AI model (<a href="/bibliography#kreijkes-2025">Kreijkes et al., 2025</a>). Having to find your own words seems to matter.</p>
+
+  <p>What should a designer do with that? Make highlighting easy, because people enjoy it and it is how they find things again. But make the <em>next</em> step easy as well. Offer a line for a note as soon as a mark is made, without insisting on it. Show a chapter’s marks together when it ends. Let the whole collection be read as a document, in which each passage leads back to its place. Highlights that nobody ever sees again are a kind of litter.</p>
+
+  <p>And let them out. Notes belong to the person who wrote them, and should be exportable in a plain format that will still open in twenty years.</p>
+
+  <p>Bookmarks are humbler, and are often confused with the saved place. They do two separate jobs. The saved place is where I am, and should look after itself. A bookmark is somewhere I want to be able to go, and I make it on purpose.</p>
+
+  <h2 id="c9-the-index-search-and-navigation">The index: search and navigation</h2>
+
+  <p>Full-text search may be the single greatest advantage a digital book has over a printed one. It can also be dreadful. Type a character’s name and you are offered 312 results, each with four words of context.</p>
+
+  <p>Good search understands how books are remembered. It gives a whole sentence around each result and groups the results by chapter, so that you can think “no, it was later than that”. It marks where you are now, so that you can look only at what you have already read. That also prevents the most painful accident in the field, which is to search for a character and learn how they die.</p>
+
+  <p>A contents list with depth does the rest. So does the back-of-the-book index, a form of scholarship that many ebooks have carelessly thrown away on the grounds that search replaces it. It doesn’t. Search finds words, and an index finds ideas, including the places where the idea is discussed and the word is never used.</p>
+
+  <h2 id="c9-the-clock-progress-and-statistics">The clock: progress and statistics</h2>
+
+  <p>Progress is part of orientation, and we have dealt with it. Statistics are something else: minutes read, pages per day, streaks, totals for the year.</p>
+
+  <p>Some of this is useful. An estimate of how long a book will take can help you decide to begin it. Arithmetic is on your side here: at Brysbaert’s average of 238 words a minute (<a href="/bibliography#brysbaert-2019">Brysbaert, 2019</a>), a book of 70,000 words takes about five hours, which is a good deal less than it feels like when you are looking at it on a shelf. Seeing that you have read for twenty minutes on most days may encourage you to go on.</p>
+
+  <p>I am more wary of streaks. They are borrowed from apps that want to be opened every day, and their threat is that something will be lost if you stop. I know of no good evidence that they make anyone a better or happier reader, and it is easy to imagine how they could do the reverse, by making short books more attractive than long ones and turning a rest day into a failure. My preference is for statistics that describe and never scold, which are kept out of the reading view, and which can be switched off for good.</p>
+
+  <h2 id="c9-the-thread-synchronization">The thread: synchronization</h2>
+
+  <p>Reading moves about. A chapter on the train goes on in the kitchen and finishes in bed, perhaps on three devices. When synchronization works, it is as if the book were in all of those places at once.</p>
+
+  <p>What needs to be in step? The reading position matters most, and after that come highlights and notes, settings, and the books themselves. These are separate problems, and apps often solve some before others. (My own does. At the time of writing, Scrolla carries notes and highlights between devices, and does not yet carry the reading position, so it solves the second problem and not the first.) Anyone choosing a reading app should find out which of these it means by “sync”, because the word is used for all of them.</p>
+
+  <p>The hard part is disagreement. You read ahead on a phone with no signal, then open the tablet. Which position is right? The worst answer is to choose silently and get it wrong. A better one is to go to the last place read, and say so: “You were further on, on your phone. Go there?”</p>
+
+  <h2 id="c9-the-voice-listening-and-reading-aloud">The voice: listening and reading aloud</h2>
+
+  <p>There is a lingering suspicion that listening to a book is cheating. The evidence does not support it. A meta-analysis of 46 studies found no reliable overall difference in comprehension between reading and listening, though reading had an edge when people could go at their own pace, and when questions called for inference (<a href="/bibliography#clinton-lisell-2022">Clinton-Lisell, 2022</a>). In one experiment, adults who read a passage of non-fiction, listened to it, or did both together understood about the same, and there was still no difference two weeks later (<a href="/bibliography#rogowsky-2016">Rogowsky et al., 2016</a>).</p>
+
+  <p>For some people the voice is how the book gets in at all. Read-aloud tools improve comprehension for students with reading disabilities, by a modest but worthwhile amount (<a href="/bibliography#wood-2018">Wood et al., 2018</a>).</p>
+
+  <p>Two sorts of voice should be kept apart. A narrated audiobook is a performance, with an interpretation, and it deserves to be treated as an edition in its own right. Synthetic speech is a utility. It is available at once for any text, it improves every year, and it is less good at irony. Both are valuable, and it does nobody any favors to pass the second off as the first.</p>
+
+  <p>What digital books can add is the join between them. EPUB has long had a way to tie recorded audio to the text, so that each sentence lights up as it is spoken. The prize is being able to stop reading at the front door, listen on the walk, and find the text waiting at the right sentence when you sit down.</p>
+
+  <h2 id="c9-keeping-the-room-tidy">Keeping the room tidy</h2>
+
+  <p>Put all of this together without any restraint and you get the cockpit of an airliner. The cure is to attend to <em>when</em> each need arises.</p>
+
+  <figure>
+    <table>
+      <thead><tr><th scope="col">Moment</th><th scope="col">What helps</th><th scope="col">What should stay away</th></tr></thead>
+      <tbody>
+        <tr><td>Opening the book</td><td>The exact place, at once</td><td>News, offers, a tour of new features</td></tr>
+        <tr><td>Reading steadily</td><td>The text</td><td>Everything else</td></tr>
+        <tr><td>Meeting an unknown word</td><td>A short definition beside it</td><td>A full-screen article</td></tr>
+        <tr><td>Being struck by something</td><td>A quick mark, with room for a note</td><td>A prompt to share it</td></tr>
+        <tr><td>Losing the thread</td><td>Search in what has been read, and the contents list</td><td>Results that give away the ending</td></tr>
+        <tr><td>Finishing a chapter</td><td>How long the next one is, and your marks from this one</td><td>A score</td></tr>
+        <tr><td>Stopping</td><td>Nothing. The place is saved</td><td>A plea to stay</td></tr>
+      </tbody>
+    </table>
+    <figcaption>The tools of a reading app, arranged by the moment they are needed.</figcaption>
+  </figure>
+
+  <p>Arranged like this, a long list of features becomes a quiet one. At any given moment only one or two of them are wanted, and the rest have no business on the screen. An app can have all of these tools and still feel empty, in the way that a good room feels empty. That is the effect to aim for.</p>
+</section>

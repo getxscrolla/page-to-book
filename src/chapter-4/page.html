@@ -1,0 +1,145 @@
+<head>
+  <title>Pages, Scrolling, and Everything Between</title>
+  <meta name="description" content="Four ways to move through a text, what each one costs, and how to choose between them." />
+</head>
+
+<script>
+  import ChapterHead from "@/components/ChapterHead";
+</script>
+
+<section class="bk" role="doc-chapter">
+  <ChapterHead part="Part II: Challenging the Experience" label="Chapter 4" title="Pages, Scrolling, and Everything Between" dek="Four ways to move through a text, what each one costs, and how to choose between them." />
+
+  <p>Arguments about scrolling and paging tend to be conducted as if one side were defending civilization and the other were selling something. Given what I make, you may reasonably place me on the second side. This chapter tries to be useful to someone who has to choose, whether for their own evening’s reading or for an app used by other people.</p>
+
+  <p>The choice is less obvious than it looks, because “scrolling” and “paging” are bundles. Each one packs together at least four separate decisions: how the text is divided, how it moves, how you know where you are, and how you get back to somewhere you have been. Most complaints about one model turn out to be complaints about a single item in the bundle, and the items can often be swapped.</p>
+
+  <figure>
+    <svg viewBox="0 0 600 330" role="img" aria-label="Diagram of four ways to move through a text. Pagination: separate screens replaced one after another. Vertical scrolling: one strip moving past a window. Horizontal movement: screen-height columns sliding sideways. Hybrid: a continuous strip with page marks on it." fill="none" stroke="currentColor" stroke-width="2">
+      <g>
+        <rect x="20" y="70" width="96" height="140" rx="4" opacity="0.35" />
+        <rect x="28" y="62" width="96" height="140" rx="4" opacity="0.6" />
+        <rect x="36" y="54" width="84" height="140" rx="4" />
+        <path d="M50 78h56M50 94h56M50 110h56M50 126h40" opacity="0.7" />
+        <path d="M52 232h48m-9-7 9 7-9 7" stroke="#c07a2c" stroke-width="3" />
+      </g>
+      <g>
+        <rect x="180" y="54" width="92" height="140" rx="4" />
+        <path d="M194 24h64M194 40h64M194 72h64M194 88h64M194 104h64M194 120h64M194 136h64M194 152h64M194 168h64M194 212h64M194 228h64" opacity="0.7" />
+        <path d="M288 100v52m-7-9 7 9 7-9" stroke="#c07a2c" stroke-width="3" />
+      </g>
+      <g>
+        <rect x="338" y="54" width="92" height="140" rx="4" />
+        <path d="M350 74h30M350 90h30M350 106h30M350 122h30M350 138h30M350 154h30M350 170h30M390 74h30M390 90h30M390 106h30M390 122h30M390 138h30M390 154h30M390 170h30" opacity="0.7" />
+        <path d="M438 74h14M438 90h14M438 106h14M438 122h14M438 138h14M438 154h14M438 170h14" opacity="0.35" />
+        <path d="M360 232h48m-9-7 9 7-9 7" stroke="#c07a2c" stroke-width="3" />
+      </g>
+      <g>
+        <rect x="486" y="54" width="92" height="140" rx="4" />
+        <path d="M500 24h64M500 40h64M500 72h64M500 88h64M500 104h64M500 136h64M500 152h64M500 168h64M500 212h64M500 228h64" opacity="0.7" />
+        <path d="M486 120h92" stroke="#c07a2c" stroke-width="3" stroke-dasharray="6 5" />
+      </g>
+      <g fill="currentColor" stroke="none" font-size="20" text-anchor="middle">
+        <text x="76" y="276">Paginated</text>
+        <text x="226" y="276">Vertical</text>
+        <text x="226" y="300">scroll</text>
+        <text x="384" y="276">Horizontal</text>
+        <text x="532" y="276">Hybrid</text>
+      </g>
+    </svg>
+    <figcaption>Four ways to move through the same text. In the hybrid, the text runs continuously but keeps marks where pages would fall.</figcaption>
+  </figure>
+
+  <h2 id="c4-pagination-the-text-holds-still">Pagination: the text holds still</h2>
+
+  <p>In a paginated reader, the text is cut into screenfuls and each one replaces the last. The great virtue of this arrangement is stillness. Once the page has arrived, nothing moves until you ask for the next. Every line has a fixed place, and a sentence you read at the top left stays at the top left while you think about it.</p>
+
+  <p>The second virtue is economy. One tap buys a whole screen of reading, and a tap needs no aim and no judgment. On an e-ink display, where redrawing the screen is slow and continuous movement looks poor, paging is the natural fit. It also suits anyone for whom a drag or flick is physically hard, and anyone holding a device in one hand on a crowded train.</p>
+
+  <p>The third is rhythm. A page ends, and there is a small permission to stop. Some readers love that. The page is a unit of accomplishment: “ten more pages” is a promise you can make yourself at midnight.</p>
+
+  <p>The costs come from the cut itself. An ebook page break is made by arithmetic. It falls wherever the screen runs out, which may be in the middle of a sentence, between a question and its answer, or between a diagram and the paragraph that explains it. A print designer can adjust a bad break. An ebook has a different set of breaks for every screen and text size, and nobody has looked at any of them.</p>
+
+  <p>Comparing two things on either side of a break means flipping back and forth and holding one of them in your head. Tables and code listings suffer most. And because the breaks move whenever you change the type size, the spatial memory that a printed page supports is only borrowed: the paragraph at the top left today may be at the bottom right tomorrow.</p>
+
+  <h2 id="c4-vertical-scrolling-the-text-holds-together">Vertical scrolling: the text holds together</h2>
+
+  <p>In a scrolling reader nothing is cut. The text is one strip, and the screen is a window you slide along it. What you gain is adjacency. Any two neighboring sentences can be on screen together, whatever the size of the screen, so the eye never has to cross a gap the author did not put there. A figure can sit beside its explanation, and a long table can simply be long.</p>
+
+  <p>Scrolling also lets you choose where you read. Many people settle into a band of the screen, a little above the middle, and feed the text through it in small movements. Others read a screenful and then move a screenful, which amounts to paging by hand. <a href="/bibliography#dyson-1998">Dyson and Kipping</a> noticed in the 1990s that people scroll in markedly different patterns, and that the pattern affected how fast they read. “Scrolling” names a mechanism. What people do with it varies enormously.</p>
+
+  <p>The costs are real and deserve to be stated by someone who sells the thing. Text that moves has to be found again. Each scroll asks the eye to pick up its line in a new position, and a badly judged flick loses the place altogether. There is no natural stopping point, which some readers experience as flow and others as a treadmill. Landmarks are weaker: when everything has been everywhere on the screen, “it was near the bottom” stops meaning anything. And frequent small gestures are tiring for some hands and impossible for others.</p>
+
+  <p>Scrolling also has a reputation to live down. Most people’s daily experience of a continuous strip is a social feed, which never ends and is ordered by someone else. A scrolled book is different on both counts. It is finite, and its order belongs to the author. Still, the gesture carries the habit with it, and a reader who finds themselves skimming a novel the way they skim a feed is not imagining the resemblance.</p>
+
+  <h2 id="c4-horizontal-movement-an-old-idea-with-good-manners">Horizontal movement: an old idea with good manners</h2>
+
+  <p>Sideways movement comes in two forms that are easily confused. One is pagination with an animation: the page slides left instead of vanishing. The slide does useful work, because it shows which direction you went, and the text is still read at rest.</p>
+
+  <p>The other is a true horizontal scroll, in which text is set in screen-height columns on a strip that runs to the right. The ancient bookroll worked in just this way, with narrow columns read in sequence as the roll passed from hand to hand (<a href="/bibliography#johnson-codex">Johnson, 2025</a>). In 2009 a group of researchers brought the layout to the web and compared it with ordinary vertical scrolling (<a href="/bibliography#braganza-2009">Braganza et al., 2009</a>). Its appeal is that each column is a stable object that stays whole while it moves, so a reader gets some of the page’s solidity along with some of the scroll’s continuity. On a large monitor or a tablet held sideways it can be very good indeed.</p>
+
+  <p>It is weak on phones, where a column is the whole screen and the layout collapses into paging. It also conflicts with habit. People expect long text to run downward, and most mice have wheels that agree with them.</p>
+
+  <p>One kind of sideways scrolling is simply a fault. If lines run off the edge of the screen and have to be dragged into view, reading becomes unbearable within a minute. Accessibility guidance treats this as a failure: enlarged text should reflow so that nobody has to scroll in two dimensions to read it (<a href="/bibliography#wcag-reflow">W3C, Understanding Reflow</a>).</p>
+
+  <h2 id="c4-hybrids-keep-the-strip-borrow-the-marks">Hybrids: keep the strip, borrow the marks</h2>
+
+  <p>Hybrids are where most good modern design happens, often without being named. A few that exist today or need nothing exotic to build:</p>
+
+  <ul>
+    <li><strong>A scroll that pages on request.</strong> Dragging moves the text freely, and a tap or the space bar advances by one screen, leaving a line or two of overlap so the eye can find its place.</li>
+    <li><strong>Chapters that scroll, in a book that pages.</strong> Each chapter is a single strip, and moving to the next is a deliberate act. The reader gets continuity within a unit of thought and a threshold between units.</li>
+    <li><strong>A continuous book with visible seams.</strong> The whole text runs on, but chapter openings are marked strongly enough to be seen in passing, so there are places to stop and landmarks to remember.</li>
+    <li><strong>A scroll with print pages in the margin.</strong> The text is continuous, and small numbers show where the printed edition’s pages fall, so that a class can still be told to turn to page 94.</li>
+  </ul>
+
+  <p>The EPUB standard allows for most of this. A publisher can state a preference for paginated text, for one continuous scroll through the whole book, or for a separate scroll for each section (<a href="/bibliography#epub-33">W3C, EPUB 3.3</a>). The draft of the next version adds a “roll” layout for comics whose panels were drawn for a continuous strip (<a href="/bibliography#epub-34">W3C, EPUB 3.4</a>). The file format settled this question by declining to choose. Reading apps could do the same.</p>
+
+  <h2 id="c4-knowing-where-you-are">Knowing where you are</h2>
+
+  <p>Orientation is the strongest argument for the page, so it is worth asking what a page actually provides. A printed book tells you three things at once: how far through you are (the thickness under each thumb), where a passage sits (upper left, near the coffee stain), and how to name the place to someone else (page 212).</p>
+
+  <p>An ebook loses the first completely, in either model, unless the software puts it back. It weakens the second in both models, and more so in a scroll. It can supply the third only by agreement, which is why page numbers borrowed from a print edition remain so useful.</p>
+
+  <p>Progress indicators replace the thickness. They come in several kinds, and they answer different questions. A percentage says how much of the book is gone, and is nearly useless for deciding whether to start another chapter at eleven at night. “Nine minutes left in this chapter” answers that question directly, provided the estimate is honest about being an estimate. A bar with chapter marks shows the shape of the book, so you can see that the long chapter is next. My own view is that the last two deserve to be standard and the percentage is a distraction on its own, though plenty of readers will disagree.</p>
+
+  <p>There is also a case for showing nothing. A progress display is a small clock in the corner of a novel. The right default is probably one that appears when you pause or tap, and goes away when you read.</p>
+
+  <h2 id="c4-getting-back">Getting back</h2>
+
+  <p>Every reader of anything longer than an article goes backward. Who was Aunt Agatha? What did the author say a “minor key” meant? This is called backtracking, and it is where continuous text has most to prove. In the 2023 study by <a href="/bibliography#haverkamp-2023">Haverkamp and colleagues</a>, students who paged went back more strategically than students who scrolled. Chapter 6 looks at that evidence. The design lesson can be drawn now: a scrolling reader cannot leave backtracking to the thumb.</p>
+
+  <p>There are two kinds of going back, and they need different tools. The short kind, a paragraph or two, is where scrolling is at its best, since the text is right there above you. The long kind, forty pages to a half-remembered scene, is hopeless by scrolling alone and only a little better by paging. It wants a search box, a contents list that shows where you are in it, and the reader’s own marks to aim at.</p>
+
+  <p>Most of all it wants a way home. I suspect many readers don’t go back simply because they are afraid of losing their place. Any jump, whether through a link, a search result or the contents list, should leave behind a single obvious control that returns you to the line you were reading. It is the cheapest large improvement available to most reading software, in any layout.</p>
+
+  <h2 id="c4-different-books-different-readers">Different books, different readers</h2>
+
+  <p>Genre matters, because genres are read differently. A thriller is read forward, fast and once. A cookbook is read in fragments with wet hands. A reference work is hardly read at all so much as consulted. A poem is a visual object whose line breaks belong to the poet, and a screen too narrow for the line damages it in any model.</p>
+
+  <figure>
+    <table>
+      <thead>
+        <tr><th scope="col">If the reading is…</th><th scope="col">Lean toward</th><th scope="col">Because</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A novel, read straight through</td><td>Whichever the reader likes</td><td>Comprehension of stories looks robust, and comfort decides whether the book gets finished</td></tr>
+        <tr><td>A demanding argument, studied</td><td>Paging, or a scroll with strong landmarks</td><td>The evidence favors text that holds still</td></tr>
+        <tr><td>Text with figures, tables or code</td><td>Vertical scrolling</td><td>Nothing is cut in half, and the explanation stays near the thing explained</td></tr>
+        <tr><td>A phone, in short bursts</td><td>Either, with small steps and an exact saved place</td><td>Interruption is the main problem, so returning matters most</td></tr>
+        <tr><td>An e-ink device</td><td>Paging</td><td>The screen redraws slowly and is at its best when still</td></tr>
+        <tr><td>A wide monitor or a tablet on its side</td><td>Columns, or one narrow scroll</td><td>Full-width lines are too long to read comfortably</td></tr>
+        <tr><td>Comics drawn for the web</td><td>Vertical scrolling</td><td>The strip is the form the artist composed for</td></tr>
+        <tr><td>Comics and picture books drawn for print</td><td>Fixed pages</td><td>The page is the composition</td></tr>
+        <tr><td>Limited movement in the hands</td><td>Paging by tap, key or switch</td><td>One simple action moves a whole screen</td></tr>
+      </tbody>
+    </table>
+    <figcaption>A starting point, based on the evidence in Chapter 6 and on design judgment. A reader’s own preference outranks every row.</figcaption>
+  </figure>
+
+  <p>Readers differ as much as books do. Someone who learned to read on paper, someone who learned on a phone, and someone who reads through a screen magnifier bring three different sets of habits to the same file. The same person differs from day to day. And I suspect that many people who say they hate ebooks hate one particular way of moving through them.</p>
+
+  <p>So the honest answer to “pages or scrolling?” is a set of questions. Is the text a story or an argument? Is the screen still or fluid, large or small? Will the reader go straight through or keep doubling back? An app that serves one kind of reading can pick one answer and do it well. An app that claims to be for all books ought to offer more than one.</p>
+
+  <p>That puts a burden on anyone who has picked. A reader built on continuous scrolling owes its users everything the page used to give them for nothing: somewhere to stop, a sense of how far they have come, and a sure way back.</p>
+</section>

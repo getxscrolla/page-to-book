@@ -1,15 +1,88 @@
 {
-  "title": "How I run Meta ads",
-  "author": "@joshiii999",
+  "title": "The Future of Reading: Rethinking How We Experience Digital Books",
+  "author": "Eissa Saber",
+  "description": "Ebooks can be searched, resized, spoken aloud and carried by the thousand, yet most still behave like a stack of paper pages. This book asks why, looks at what the research on screens, scrolling and pagination does and does not show, and sets out what a digital book designed around its reader could be.",
   "lang": "en",
-  "id": "urn:uuid:74b0e962-cb8f-429b-a973-68fc1b6b0bea",
-  "out": "meta-ads.epub",
+  "id": "urn:uuid:7cf72303-c176-4148-bc04-48f6635a25e4",
+  "out": "the-future-of-reading.epub",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Cover"
+    },
+    {
+      "path": "/introduction",
+      "title": "Introduction: We Have Reimagined Everything. Why Not Reading?"
+    },
+    {
+      "path": "/chapter-1",
+      "title": "Chapter 1: The Legacy of the Page"
+    },
+    {
+      "path": "/chapter-2",
+      "title": "Chapter 2: When Books Became Digital"
+    },
+    {
+      "path": "/chapter-3",
+      "title": "Chapter 3: The Digital Experience Problem"
+    },
+    {
+      "path": "/chapter-4",
+      "title": "Chapter 4: Pages, Scrolling, and Everything Between"
+    },
+    {
+      "path": "/chapter-5",
+      "title": "Chapter 5: The Invisible Interface"
+    },
+    {
+      "path": "/chapter-6",
+      "title": "Chapter 6: The Science of Reading on Screens"
+    },
+    {
+      "path": "/chapter-7",
+      "title": "Chapter 7: What Makes a Great Digital Book?"
+    },
+    {
+      "path": "/chapter-8",
+      "title": "Chapter 8: Beyond the Page: New Ways to Read"
+    },
+    {
+      "path": "/chapter-9",
+      "title": "Chapter 9: The Digital Reading Environment"
+    },
+    {
+      "path": "/chapter-10",
+      "title": "Chapter 10: The Book Is No Longer Just a Book"
+    },
+    {
+      "path": "/chapter-11",
+      "title": "Chapter 11: The Next Generation of Reading"
+    },
+    {
+      "path": "/conclusion",
+      "title": "Conclusion: The Future Is Still Being Written"
+    },
+    {
+      "path": "/glossary",
+      "title": "Glossary"
+    },
+    {
+      "path": "/bibliography",
+      "title": "Bibliography and Further Reading"
+    },
+    {
+      "path": "/about-the-author",
+      "title": "About the Author"
+    }
+  ],
   "cover": "auto",
   "viewport": "900x1300",
   "layout": "reflowable",
   "fonts": "used",
-  "titlePage": true,
-  "exclude": ["/404"],
+  "titlePage": false,
+  "exclude": [
+    "/404"
+  ],
   "remove": [],
   "css": []
 }

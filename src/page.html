@@ -1,89 +1,81 @@
 <head>
-  <title>How I run Meta ads — 1 of 2</title>
-  <meta name="description" content="589 ads in 4 weeks. The rules that survived." />
+  <title>The Future of Reading</title>
+  <meta name="description" content="Rethinking how we experience digital books." />
 </head>
 
-<script>
-  import Sheet from "@/components/Sheet";
-  import Step from "@/components/Step";
-  import CampaignTable from "@/components/CampaignTable";
-
-  // Rule 2: the same ad three times (only the text changes) vs. three ideas.
-  const variations = ["Text A", "Text B", "Text C"];
-  const ideas = ["/assets/ad-idea-1.png", "/assets/ad-idea-2.png", "/assets/ad-idea-3.png"];
-
-  // Rule 3: the seven-day wait.
-  const days = ["D1", "D2", "D3", "D4", "D5", "D6", "D7"];
-
-  // Rule 5: what to do with a campaign, by how it did yesterday.
-  const verdicts = [
-    { when: "Budget ran out yesterday", act: "Scale +40%", row: "bg-ok-soft", color: "text-ok" },
-    { when: "Profitable, budget left", act: "Leave it", row: "bg-info-soft", color: "text-meta" },
-    { when: "Below break-even, 3 + 7 days", act: "Kill", row: "bg-bad-soft", color: "text-bad" },
-  ];
-</script>
-
-<div class="min-h-screen bg-transparent px-3 py-6 sm:px-6 sm:py-10">
-  <Sheet title="How I run" accent="Meta ads" subtitle="589 ads in 4 weeks. The rules that survived." footer="Page 1 of 2 · Bookmark this">
-
-    <Step first="{true}" wide="{true}" num="1" title="One campaign per country" desc="Inside it, one ad set per concept. Never drop a new ad into a running winner. Meta throws the whole ad set back into learning.">
-      <CampaignTable />
-    </Step>
-
-    <Step num="2" title="Test ideas, not variations" desc="Same picture with new text is the same ad to Meta. Change the whole concept.">
-      <div class="grid grid-cols-[145px_1fr] items-center gap-x-[9px] gap-y-[7px] font-inter">
-        <div class="flex gap-[5px]">
-          <for each="text of variations">
-            <div class="relative h-14 w-[45px] bg-white shadow-[0_0_0_1px_rgba(11,18,51,0.07)]">
-              <img src="/assets/ad-idea-2.png" alt="" class="size-full object-fill" />
-              <span class="absolute inset-x-0.5 bottom-px flex h-3 items-center justify-center rounded-[5px] bg-[#0b1a4d] text-[8.5px] leading-none font-extrabold text-white">{text}</span>
-            </div>
-          </for>
-        </div>
-        <p class="text-[12px] leading-[1.35] font-medium text-copy"><span class="text-[12.5px] font-bold text-bad">✗ Variations</span><br />Meta sees 1 ad</p>
-
-        <div class="flex gap-[5px]">
-          <for each="src of ideas">
-            <div class="h-14 w-[45px] bg-white shadow-[0_0_0_1px_rgba(11,18,51,0.07)]">
-              <img src="{src}" alt="" class="size-full object-fill" />
-            </div>
-          </for>
-        </div>
-        <p class="text-[12px] leading-[1.35] font-medium text-copy"><span class="text-[12.5px] font-bold text-ok">✓ Ideas</span><br />Meta sees 3 ads</p>
-      </div>
-    </Step>
-
-    <Step num="3" title="Give it 7 days" desc="Start at €50 to €100 a day. One week before any verdict.">
-      <div class="grid grid-cols-8 gap-1">
-        <for each="day of days">
-          <span class="flex h-9 items-center justify-center rounded-[7px] bg-meta text-[11.5px] font-bold text-white">{day}</span>
-        </for>
-        <span class="flex h-9 items-center justify-center rounded-[7px] bg-ok text-[13px] font-bold text-white">✓</span>
-      </div>
-      <p class="mt-2 text-[12px] leading-[1.3] font-bold text-navy">No judging before day 7. No touching budgets more than every 12 h.</p>
-    </Step>
-
-    <Step num="4" title="Count your own purchases" desc="Meta undercounts. Judge on your own tracking, or you kill ads that work.">
-      <div class="text-[11px] font-bold text-navy">
-        <p class="text-[12.5px] leading-[15px]">Purchases yesterday</p>
-        <p class="mt-1 leading-[13px]">My own tracking</p>
-        <div class="mt-1 h-[17px] rounded-md bg-ok"></div>
-        <p class="mt-2 leading-[13px]">Meta Ads Manager</p>
-        <div class="mt-1 h-[17px] rounded-md bg-info-soft"><div class="h-full w-[65%] rounded-md bg-meta"></div></div>
-        <p class="mt-2.5 text-[19px] leading-none font-semibold tracking-[-0.01em] text-bad">35% missing</p>
-      </div>
-    </Step>
-
-    <Step num="5" title="Scale or kill, nothing else" desc="Raise only what ran out of budget. Pause only what loses money.">
-      <div class="space-y-[7px]">
-        <for each="v of verdicts">
-          <div class="flex h-[29px] items-center justify-between rounded-lg px-3 text-[11.5px] font-bold {v.row}">
-            <span class="text-navy">{v.when}</span>
-            <span class="{v.color}">{v.act}</span>
-          </div>
-        </for>
-      </div>
-    </Step>
-
-  </Sheet>
+<!-- The cover. The exporter photographs this page for the book's cover image, so
+     its viewBox matches "viewport" in epub.config.json. -->
+<div class="bk-cover">
+    <svg viewBox="0 0 900 1300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover. The Future of Reading: Rethinking How We Experience Digital Books, by Eissa Saber. A column of separate pages whose gaps close, from top to bottom, until the text is one continuous strip.">
+      <rect width="900" height="1300" fill="#f2a65a"/>
+      <rect x="548" y="-70" width="262" height="150" fill="#fffaf2"/>
+      <rect x="548" y="152" width="262" height="150" fill="#fffaf2"/>
+      <rect x="548" y="358" width="262" height="150" fill="#fffaf2"/>
+      <rect x="548" y="548" width="262" height="150" fill="#fffaf2"/>
+      <rect x="548" y="723" width="262" height="150" fill="#fffaf2"/>
+      <rect x="548" y="885" width="262" height="455" fill="#fffaf2"/>
+      <rect x="574" y="-48" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="-28" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="-8" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="12" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="32" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="52" width="97" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="174" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="194" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="214" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="234" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="254" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="274" width="130" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="380" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="400" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="420" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="440" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="460" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="480" width="80" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="570" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="590" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="610" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="630" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="650" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="670" width="147" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="745" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="765" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="785" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="805" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="825" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="845" width="105" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="907" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="927" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="947" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="967" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="987" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1007" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1027" width="116" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1047" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1067" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1087" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1107" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1127" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1147" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1167" width="116" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1187" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1207" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1227" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1247" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1267" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <rect x="574" y="1287" width="210" height="6" fill="#14130f" fill-opacity="0.72"/>
+      <g fill="#14130f" font-family="'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif">
+        <g font-size="120" font-weight="800" letter-spacing="-2.5">
+          <text x="62" y="176">The</text>
+          <text x="62" y="290">Future</text>
+          <text x="62" y="404">of</text>
+          <text x="62" y="518">Reading</text>
+        </g>
+        <g font-size="33" font-weight="500">
+          <text x="66" y="604">Rethinking How We</text>
+          <text x="66" y="646">Experience Digital Books</text>
+        </g>
+        <text x="66" y="1224" font-size="36" font-weight="700">Eissa Saber</text>
+      </g>
+    </svg>
 </div>

@@ -1,0 +1,13 @@
+<script>
+  import { props } from "olum";
+  // part: "Part I: ..." (optional). label: "Chapter 4" (optional). dek: the
+  // one-sentence summary under the title (optional).
+  const { part, label, title, dek } = props();
+</script>
+
+<header class="bk-head">
+  <if when="part"><p class="bk-part">{part}</p></if>
+  <if when="label"><p class="bk-num">{label}</p></if>
+  <h1>{title}</h1>
+  <if when="dek"><p class="bk-dek">{dek}</p></if>
+</header>

@@ -1,0 +1,75 @@
+/* The book's stylesheet. It is linked from public/index.html and packed into the
+   EPUB as it is, so it is written for reading apps rather than for a website:
+
+   - It sets no page colour, text colour, body typeface or line spacing. Those
+     belong to the reader, and a book that sets them breaks dark themes.
+   - Lines and tints come from currentColor or a translucent amber, so they hold
+     up on white, cream and black pages alike.
+   - Every size is in em, so the reader's text-size control moves all of it.
+   - Selectors are plain: reading apps rewrite them, and :is() or :where() with
+     commas inside does not survive that. No :root variables either, which could
+     replace the app's own. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  src: url("./fonts/bricolage-latin.woff2") format("woff2");
+}
+
+body { margin: 0; }
+
+/* ── The page ─────────────────────────────────────────────────────────────── */
+.bk { max-width: 36em; margin: 0 auto; padding: 1.5em 1em 3em; }
+.bk p { margin: 0 0 1em; }
+.bk h1, .bk h2, .bk h3 {
+  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  text-align: left; text-wrap: balance;
+  -webkit-hyphens: none; hyphens: none;
+  break-after: avoid; page-break-after: avoid;
+}
+.bk h2 { font-size: 1.4em; font-weight: 700; line-height: 1.2; margin: 2em 0 0.6em; letter-spacing: -0.01em; }
+.bk h3 { font-size: 1.1em; font-weight: 700; line-height: 1.3; margin: 1.6em 0 0.4em; }
+.bk ul, .bk ol { margin: 0 0 1em; padding-left: 1.4em; }
+.bk ul { list-style: disc; }
+.bk ol { list-style: decimal; }
+.bk li { margin: 0 0 0.45em; }
+
+/* ── Chapter opening ──────────────────────────────────────────────────────── */
+.bk-head { margin: 0 0 2.2em; padding: 0 0 1.5em; border-bottom: 1px solid rgba(190, 120, 45, 0.55); }
+.bk .bk-part { margin: 0 0 1.8em; font-size: 0.85em; opacity: 0.8; }
+.bk .bk-num { margin: 0 0 0.3em; font-size: 0.95em; font-weight: 600; }
+.bk h1 { font-size: 2.1em; font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin: 0; }
+.bk .bk-dek { margin: 0.9em 0 0; font-size: 1.1em; opacity: 0.85; }
+
+/* ── Citations and links ──────────────────────────────────────────────────── */
+.bk a { color: inherit; text-decoration: underline; text-decoration-color: rgba(190, 120, 45, 0.8); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+/* ── Asides, quotes ───────────────────────────────────────────────────────── */
+.bk blockquote { margin: 1.6em 0; padding: 0 0 0 1.1em; border-left: 3px solid rgba(190, 120, 45, 0.8); font-size: 1.1em; }
+.bk blockquote p { margin: 0; }
+.bk-box { margin: 1.8em 0; padding: 1.1em 1.2em 0.3em; background: rgba(200, 130, 50, 0.12); border-radius: 0.5em; }
+.bk .bk-box h3 { margin-top: 0; }
+
+/* ── Figures and tables ───────────────────────────────────────────────────── */
+.bk figure { margin: 2em 0; break-inside: avoid; page-break-inside: avoid; }
+.bk figure svg { display: block; width: 100%; height: auto; }
+.bk figure img { display: block; max-width: 100%; height: auto; }
+.bk figcaption { margin-top: 0.8em; font-size: 0.85em; opacity: 0.85; }
+.bk table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.85em; text-align: left; }
+.bk th, .bk td { padding: 0.6em 0.8em 0.6em 0; vertical-align: top; border-bottom: 1px solid rgba(128, 120, 105, 0.4); }
+.bk th { font-weight: 700; }
+
+/* ── Back matter ──────────────────────────────────────────────────────────── */
+.bk dt { font-weight: 700; margin-top: 1em; }
+.bk dd { margin: 0.15em 0 0; }
+.bk .bk-refs { list-style: none; padding: 0; font-size: 0.9em; }
+.bk .bk-refs li { margin: 0 0 0.9em; padding-left: 1.4em; text-indent: -1.4em; }
+.bk .bk-photo { width: 9em; height: auto; max-width: 45%; border-radius: 0.5em; }
+
+/* ── Cover ────────────────────────────────────────────────────────────────── */
+.bk-cover svg { display: block; width: 100%; height: auto; }
+
+/* Some readers set "overflow-wrap: anywhere", which lets a narrow table column
+   split words. break-word keeps whole words unless one cannot fit at all. */
+.bk th, .bk td { overflow-wrap: break-word; word-break: normal; }

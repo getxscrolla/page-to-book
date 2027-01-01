@@ -6,7 +6,7 @@
 // so any component can read or change it.
 import { store } from "olum";
 
-const STORAGE_KEY = "miracle-theme";
+const STORAGE_KEY = "page-to-book-theme";
 
 // Ordered as the buttons read: the page getting darker, left to right. "light"
 // carries no class of its own -- it is what :root already says.
